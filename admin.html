@@ -13,443 +13,27 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/views.css">
-
-  <style>
-    body {
-      background: var(--bg-app);
-      color: var(--text-primary);
-      font-family: var(--font-family-system);
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-    }
-
-    .admin-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: var(--space-6) var(--space-4);
-    }
-
-    .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: var(--space-6);
-      flex-wrap: wrap;
-      gap: var(--space-3);
-    }
-
-    .admin-title {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-    }
-
-    .admin-title img {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-md);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .admin-title h1 {
-      font-size: var(--text-2xl);
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.5px;
-    }
-
-    .admin-title p {
-      margin: 2px 0 0 0;
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-    }
-
-    .admin-actions {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-    }
-
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: var(--space-4);
-      margin-bottom: var(--space-6);
-    }
-
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: var(--space-5);
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-    }
-
-    .metric-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .metric-card .icon-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-bottom: var(--space-3);
-    }
-
-    .metric-card .value {
-      font-size: var(--text-3xl);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: var(--space-1);
-    }
-
-    .metric-card .label {
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .panel-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: var(--space-5);
-      margin-bottom: var(--space-6);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .panel-section h3 {
-      font-size: var(--text-lg);
-      font-weight: 700;
-      margin: 0 0 var(--space-4) 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .breakdown-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: var(--space-3) 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .breakdown-row:last-child {
-      border-bottom: none;
-    }
-
-    .progress-bar-bg {
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-      margin-top: var(--space-2);
-      flex: 1;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      border-radius: var(--radius-pill);
-      transition: width var(--transition-normal);
-    }
-
-    .location-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      font-size: var(--text-xs);
-      font-weight: 600;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      font-size: var(--text-xs);
-      font-weight: 700;
-    }
-
-    .status-badge.online {
-      background: rgba(46, 158, 102, 0.15);
-      color: var(--color-emerald-mint);
-    }
-
-    .status-badge.warning {
-      background: rgba(224, 117, 51, 0.15);
-      color: var(--color-sunset-orange);
-    }
-
-    .status-badge.error {
-      background: rgba(214, 71, 82, 0.15);
-      color: var(--color-coral-red);
-    }
-
-    .code-block {
-      background: var(--bg-window);
-      padding: var(--space-4);
-      border-radius: var(--radius-md);
-      font-family: var(--font-family-mono);
-      font-size: var(--text-xs);
-      overflow-x: auto;
-      max-height: 260px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    /* Feedback Cards */
-    .feedback-item {
-      background: var(--bg-window);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-4);
-      margin-bottom: var(--space-3);
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-    }
-
-    .feedback-item:hover {
-      border-color: var(--color-ocean-blue);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .feedback-item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .feedback-category-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .feedback-category-badge.cat-bug {
-      background: rgba(214, 71, 82, 0.15);
-      color: var(--color-coral-red);
-    }
-
-    .feedback-category-badge.cat-feature {
-      background: rgba(122, 92, 204, 0.15);
-      color: var(--color-deep-purple);
-    }
-
-    .feedback-category-badge.cat-content {
-      background: rgba(224, 117, 51, 0.15);
-      color: var(--color-sunset-orange);
-    }
-
-    .feedback-category-badge.cat-general {
-      background: rgba(31, 122, 232, 0.15);
-      color: var(--color-ocean-blue);
-    }
-
-    .feedback-status-pill {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-    }
-
-    .feedback-status-pill.status-new {
-      background: rgba(31, 122, 232, 0.15);
-      color: var(--color-ocean-blue);
-    }
-
-    .feedback-status-pill.status-in_progress {
-      background: rgba(224, 117, 51, 0.15);
-      color: var(--color-sunset-orange);
-    }
-
-    .feedback-status-pill.status-resolved {
-      background: rgba(46, 158, 102, 0.15);
-      color: var(--color-emerald-mint);
-    }
-
-    .feedback-filter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      font-size: var(--text-xs);
-      font-weight: 600;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .feedback-filter-btn.active {
-      background: var(--color-ocean-blue);
-      color: #ffffff;
-      border-color: var(--color-ocean-blue);
-    }
-
-    .feedback-filter-btn .count-pill {
-      background: rgba(0, 0, 0, 0.08);
-      padding: 1px 6px;
-      border-radius: var(--radius-pill);
-      font-size: 10px;
-    }
-
-    .feedback-filter-btn.active .count-pill {
-      background: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-    }
-
-    .pagination-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-3);
-      flex-wrap: wrap;
-      margin-top: var(--space-4);
-      padding-top: var(--space-3);
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .pagination-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .page-btn {
-      padding: 5px 10px;
-      font-size: var(--text-xs);
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .page-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .group-accordion {
-      background: var(--bg-window);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      margin-bottom: var(--space-3);
-      overflow: hidden;
-    }
-
-    .group-accordion summary {
-      padding: 12px 16px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: var(--text-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-      background: var(--bg-card);
-    }
-
-    .group-accordion summary:hover {
-      background: var(--bg-subtle);
-    }
-
-    .group-content {
-      padding: 12px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* Passcode Lock Overlay */
-    .lock-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: var(--space-4);
-    }
-
-    .lock-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: var(--space-6);
-      max-width: 380px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-    }
-
-    .lock-card img {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-lg);
-      margin-bottom: var(--space-3);
-    }
-
-    .lock-card input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-window);
-      color: var(--text-primary);
-      font-size: var(--text-lg);
-      text-align: center;
-      letter-spacing: 4px;
-      margin: var(--space-4) 0;
-    }
-  </style>
+  <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
   <!-- Passcode Lock Overlay -->
   <div id="lock-screen" class="lock-overlay" style="display: none;">
-    <div class="lock-card">
-      <img src="assets/AppIcon.png" alt="QuizMaster Logo">
+    <div class="lock-card" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+      <img src="assets/AppIcon.png" alt="Quýtz Logo">
       <h2 id="lock-title" style="margin: 0 0 6px 0; font-size: var(--text-xl); font-weight: 800;">Khóa Bảng Điều Khiển</h2>
       <p id="lock-subtitle" style="margin: 0; font-size: var(--text-xs); color: var(--text-secondary);">Nhập mã PIN để truy cập dữ liệu quản trị</p>
       
       <form id="form-passcode">
-        <input type="password" id="input-pin" placeholder="••••" autocomplete="current-password" autofocus maxlength="20" />
-        <div id="pin-error" style="color: var(--color-coral-red); font-size: var(--text-xs); min-height: 18px; margin-bottom: 8px;"></div>
+        <input type="password" id="input-pin" placeholder="••••" autocomplete="current-password" autofocus maxlength="20" aria-label="Mã PIN quản trị" />
+        <div id="pin-error" role="alert" style="color: var(--ink-coral); font-size: var(--text-xs); min-height: 18px; margin-bottom: 8px;"></div>
         <button type="submit" id="btn-unlock" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 700;">
-          Mở Khóa
+          Mở khóa
         </button>
       </form>
     </div>
   </div>
 
-  <div class="admin-container" id="admin-main-content" style="filter: blur(8px); pointer-events: none;">
+  <div class="admin-container" id="admin-main-content" inert aria-hidden="true" style="filter: blur(8px); pointer-events: none;">
     <!-- Header -->
     <header class="admin-header">
       <div class="admin-title">
@@ -460,18 +44,18 @@
         </div>
       </div>
       <div class="admin-actions">
-        <span id="sync-status" class="status-badge online">● Đang tải...</span>
-        <button id="btn-refresh" class="btn btn-primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;">
+        <span id="sync-status" class="status-badge online">Đang tải...</span>
+        <button type="button" id="btn-refresh" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
           </svg>
           Làm mới
         </button>
-        <button id="btn-lock-dashboard" class="btn btn-secondary" title="Khóa bảng điều khiển">
+        <button type="button" id="btn-lock-dashboard" class="btn btn-secondary" title="Khóa bảng điều khiển">
           Khóa
         </button>
         <a href="index.html" class="btn btn-secondary">
-          Quay lại Ứng dụng
+          Quay lại ứng dụng
         </a>
       </div>
     </header>
@@ -480,37 +64,47 @@
     <div class="grid-cards">
       <!-- Visitors -->
       <div class="metric-card">
-        <div class="icon-badge" style="background: rgba(31, 122, 232, 0.15); color: var(--color-ocean-blue);">👥</div>
+        <div class="icon-badge" style="background: rgba(var(--color-citrus-rgb), 0.14); color: var(--ink-citrus);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
         <div class="value" id="val-visitors">0</div>
-        <div class="label">Tổng Lượt Truy Cập</div>
+        <div class="label">Tổng lượt truy cập</div>
       </div>
 
       <!-- Imported Docs -->
       <div class="metric-card">
-        <div class="icon-badge" style="background: rgba(46, 158, 102, 0.15); color: var(--color-emerald-mint);">📄</div>
+        <div class="icon-badge" style="background: rgba(var(--color-mint-rgb), 0.14); color: var(--ink-mint);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+        </div>
         <div class="value" id="val-documents">0</div>
-        <div class="label">Tài Liệu Đã Nhập</div>
+        <div class="label">Tài liệu đã nhập</div>
       </div>
 
       <!-- Exam Sessions -->
       <div class="metric-card">
-        <div class="icon-badge" style="background: rgba(224, 117, 51, 0.15); color: var(--color-sunset-orange);">⏱️</div>
+        <div class="icon-badge" style="background: rgba(var(--color-sunset-rgb), 0.14); color: var(--ink-citrus);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
         <div class="value" id="val-exam-modes">0</div>
-        <div class="label">Lượt Luyện Tập & Thi Thử</div>
+        <div class="label">Lượt luyện tập & thi thử</div>
       </div>
 
       <!-- AI Operations -->
       <div class="metric-card">
-        <div class="icon-badge" style="background: rgba(122, 92, 204, 0.15); color: var(--color-deep-purple);">✨</div>
+        <div class="icon-badge" style="background: rgba(var(--color-purple-rgb), 0.14); color: var(--ink-purple);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+        </div>
         <div class="value" id="val-ai-queries">0</div>
-        <div class="label">Tương Tác Gemini AI</div>
+        <div class="label">Tương tác Gemini AI</div>
       </div>
 
       <!-- Feedbacks -->
       <div class="metric-card">
-        <div class="icon-badge" style="background: rgba(214, 71, 82, 0.15); color: var(--color-coral-red);">💬</div>
-        <div class="value" id="val-feedbacks-total" style="color: var(--color-coral-red);">0</div>
-        <div class="label">Phản Hồi & Báo Lỗi</div>
+        <div class="icon-badge" style="background: rgba(var(--color-coral-rgb), 0.14); color: var(--ink-coral);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="value" id="val-feedbacks-total" style="color: var(--ink-coral);">0</div>
+        <div class="label">Phản hồi & báo lỗi</div>
       </div>
     </div>
 
@@ -690,11 +284,11 @@
 
       <!-- Quick Action Buttons -->
       <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; margin-bottom: var(--space-4);">
-        <button id="btn-create-gist" class="btn btn-primary" style="background: linear-gradient(135deg, #1f7ae8, #2e9e66);">
-          ➕ Tạo Gist Mới (Khởi tạo lại)
+        <button type="button" id="btn-create-gist" class="btn btn-primary">
+          Tạo Gist mới (Khởi tạo lại)
         </button>
-        <button id="btn-delete-gist" class="btn btn-secondary" style="color: var(--color-coral-red); border-color: rgba(214, 71, 82, 0.4);">
-          🗑️ Xóa Gist Hiện Tại
+        <button type="button" id="btn-delete-gist" class="btn btn-secondary" style="color: var(--ink-coral); border-color: rgba(var(--color-coral-rgb), 0.4);">
+          Xóa Gist hiện tại
         </button>
         <a id="link-view-gist" href="#" target="_blank" class="btn btn-secondary" style="display: none;">
           Mở Private Gist trên GitHub ↗
@@ -730,6 +324,9 @@
 
   <script type="module">
     import { APP_CONFIG } from "./js/config.js";
+    import { storage } from "./js/services/storage.js";
+
+    storage.applyThemeAndScale();
 
     // --- SECURITY & ACCESS LAYER ---
     const lockScreen = document.getElementById("lock-screen");
@@ -760,11 +357,15 @@
 
       if (isAuth) {
         lockScreen.style.display = "none";
+        mainContent.inert = false;
+        mainContent.removeAttribute("aria-hidden");
         mainContent.style.filter = "none";
         mainContent.style.pointerEvents = "auto";
         fetchTelemetryData();
       } else {
         lockScreen.style.display = "flex";
+        mainContent.inert = true;
+        mainContent.setAttribute("aria-hidden", "true");
         mainContent.style.filter = "blur(12px)";
         mainContent.style.pointerEvents = "none";
         setTimeout(() => inputPin.focus(), 100);
@@ -1063,10 +664,10 @@
     };
 
     async function fetchTelemetryData() {
-      elements.status.className = "status-badge";
-      elements.status.style.background = "rgba(31, 122, 232, 0.15)";
-      elements.status.style.color = "var(--color-ocean-blue)";
-      elements.status.textContent = "● Đang tải...";
+      elements.status.className = "status-badge warning";
+      elements.status.style.background = "";
+      elements.status.style.color = "";
+      elements.status.textContent = "Đang tải...";
 
       const endpoint = APP_CONFIG.telemetryUrl || "/api/telemetry";
 
@@ -1076,7 +677,7 @@
           const data = await res.json();
           if (data.isConfigured) {
             elements.status.className = "status-badge online";
-            elements.status.textContent = `● Đã kết nối (Cloudflare Worker Live)`;
+            elements.status.textContent = `Đã kết nối (Cloudflare Worker Live)`;
             if (data.gistId) {
               elements.linkViewGist.href = `https://gist.github.com/${data.gistId}`;
               elements.linkViewGist.style.display = "inline-flex";
