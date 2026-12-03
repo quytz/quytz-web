@@ -40,8 +40,10 @@ class QuizMasterApp {
     this.appState = {
       isMultiSelectMode: false,
       selectedQuizIds: new Set(),
-      isMobileSidebarOpen: false
+      isMobileSidebarOpen: false,
+      dashboardSearch: ""
     };
+    this.scanSessionId = 0;
 
     this.practiceState = null;
     this.examState = null;
@@ -306,6 +308,9 @@ class QuizMasterApp {
   resetQuizProgress(quizId) {
     const project = this.getSelectedProject();
     if (!project) return;
+    const quiz = project.quizzes.find(q => q.id === quizId);
+    const label = quiz ? `"${quiz.title}"` : "bộ đề này";
+    if (!confirm(`Bạn có chắc chắn muốn đặt lại toàn bộ tiến độ học của ${label}?`)) return;
     storage.resetQuizProgress(project.id, quizId);
     this.showToast("success", "Đã đặt lại tiến độ bộ đề thi thành công!");
     this.render();
@@ -908,6 +913,16 @@ class QuizMasterApp {
     }
   }
 
+  cancelActiveScan() {
+    this.scanSessionId++;
+    this.stopScanProgressTicker();
+    if (this.modalState) {
+      this.modalState.isScanning = false;
+    }
+    this.showToast("info", "Đã hủy quá trình quét AI.");
+    this.render();
+  }
+
   // --- SCAN ACTIONS ---
   async handleGeminiScan() {
     const project = this.getSelectedProject();
@@ -933,6 +948,7 @@ class QuizMasterApp {
       depthMode: this.modalState.depthMode
     });
 
+    const activeScanId = ++this.scanSessionId;
     this.modalState.isScanning = true;
     this.modalState.scanProgress = 10;
     this.modalState.scanStatusText = "Đang chuẩn bị quét tài liệu...";
@@ -960,8 +976,12 @@ class QuizMasterApp {
         depthMode: this.modalState.depthMode,
         images,
         model: this.modalState.model || storage.settings.model,
-        onProgress: (pct, msg) => this.updateScanProgress(pct, msg)
+        onProgress: (pct, msg) => {
+          if (activeScanId === this.scanSessionId) this.updateScanProgress(pct, msg);
+        }
       });
+
+      if (activeScanId !== this.scanSessionId) return;
 
       if (!questions || questions.length === 0) {
         throw new Error("Không tìm thấy hoặc không tạo được câu hỏi nào từ tài liệu.");
@@ -1597,6 +1617,15 @@ class QuizMasterApp {
           this.appState.isMobileSidebarOpen = !this.appState.isMobileSidebarOpen;
           this.render();
         },
+        onSearchChange: (val) => {
+          this.appState.dashboardSearch = val;
+          this.render();
+          const inp = document.getElementById("input-dashboard-search");
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(val.length, val.length);
+          }
+        },
         onOpenSettings: () => this.openSettingsModal(),
         onToggleShuffle: () => {
           storage.settings.isShuffleEnabled = !storage.settings.isShuffleEnabled;
@@ -1727,6 +1756,7 @@ class QuizMasterApp {
         onStartLanguageScan: () => this.handleLanguageScan(),
         onStartLanguageAIGen: () => this.handleLanguageAIGen(),
         onStartTHPTAIGen: () => this.handleTHPTAIGen(),
+        onCancelScan: () => this.cancelActiveScan(),
         onUpdateView: () => this.render()
       });
     } else if (this.activeModal === "settings") {

@@ -127,8 +127,12 @@ export function renderImportModal(project, modalState) {
                 </div>
               </div>
 
-              <div style="margin-top: 16px; font-size: 11px; color: var(--text-tertiary); display: flex; align-items: center; justify-content: center; gap: 6px;">
-                ${renderSF("info.circle", { size: "12px" })} Quá trình có thể mất từ 15-30 giây tùy theo độ dài của tài liệu.
+              <div style="margin-top: 16px; font-size: var(--text-xs); color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 6px;">
+                ${renderSF("info.circle", { size: "13px" })} Quá trình có thể mất từ 15-30 giây tùy theo độ dài của tài liệu.
+              </div>
+
+              <div style="margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" id="btn-cancel-scan">Hủy quét</button>
               </div>
             </div>
           ` : `
@@ -138,6 +142,12 @@ export function renderImportModal(project, modalState) {
             ${activeTab === 'ai-gen-lang' ? renderLanguageAIGenTab(project, modalState) : ''}
             ${activeTab === 'lang' ? renderLanguageExamTab(project, modalState) : ''}
             ${activeTab === 'premade' ? renderPremadeTab(project, modalState) : ''}
+            ${activeTab !== 'premade' ? `
+              <div style="margin-top: 14px; font-size: var(--text-xs); color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
+                ${renderSF("info.circle", { size: "13px" })}
+                <span>Lưu ý: Câu hỏi và đáp án do Gemini AI tạo mang tính tham khảo — hãy kiểm tra lại trước khi sử dụng.</span>
+              </div>
+            ` : ''}
           `}
         </div>
 
@@ -815,6 +825,11 @@ export function bindImportModalEvents(modalState, handlers) {
   // Close / Cancel
   const closeBtn = document.getElementById("btn-close-import");
   if (closeBtn) closeBtn.onclick = () => handlers.onClose();
+
+  const cancelScanBtn = document.getElementById("btn-cancel-scan");
+  if (cancelScanBtn && handlers.onCancelScan) {
+    cancelScanBtn.onclick = () => handlers.onCancelScan();
+  }
 
   const cancelBtn = document.getElementById("btn-cancel-import");
   if (cancelBtn) cancelBtn.onclick = () => handlers.onClose();

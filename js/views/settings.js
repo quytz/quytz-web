@@ -114,14 +114,35 @@ export function renderSettingsModal(settingsState) {
                 ${i18n.t("themeLabel")}
               </label>
               <div class="segmented-control" style="width: 100%; display: flex; flex-wrap: wrap;">
-                <button class="segment-btn ${settingsState.theme === 'system' ? 'active' : ''}" data-setting-theme="system" style="flex: 1 1 auto; min-width: 90px;">
+                <button type="button" class="segment-btn ${settingsState.theme === 'system' ? 'active' : ''}" data-setting-theme="system" style="flex: 1 1 auto; min-width: 90px;">
                   ${i18n.t("themeSystem")}
                 </button>
-                <button class="segment-btn ${settingsState.theme === 'light' ? 'active' : ''}" data-setting-theme="light" style="flex: 1 1 auto; min-width: 90px;">
+                <button type="button" class="segment-btn ${settingsState.theme === 'light' ? 'active' : ''}" data-setting-theme="light" style="flex: 1 1 auto; min-width: 90px;">
                   ${i18n.t("themeLight")}
                 </button>
-                <button class="segment-btn ${settingsState.theme === 'dark' ? 'active' : ''}" data-setting-theme="dark" style="flex: 1 1 auto; min-width: 90px;">
+                <button type="button" class="segment-btn ${settingsState.theme === 'dark' ? 'active' : ''}" data-setting-theme="dark" style="flex: 1 1 auto; min-width: 90px;">
                   ${i18n.t("themeDark")}
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Text & UI Scale -->
+            <div>
+              <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+                ${i18n.t("windowScalingLabel")}
+              </label>
+              <div class="segmented-control" style="width: 100%; display: flex; flex-wrap: wrap;">
+                <button type="button" class="segment-btn ${settingsState.uiScale === 'compact' ? 'active' : ''}" data-setting-scale="compact" style="flex: 1 1 auto; min-width: 80px;">
+                  ${i18n.t("scaleSmaller")}
+                </button>
+                <button type="button" class="segment-btn ${!settingsState.uiScale || settingsState.uiScale === 'default' ? 'active' : ''}" data-setting-scale="default" style="flex: 1 1 auto; min-width: 80px;">
+                  ${i18n.t("scaleDefault")}
+                </button>
+                <button type="button" class="segment-btn ${settingsState.uiScale === 'large' ? 'active' : ''}" data-setting-scale="large" style="flex: 1 1 auto; min-width: 80px;">
+                  ${i18n.t("scaleLarger")}
+                </button>
+                <button type="button" class="segment-btn ${settingsState.uiScale === 'xlarge' ? 'active' : ''}" data-setting-scale="xlarge" style="flex: 1 1 auto; min-width: 80px;">
+                  ${i18n.t("scaleExtraLarge")}
                 </button>
               </div>
             </div>
@@ -228,6 +249,15 @@ export function bindSettingsEvents(settingsState, handlers) {
   document.querySelectorAll("[data-setting-theme]").forEach(btn => {
     btn.onclick = () => {
       settingsState.theme = btn.dataset.settingTheme;
+      handlers.onUpdateView();
+    };
+  });
+
+  // UI Scale chips
+  document.querySelectorAll("[data-setting-scale]").forEach(btn => {
+    btn.onclick = () => {
+      settingsState.uiScale = btn.dataset.settingScale;
+      settingsState.fontSize = btn.dataset.settingScale;
       handlers.onUpdateView();
     };
   });

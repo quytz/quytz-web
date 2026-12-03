@@ -43,6 +43,8 @@ class StorageService {
       apiKey: "",
       model: APP_CONFIG.defaultModel,
       theme: "system",
+      uiScale: "default",
+      fontSize: "default",
       language: "vi",
       isShuffleEnabled: true,
       hasCompletedFirstTimeSetup: false
@@ -115,6 +117,15 @@ class StorageService {
     } else {
       root.setAttribute("data-theme", this.settings.theme);
     }
+
+    const scaleMap = {
+      compact: "93.75%",
+      default: "100%",
+      large: "112.5%",
+      xlarge: "125%"
+    };
+    const scaleKey = this.settings.uiScale || this.settings.fontSize || "default";
+    root.style.fontSize = scaleMap[scaleKey] || "100%";
   }
 
   // Helper Mutations

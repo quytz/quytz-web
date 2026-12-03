@@ -23,6 +23,11 @@ export function renderDashboard(project, appState) {
   const isMulti = appState.isMultiSelectMode;
   const selectedCount = appState.selectedQuizIds ? appState.selectedQuizIds.size : 0;
   const isShuffle = storage.settings.isShuffleEnabled;
+  const searchQuery = (appState.dashboardSearch || "").trim();
+  const normalizedQuery = searchQuery.toLowerCase();
+  const filteredQuizzes = normalizedQuery
+    ? project.quizzes.filter(q => (q.title || "").toLowerCase().includes(normalizedQuery))
+    : project.quizzes;
 
   return `
     <main class="app-main">
@@ -39,6 +44,10 @@ export function renderDashboard(project, appState) {
         </div>
 
         <div class="top-header-toolbar">
+          ${project.quizzes.length >= 4 || searchQuery ? `
+            <input type="search" class="form-input" id="input-dashboard-search" placeholder="Tìm bộ đề..." aria-label="Tìm bộ đề trong dự án" value="${escapeHtml(searchQuery)}" style="flex: 1 1 180px; max-width: 260px; min-height: 2.35rem; padding: 0.35rem 0.75rem; font-size: var(--text-sm);">
+          ` : ''}
+
           <!-- Shuffle Button -->
           <button class="btn btn-pill ${isShuffle ? 'active' : 'btn-secondary'}" id="btn-toggle-shuffle" title="Bật/tắt xáo trộn câu hỏi và phương án A/B/C/D">
             ${renderSF("arrow.triangle.2.circlepath", { size: "14px" })}
@@ -94,9 +103,15 @@ export function renderDashboard(project, appState) {
               ${renderSF("plus", { size: "16px" })} ${i18n.t("importDoc")}
             </button>
           </div>
+        ` : filteredQuizzes.length === 0 ? `
+          <div style="text-align: center; padding: 48px 20px; color: var(--text-secondary); max-width: 460px; margin: 0 auto;">
+            <div style="font-size: var(--text-md); font-weight: 700; color: var(--text-primary);">Không tìm thấy bộ đề phù hợp</div>
+            <p style="margin: 6px 0 14px; font-size: var(--text-sm);">Không có bộ đề nào khớp với từ khóa "${escapeHtml(searchQuery)}".</p>
+            <button type="button" class="btn btn-secondary" id="btn-clear-dashboard-search">Xóa bộ lọc</button>
+          </div>
         ` : `
           <div class="quiz-grid">
-            ${project.quizzes.map(quiz => renderQuizCard(quiz, project, appState)).join('')}
+            ${filteredQuizzes.map(quiz => renderQuizCard(quiz, project, appState)).join('')}
           </div>
         `}
       </div>
@@ -181,6 +196,16 @@ export function bindDashboardEvents(project, appState, handlers) {
   // Mobile sidebar toggle
   const mobileBtn = document.getElementById("btn-toggle-mobile-sidebar");
   if (mobileBtn) mobileBtn.onclick = () => handlers.onToggleMobileSidebar();
+
+  // Search filter
+  const searchInput = document.getElementById("input-dashboard-search");
+  if (searchInput && handlers.onSearchChange) {
+    searchInput.oninput = (e) => handlers.onSearchChange(e.target.value);
+  }
+  const clearSearchBtn = document.getElementById("btn-clear-dashboard-search");
+  if (clearSearchBtn && handlers.onSearchChange) {
+    clearSearchBtn.onclick = () => handlers.onSearchChange("");
+  }
 
   // Shuffle toggle
   const shuffleBtn = document.getElementById("btn-toggle-shuffle");
