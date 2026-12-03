@@ -1,16 +1,16 @@
 /* ==========================================================================
-   QuizMaster Web - Reusable UI Components & Glass System
+   Quýtz Web - Reusable UI Components & Surface System
    ========================================================================== */
 
-/* Glass Cards */
+/* Surface Cards (Content Layer: flat opaque surfaces, no glass blur) */
 .glass-card {
   background: var(--bg-card);
-  border: 1.5px solid var(--border-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   padding: 1.1rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-xs);
   color: var(--text-primary);
-  transition: all var(--transition-normal);
+  transition: border-color var(--transition-fast);
   position: relative;
   overflow: visible;
   word-break: break-word;
@@ -22,25 +22,14 @@
 }
 
 .glass-card.card-completed {
-  border: 2px solid rgba(46, 158, 102, 0.4);
-  background: linear-gradient(135deg, rgba(46, 158, 102, 0.05) 0%, var(--bg-card) 100%);
-}
-
-.glass-card.card-completed-rainbow {
-  position: relative;
-  border: 2px solid transparent;
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(245, 158, 11, 0.12) 25%, rgba(16, 185, 129, 0.12) 50%, rgba(59, 130, 246, 0.12) 75%, rgba(139, 92, 246, 0.12) 100%) padding-box,
-              linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-              linear-gradient(135deg, #ef4444 0%, #f59e0b 25%, #10b981 50%, #3b82f6 75%, #8b5cf6 100%) border-box;
-  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.18);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(var(--color-mint-rgb), 0.55);
+  background: var(--bg-card);
 }
 
 /* Inline & Block Code Formatting */
 .inline-code {
-  background: var(--bg-secondary);
-  color: var(--color-ocean-blue);
+  background: var(--bg-tonal);
+  color: var(--ink-citrus);
   padding: 0.15em 0.4em;
   border-radius: 4px;
   font-family: var(--font-family-mono);
@@ -73,20 +62,19 @@
   font-weight: 700;
   border-radius: var(--radius-pill);
   color: var(--text-on-accent);
-  background-color: var(--color-ocean-blue);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  background-color: var(--btn-primary-bg);
   white-space: normal;
   line-height: 1.2;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
-.badge-blue { background-color: var(--color-ocean-blue); }
-.badge-purple { background-color: var(--color-deep-purple); }
-.badge-orange { background-color: var(--color-sunset-orange); }
-.badge-green { background-color: var(--color-emerald-mint); }
-.badge-red { background-color: var(--color-coral-red); }
-.badge-teal { background-color: var(--color-cyan-teal); }
-.badge-gray { background-color: var(--text-muted); }
+.badge-blue { background-color: var(--btn-primary-bg); }
+.badge-purple { background-color: var(--btn-purple-bg); }
+.badge-orange { background-color: var(--btn-sunset-bg); }
+.badge-green { background-color: var(--btn-mint-bg); }
+.badge-red { background-color: var(--btn-coral-bg); }
+.badge-teal { background-color: var(--btn-teal-bg); }
+.badge-gray { background-color: var(--bg-tonal); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
 
 /* Buttons */
 .btn {
@@ -121,47 +109,29 @@
   transform: none !important;
 }
 
-/* Primary Button with Specular Top Highlight */
+/* Primary Button */
 .btn-primary {
-  background: var(--btn-bg, var(--color-ocean-blue));
+  background: var(--btn-bg, var(--btn-primary-bg));
   color: var(--text-on-accent);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-xs);
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.06);
+  box-shadow: var(--shadow-sm);
 }
 
-.btn-primary.btn-purple { --btn-bg: var(--color-deep-purple); }
-.btn-primary.btn-orange { --btn-bg: var(--color-sunset-orange); }
-.btn-primary.btn-green { --btn-bg: var(--color-emerald-mint); }
-.btn-primary.btn-red { --btn-bg: var(--color-coral-red); }
+.btn-primary.btn-purple { --btn-bg: var(--btn-purple-bg); }
+.btn-primary.btn-orange { --btn-bg: var(--btn-sunset-bg); }
+.btn-primary.btn-green { --btn-bg: var(--btn-mint-bg); }
+.btn-primary.btn-red { --btn-bg: var(--btn-coral-bg); }
 
-/* Rainbow Gradient Button */
+/* Retired Rainbow Button: mapped cleanly to single primary Citrus CTA */
 .btn-primary.btn-rainbow {
-  background: linear-gradient(135deg, #1f7ae8 0%, #7a5ccc 25%, #e07533 50%, #2e9e66 75%, #1f7ae8 100%) !important;
-  background-size: 300% 300% !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
-  border: 1px solid rgba(255, 255, 255, 0.4) !important;
-  box-shadow: 0 4px 15px rgba(122, 92, 204, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-  animation: rainbowShift 8s ease infinite !important;
+  --btn-bg: var(--btn-primary-bg);
 }
-
-.btn-primary.btn-rainbow:hover:not(:disabled) {
-  filter: brightness(1.1);
-  box-shadow: 0 6px 20px rgba(224, 117, 51, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
-  transform: translateY(-1px);
-}
-
-@keyframes rainbowShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.btn-primary.btn-teal { --btn-bg: var(--color-cyan-teal); }
+.btn-primary.btn-teal { --btn-bg: var(--btn-teal-bg); }
 
 /* Secondary Button */
 .btn-secondary {
@@ -186,12 +156,9 @@
 
 .btn-pill.active {
   position: relative;
-  border: 1.5px solid transparent !important;
-  background: linear-gradient(135deg, rgba(31, 122, 232, 0.16) 0%, rgba(13, 148, 136, 0.16) 100%) padding-box,
-              linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-              linear-gradient(135deg, #1f7ae8 0%, #0d9488 100%) border-box !important;
-  color: var(--color-ocean-blue) !important;
-  box-shadow: 0 2px 10px rgba(31, 122, 232, 0.25);
+  border: 1.5px solid var(--color-accent) !important;
+  background: rgba(var(--color-citrus-rgb), 0.11) !important;
+  color: var(--ink-citrus) !important;
   font-weight: 700;
 }
 
@@ -250,8 +217,8 @@
 }
 
 .form-input:focus, .form-textarea:focus, .form-select:focus {
-  border-color: var(--color-ocean-blue);
-  box-shadow: 0 0 0 3px rgba(31, 122, 232, 0.2);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(var(--color-citrus-rgb), 0.2);
 }
 
 .form-textarea {
@@ -266,9 +233,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: rgba(31, 122, 232, 0.09);
-  border: 1px solid rgba(31, 122, 232, 0.2);
-  border-radius: var(--radius-pill);
+  background: rgba(var(--color-citrus-rgb), 0.08);
+  border: 1px solid rgba(var(--color-citrus-rgb), 0.22);
+  border-radius: var(--radius-md);
   font-size: var(--text-sm);
   color: var(--text-primary);
   font-weight: 500;
@@ -276,11 +243,12 @@
   box-sizing: border-box;
   cursor: pointer;
   user-select: none;
+  text-align: left;
   transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
 .greeting-badge:hover {
-  background: rgba(31, 122, 232, 0.16);
+  background: rgba(var(--color-citrus-rgb), 0.14);
 }
 
 .greeting-badge:active {
@@ -329,12 +297,10 @@
 
 .segment-btn.active {
   position: relative;
-  border: 1.5px solid transparent !important;
-  background: linear-gradient(135deg, rgba(31, 122, 232, 0.16) 0%, rgba(13, 148, 136, 0.16) 100%) padding-box,
-              linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-              linear-gradient(135deg, #1f7ae8 0%, #0d9488 100%) border-box !important;
-  color: var(--color-ocean-blue) !important;
-  box-shadow: 0 2px 8px rgba(31, 122, 232, 0.2);
+  border: 1px solid var(--border-card) !important;
+  background: var(--bg-card) !important;
+  color: var(--ink-citrus) !important;
+  box-shadow: var(--shadow-xs);
   font-weight: 700;
 }
 
@@ -617,30 +583,27 @@
 .thpt-tf-btn.is-selected,
 .thpt-tf-btn.selected-true,
 .thpt-tf-btn.selected-false {
-  background: var(--color-ocean-blue) !important;
-  border-color: var(--color-ocean-blue) !important;
+  background: var(--btn-primary-bg) !important;
+  border-color: var(--btn-primary-bg) !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(31, 122, 232, 0.35);
 }
 
 /* Graded state (revealed after submission / answering) */
 .thpt-tf-btn.ans-correct {
-  background: var(--color-emerald-mint) !important;
-  border-color: var(--color-emerald-mint) !important;
+  background: var(--btn-mint-bg) !important;
+  border-color: var(--btn-mint-bg) !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(46, 158, 102, 0.35);
 }
 
 .thpt-tf-btn.ans-wrong {
-  background: var(--color-coral-red) !important;
-  border-color: var(--color-coral-red) !important;
+  background: var(--btn-coral-bg) !important;
+  border-color: var(--btn-coral-bg) !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(214, 71, 82, 0.35);
 }
 
 .thpt-tf-btn.is-key-correct,
 .thpt-tf-btn.correct-indicator {
-  border: 2px dashed var(--color-emerald-mint) !important;
+  border: 2px dashed var(--ink-mint) !important;
   font-weight: 900;
 }
 
@@ -726,10 +689,10 @@
 }
 
 .thpt-short-input:focus {
-  border-color: var(--color-ocean-blue);
+  border-color: var(--color-accent);
   background: var(--bg-card);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(31, 122, 232, 0.2);
+  box-shadow: 0 0 0 3px rgba(var(--color-citrus-rgb), 0.2);
 }
 
 /* ==========================================================================
@@ -756,13 +719,13 @@ code.code-block {
 }
 
 code.inline-code {
-  font-family: 'SF Mono', Monaco, Menlo, Consolas, 'Courier New', monospace;
+  font-family: var(--font-family-mono);
   font-size: 0.9em;
   padding: 2px 6px;
-  background: var(--bg-secondary);
+  background: var(--bg-tonal);
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
-  color: var(--color-ocean-blue);
+  color: var(--ink-citrus);
   white-space: pre-wrap;
 }
 

@@ -1737,7 +1737,7 @@ class QuizMasterApp {
         onExportDatabase: () => {
           const jsonStr = storage.exportDatabaseJSON();
           const blob = new Blob([jsonStr], { type: "application/json" });
-          exporter.downloadBlob(blob, `QuizMaster_Database_Backup_${new Date().toISOString().slice(0,10)}.json`);
+          exporter.downloadBlob(blob, `Quytz_Database_Backup_${new Date().toISOString().slice(0,10)}.json`);
           this.showToast("success", "Đã xuất tệp sao lưu dữ liệu.");
         },
         onImportDatabase: async (file) => {
@@ -1904,7 +1904,7 @@ class QuizMasterApp {
               <button class="btn btn-ghost btn-icon-only" id="btn-close-author-modal">✕</button>
             </div>
             <div class="modal-body" style="line-height: 1.6; font-size: var(--text-sm); color: var(--text-primary);">
-              <p style="margin-bottom: 12px;"><em>"Chào bạn! Cảm ơn bạn đã sử dụng QuizMaster Web để phục vụ hành trình học tập và chinh phục tri thức."</em></p>
+              <p style="margin-bottom: 12px;"><em>"Chào bạn! Cảm ơn bạn đã sử dụng Quýtz Web để phục vụ hành trình học tập và chinh phục tri thức."</em></p>
               <p style="color: var(--text-secondary); background: var(--bg-secondary); padding: 12px 16px; border-radius: var(--radius-sm); border: 1px dashed var(--border-subtle);">
                 [PLACEHOLDER: Lời nhắn đặc biệt từ tác giả sẽ được cập nhật tại đây]
               </p>

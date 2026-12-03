@@ -160,10 +160,10 @@ export function renderSettingsModal(settingsState) {
           <!-- Author Info Section -->
           <div class="glass-card">
             <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-              <img src="assets/AppIcon.png" alt="QuizMaster" style="width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;">
+              <img src="assets/AppIcon.png" alt="Quýtz" style="width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;">
               <div style="flex: 1 1 200px; min-width: 0;">
                 <div style="font-size: var(--text-base); font-weight: 800;">
-                  QuizMaster Web <span class="badge badge-blue">${APP_CONFIG.version}</span>
+                  Quýtz Web <span class="badge badge-blue">${APP_CONFIG.version}</span>
                 </div>
                 <div id="author-easter-egg-trigger" style="font-size: var(--text-xs); color: var(--color-ocean-blue); font-weight: 600; margin-top: 2px; cursor: pointer; user-select: none;" title="Chạm 2 lần để xem lời nhắn từ tác giả">
                   ${i18n.t("authorInfo")}

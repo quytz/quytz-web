@@ -1,5 +1,5 @@
 /* ==========================================================================
-   QuizMaster Web - Universal Responsive Layout Architecture
+   Quýtz Web - Universal Responsive Layout Architecture
    Works flawlessly on Mobile (iOS/Android), Tablet, Laptop & Desktop
    ========================================================================== */
 
@@ -134,11 +134,8 @@ body {
 
 .project-item.active {
   position: relative;
-  border: 2px solid transparent;
-  background: linear-gradient(135deg, rgba(31, 122, 232, 0.16) 0%, rgba(13, 148, 136, 0.16) 100%) padding-box,
-              linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-              linear-gradient(135deg, #1f7ae8 0%, #0d9488 100%) border-box;
-  box-shadow: 0 4px 14px rgba(31, 122, 232, 0.25);
+  border: 1.5px solid var(--color-accent);
+  background: rgba(var(--color-citrus-rgb), 0.10);
   font-weight: 700;
 }
 
@@ -151,8 +148,8 @@ body {
   justify-content: center;
   font-size: 16px;
   flex-shrink: 0;
-  background: rgba(31, 122, 232, 0.12);
-  color: var(--color-ocean-blue);
+  background: rgba(var(--color-citrus-rgb), 0.12);
+  color: var(--ink-citrus);
 }
 
 .project-item.is-ll .project-icon-box {
@@ -266,8 +263,8 @@ body {
 /* Multi-select Toolbar */
 .multi-select-bar {
   padding: 0.6rem 1.25rem;
-  background: rgba(31, 122, 232, 0.09);
-  border-bottom: 1.5px solid rgba(31, 122, 232, 0.25);
+  background: rgba(var(--color-citrus-rgb), 0.08);
+  border-bottom: 1.5px solid rgba(var(--color-citrus-rgb), 0.25);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -391,8 +388,8 @@ body {
 }
 
 .app-easter-egg-footer:hover {
-  color: var(--color-ocean-blue);
-  background: rgba(31, 122, 232, 0.08);
+  color: var(--ink-citrus);
+  background: rgba(var(--color-citrus-rgb), 0.08);
 }
 
 @media (max-width: 680px) {

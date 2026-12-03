@@ -320,14 +320,14 @@ class StorageService {
 
     const demoQuiz = createQuiz({
       title: "Bộ câu hỏi Mẫu - Kiến thức Cơ bản & Hướng dẫn",
-      description: "Bộ câu hỏi trắc nghiệm thử nghiệm giao diện và các tính năng của QuizMaster",
+      description: "Bộ câu hỏi trắc nghiệm thử nghiệm giao diện và các tính năng của Quýtz",
       questions: demoQuestions,
       isPreMade: true
     });
 
     return createStudyProject({
       name: "Dự án Mẫu (Sample Project)",
-      description: "Dự án ôn tập có sẵn để trải nghiệm ứng dụng QuizMaster",
+      description: "Dự án ôn tập có sẵn để trải nghiệm ứng dụng Quýtz",
       quizzes: [demoQuiz]
     });
   }

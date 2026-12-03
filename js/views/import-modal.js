@@ -122,8 +122,8 @@ export function renderImportModal(project, modalState) {
                     ${Math.round(modalState.scanProgress || 15)}%
                   </span>
                 </div>
-                <div style="width: 100%; background: var(--border-subtle); height: 12px; border-radius: 999px; overflow: hidden; position: relative; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
-                  <div id="scan-progress-bar" style="width: ${modalState.scanProgress || 15}%; height: 100%; background: linear-gradient(90deg, #1f7ae8, #7a5ccc, #ff7a45); border-radius: 999px; transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                <div style="width: 100%; background: var(--border-subtle); height: 12px; border-radius: 999px; overflow: hidden; position: relative;">
+                  <div id="scan-progress-bar" style="width: ${modalState.scanProgress || 15}%; height: 100%; background: var(--btn-primary-bg); border-radius: 999px; transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);"></div>
                 </div>
               </div>
 
@@ -180,7 +180,7 @@ export function renderImportModal(project, modalState) {
 function renderAnswerFileCard(modalState, inputId, browseBtnId, removeBtnId, labelId) {
   const hasFile = Boolean(modalState.selectedAnswerFileName);
   return `
-    <div class="glass-card" style="border: 1px dashed ${hasFile ? 'rgba(31, 122, 232, 0.4)' : 'var(--border-subtle)'}; background: ${hasFile ? 'rgba(31, 122, 232, 0.04)' : 'var(--bg-card)'};">
+    <div class="glass-card" style="border: 1px dashed ${hasFile ? 'rgba(var(--color-citrus-rgb), 0.45)' : 'var(--border-subtle)'}; background: ${hasFile ? 'rgba(var(--color-citrus-rgb), 0.04)' : 'var(--bg-card)'};">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <label style="font-size: var(--text-xs); font-weight: 700; color: ${hasFile ? 'var(--color-ocean-blue)' : 'var(--text-secondary)'}; display: flex; align-items: center; gap: 6px;">
           ${renderSF("checkmark.circle", { size: "14px", color: hasFile ? "var(--color-ocean-blue)" : "inherit" })}

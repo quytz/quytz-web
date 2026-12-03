@@ -85,7 +85,7 @@ class DocumentParserService {
       }
     }
 
-    throw new Error("Không thể đọc bộ đề thi từ tệp này. Vui lòng chọn tệp Zip Bundle (.zip) hoặc JSON được xuất từ QuizMaster.");
+    throw new Error("Không thể đọc bộ đề thi từ tệp này. Vui lòng chọn tệp Zip Bundle (.zip) hoặc JSON được xuất từ Quýtz.");
   }
 
   async extractTextFromDocx(file) {

@@ -18,7 +18,7 @@ class LoggerService {
     this.isListening = true;
 
     // Log startup
-    this.log("INFO", "Hệ thống QuizMaster Web khởi động", { version: APP_CONFIG.version });
+    this.log("INFO", "Hệ thống Quýtz Web khởi động", { version: APP_CONFIG.version });
 
     // Global uncaught error listener
     window.addEventListener("error", (event) => {
@@ -157,7 +157,7 @@ class LoggerService {
     const sys = report.system;
     
     let text = `=== THÔNG TIN HỆ THỐNG ===\n`;
-    text += `Phiên bản: QuizMaster v${sys.appVersion}\n`;
+    text += `Phiên bản: Quýtz v${sys.appVersion}\n`;
     text += `Thời gian: ${sys.time}\n`;
     text += `Thiết bị: ${sys.platform} | Màn hình: ${sys.screenResolution} (Viewport: ${sys.viewport})\n`;
     text += `Trình duyệt: ${sys.userAgent}\n`;

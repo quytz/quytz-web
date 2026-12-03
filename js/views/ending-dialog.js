@@ -51,7 +51,7 @@ export function renderEndingModal(quiz, progress, onRedoWrong, onReviewAnswers, 
           <!-- THPT Breakdown -->
           ${scoreRes.isTHPT ? `
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 20px 0 12px;">
-              <div class="glass-card" style="padding: 10px 6px; text-align: center; border-color: rgba(31, 122, 232, 0.3);">
+              <div class="glass-card" style="padding: 10px 6px; text-align: center; border-color: rgba(var(--color-citrus-rgb), 0.3);">
                 <div style="font-size: 11px; font-weight: 800; color: var(--color-ocean-blue);">PHẦN I</div>
                 <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px;">${scoreRes.parts.part1.earned}đ</div>
                 <div style="font-size: 10px; color: var(--text-secondary);">${scoreRes.parts.part1.correctCount}/${scoreRes.parts.part1.count} câu</div>

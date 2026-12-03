@@ -27,7 +27,7 @@ export const FEEDBACK_SECTIONS = [
     id: "feature",
     title: "Đề xuất tính năng mới",
     icon: "sparkles",
-    description: "Chia sẻ ý tưởng hoặc tính năng bạn muốn QuizMaster có thêm",
+    description: "Chia sẻ ý tưởng hoặc tính năng bạn muốn Quýtz có thêm",
     placeholder: "Mô tả ý tưởng hoặc tính năng mới bạn mong muốn: Tính năng này giúp bạn học tập hoặc tạo đề thi thế nào...",
     subCategories: [
       "Chế độ học & Luyện thi",
@@ -58,7 +58,7 @@ export const FEEDBACK_SECTIONS = [
     title: "Góp ý chung & Trải nghiệm",
     icon: "bubble.left.and.bubble.right",
     description: "Đóng góp cảm nhận, khen ngợi hoặc phản hồi trải nghiệm sử dụng",
-    placeholder: "Chia sẻ cảm nhận, lời khuyên hoặc trải nghiệm của bạn khi sử dụng QuizMaster Web...",
+    placeholder: "Chia sẻ cảm nhận, lời khuyên hoặc trải nghiệm của bạn khi sử dụng Quýtz Web...",
     subCategories: [
       "Trải nghiệm người dùng",
       "Góp ý thiết kế giao diện",
