@@ -249,7 +249,7 @@ export function renderPracticeView(project, quiz, practiceState) {
               <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); letter-spacing: 0.05em;">
                 ${i18n.t("questionNavPane")}
               </div>
-              <button class="btn btn-ghost btn-icon-only" id="btn-close-nav-pane" style="width: 24px; height: 24px;">
+              <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-nav-pane" aria-label="Đóng danh sách câu hỏi">
                 ${renderSF("xmark", { size: "12px" })}
               </button>
             </div>
@@ -401,7 +401,7 @@ export function bindPracticeEvents(project, quiz, practiceState, handlers) {
 
   // Setup Keyboard shortcuts
   keyboard.setHandler((e) => {
-    if (e.key === "Escape" || e.key === "Delete") {
+    if (e.key === "Escape") {
       handlers.onQuit();
       return;
     }

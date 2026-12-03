@@ -51,6 +51,8 @@ class QuizMasterApp {
     // Modals
     this.activeModal = null; // "import" | "settings" | "editor" | "review" | "ending" | "askGemini" | "setupWizard" | "quizActionMenu" | "newProject" | "moveQuiz"
     this.modalState = {};
+    this.lastFocusedBeforeModal = null;
+    this._modalKeyHandler = null;
 
     this.init();
   }
@@ -891,9 +893,18 @@ class QuizMasterApp {
   }
 
   closeModal() {
+    if (this._modalKeyHandler) {
+      window.removeEventListener("keydown", this._modalKeyHandler, true);
+      this._modalKeyHandler = null;
+    }
+    const prevFocus = this.lastFocusedBeforeModal;
+    this.lastFocusedBeforeModal = null;
     this.activeModal = null;
     this.modalState = {};
     this.render();
+    if (prevFocus && typeof prevFocus.focus === "function" && document.contains(prevFocus)) {
+      prevFocus.focus();
+    }
   }
 
   // --- SCAN ACTIONS ---
@@ -1635,7 +1646,17 @@ class QuizMasterApp {
   }
 
   renderActiveModal(root) {
-    if (!this.activeModal) return;
+    if (!this.activeModal) {
+      if (this._modalKeyHandler) {
+        window.removeEventListener("keydown", this._modalKeyHandler, true);
+        this._modalKeyHandler = null;
+      }
+      return;
+    }
+
+    if (!this.lastFocusedBeforeModal && document.activeElement && document.activeElement !== document.body) {
+      this.lastFocusedBeforeModal = document.activeElement;
+    }
 
     const modalHost = document.createElement("div");
     modalHost.id = "modal-host";
@@ -1896,12 +1917,12 @@ class QuizMasterApp {
     } else if (this.activeModal === "authorEasterEgg") {
       modalHost.innerHTML = `
         <div class="modal-overlay open" id="author-easter-egg-overlay">
-          <div class="modal-container" style="max-width: 480px; width: 100%;">
+          <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="author-modal-title" style="max-width: 480px; width: 100%;">
             <div class="modal-header">
-              <div style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="author-modal-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
                 Thông điệp từ tác giả
               </div>
-              <button class="btn btn-ghost btn-icon-only" id="btn-close-author-modal">✕</button>
+              <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-author-modal" aria-label="Đóng thông điệp tác giả">✕</button>
             </div>
             <div class="modal-body" style="line-height: 1.6; font-size: var(--text-sm); color: var(--text-primary);">
               <p style="margin-bottom: 12px;"><em>"Chào bạn! Cảm ơn bạn đã sử dụng Quýtz Web để phục vụ hành trình học tập và chinh phục tri thức."</em></p>
@@ -1932,12 +1953,12 @@ class QuizMasterApp {
       const project = this.getSelectedProject();
       modalHost.innerHTML = `
         <div class="modal-overlay open" id="action-sheet-overlay">
-          <div class="modal-container" style="max-width: 480px; width: 100%;">
+          <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="quiz-action-title" style="max-width: 480px; width: 100%;">
             <div class="modal-header">
-              <div style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="quiz-action-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
                 Tùy chọn: ${escapeHtml(quiz.title)}
               </div>
-              <button class="btn btn-ghost btn-icon-only" id="btn-close-action-sheet">✕</button>
+              <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-action-sheet" aria-label="Đóng tùy chọn bộ đề">✕</button>
             </div>
             <div class="modal-body" style="display: flex; flex-direction: column; gap: 10px;">
               <button class="btn btn-secondary" id="btn-act-export-zip" style="justify-content: flex-start;">
@@ -2022,12 +2043,12 @@ class QuizMasterApp {
       const project = this.modalState.project;
       modalHost.innerHTML = `
         <div class="modal-overlay open" id="action-sheet-overlay">
-          <div class="modal-container" style="max-width: 480px; width: 100%;">
+          <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="project-action-title" style="max-width: 480px; width: 100%;">
             <div class="modal-header">
-              <div style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="project-action-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
                 Tùy chọn: ${escapeHtml(project.name)}
               </div>
-              <button class="btn btn-ghost btn-icon-only" id="btn-close-action-sheet">
+              <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-action-sheet" aria-label="Đóng tùy chọn dự án">
                 ${renderSF("xmark", { size: "14px" })}
               </button>
             </div>
@@ -2085,12 +2106,12 @@ class QuizMasterApp {
     } else if (this.activeModal === "newProject") {
       modalHost.innerHTML = `
         <div class="modal-overlay open" id="new-project-overlay">
-          <div class="modal-container" style="max-width: 520px; width: 100%;">
+          <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="new-project-title" style="max-width: 520px; width: 100%;">
             <div class="modal-header">
-              <div style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="new-project-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
                 ${i18n.t("newProjectTitle")}
               </div>
-              <button class="btn btn-ghost btn-icon-only" id="btn-close-new-project">
+              <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-new-project" aria-label="Đóng tạo dự án mới">
                 ${renderSF("xmark", { size: "14px" })}
               </button>
             </div>
@@ -2178,12 +2199,12 @@ class QuizMasterApp {
 
       modalHost.innerHTML = `
         <div class="modal-overlay open" id="exam-timer-overlay">
-          <div class="modal-container" style="max-width: min(540px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
+          <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="exam-timer-title" style="max-width: min(540px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
             <div class="modal-header">
-              <div style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="exam-timer-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
                 ${i18n.t("customTimerTitle")}
               </div>
-              <button class="btn btn-ghost btn-icon-only" id="btn-close-exam-timer">✕</button>
+              <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-exam-timer" aria-label="Đóng cài đặt thời gian thi">✕</button>
             </div>
             <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px; overflow-y: auto; flex: 1;">
               <div style="font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.5;">
@@ -2287,6 +2308,52 @@ class QuizMasterApp {
         this.startExam(qid, dur);
       };
     }
+
+    this.setupModalAccessibility(modalHost);
+  }
+
+  setupModalAccessibility(modalHost) {
+    if (this._modalKeyHandler) {
+      window.removeEventListener("keydown", this._modalKeyHandler, true);
+      this._modalKeyHandler = null;
+    }
+
+    const dialog = modalHost.querySelector('.modal-container[role="dialog"]');
+    if (!dialog) return;
+
+    const getFocusable = () => Array.from(dialog.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.offsetParent !== null);
+
+    // Move focus into dialog if current focus is outside it
+    if (!dialog.contains(document.activeElement)) {
+      const focusables = getFocusable();
+      if (focusables.length > 0) focusables[0].focus();
+    }
+
+    this._modalKeyHandler = (e) => {
+      if (e.key === "Escape") {
+        if (this.modalState?.isScanning) return;
+        e.preventDefault();
+        e.stopPropagation();
+        this.closeModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getFocusable();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", this._modalKeyHandler, true);
   }
 
   openMultiMoveDialog() {

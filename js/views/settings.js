@@ -12,17 +12,17 @@ export function renderSettingsModal(settingsState) {
 
   return `
     <div class="modal-overlay open" id="settings-modal-overlay">
-      <div class="modal-container" style="max-width: min(640px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" style="max-width: min(640px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
         <!-- Header -->
         <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 8px;">
             ${renderSF("gearshape", { size: "20px" })}
-            <h2 style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
+            <h2 id="settings-modal-title" style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
               ${i18n.t("settingsTitle")}
             </h2>
           </div>
 
-          <button class="btn btn-ghost btn-icon-only" id="btn-close-settings">
+          <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-settings" aria-label="Đóng cài đặt">
             ${renderSF("xmark", { size: "14px" })}
           </button>
         </div>
@@ -67,33 +67,36 @@ export function renderSettingsModal(settingsState) {
               </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 4px;">
+            <div role="radiogroup" aria-label="${i18n.t("modelLabel")}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 4px;">
               ${(APP_CONFIG.availableModels || []).map(m => {
                 const isActive = (settingsState.model || APP_CONFIG.defaultModel) === m.id;
                 return `
-                  <div class="model-option-card ${isActive ? 'active' : ''}" data-setting-model="${m.id}" style="
+                  <button type="button" role="radio" aria-checked="${isActive ? 'true' : 'false'}" class="model-option-card ${isActive ? 'active' : ''}" data-setting-model="${m.id}" style="
                     padding: 12px 14px;
                     border-radius: var(--radius-md);
-                    border: 1.5px solid ${isActive ? 'var(--color-deep-purple)' : 'var(--border-subtle)'};
-                    background: ${isActive ? 'rgba(122, 92, 204, 0.08)' : 'var(--bg-secondary)'};
+                    border: 1.5px solid ${isActive ? 'var(--ink-purple)' : 'var(--border-subtle)'};
+                    background: ${isActive ? 'rgba(122, 92, 204, 0.08)' : 'var(--bg-tonal)'};
                     cursor: pointer;
-                    transition: all var(--transition-fast);
+                    transition: border-color var(--transition-fast), background-color var(--transition-fast);
                     display: flex;
                     flex-direction: column;
                     gap: 6px;
+                    text-align: left;
+                    width: 100%;
+                    font-family: inherit;
                   ">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                      <div style="font-size: var(--text-sm); font-weight: 800; color: ${isActive ? 'var(--color-deep-purple)' : 'var(--text-primary)'};">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px;">
+                      <div style="font-size: var(--text-sm); font-weight: 800; color: ${isActive ? 'var(--ink-purple)' : 'var(--text-primary)'};">
                         ${m.name}
                       </div>
-                      <span class="badge ${isActive ? 'badge-purple' : 'badge-gray'}" style="font-size: 10px; font-weight: 700;">
+                      <span class="badge ${isActive ? 'badge-purple' : 'badge-gray'}" style="font-size: var(--text-xs); font-weight: 700;">
                         ${m.badge}
                       </span>
                     </div>
-                    <div style="font-size: 11px; color: var(--text-secondary); line-height: 1.35;">
+                    <div style="font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.35;">
                       ${m.description}
                     </div>
-                  </div>
+                  </button>
                 `;
               }).join("")}
             </div>

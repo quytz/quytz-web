@@ -29,7 +29,7 @@ export function renderDashboard(project, appState) {
       <!-- Top Dashboard Bar - 2-Row Layout -->
       <header class="top-header-bar">
         <div class="top-header-primary">
-          <button class="btn btn-secondary btn-icon-only mobile-menu-btn" id="btn-toggle-mobile-sidebar" title="Mở danh sách dự án">
+          <button type="button" class="btn btn-secondary btn-icon-only mobile-menu-btn" id="btn-toggle-mobile-sidebar" title="Mở danh sách dự án" aria-label="Mở danh sách dự án">
             ${renderSF("line.3.horizontal", { size: "1.2rem" })}
           </button>
           <div class="top-header-title">
@@ -135,19 +135,19 @@ function renderQuizCard(quiz, project, appState) {
     <div class="glass-card quiz-card ${isFullyCompleted ? 'card-completed-rainbow' : ''}" data-quiz-id="${quiz.id}">
       <div class="quiz-card-header">
         ${appState.isMultiSelectMode ? `
-          <input type="checkbox" class="quiz-select-checkbox custom-checkbox" data-quiz-id="${quiz.id}" ${isSelectedInMulti ? 'checked' : ''}>
+          <input type="checkbox" class="quiz-select-checkbox custom-checkbox" data-quiz-id="${quiz.id}" aria-label="Chọn bộ đề ${escapeHtml(quiz.title)}" ${isSelectedInMulti ? 'checked' : ''} style="width: 22px; height: 22px; flex-shrink: 0;">
         ` : ''}
         <div class="quiz-card-title">${escapeHtml(quiz.title)}</div>
         <div class="quiz-card-actions">
           ${(isFullyCompleted || practicedCount > 0) ? `
-            <button class="btn btn-ghost btn-icon-only btn-card-reset" data-quiz-id="${quiz.id}" title="${i18n.t("resetProgress")}">
+            <button type="button" class="btn btn-ghost btn-icon-only btn-card-reset" data-quiz-id="${quiz.id}" title="${i18n.t("resetProgress")}" aria-label="${i18n.t("resetProgress")}">
               ${renderSF("arrow.counterclockwise", { size: "15px" })}
             </button>
           ` : ''}
-          <button class="btn btn-ghost btn-icon-only btn-card-edit" data-quiz-id="${quiz.id}" title="Chỉnh sửa câu hỏi">
+          <button type="button" class="btn btn-ghost btn-icon-only btn-card-edit" data-quiz-id="${quiz.id}" title="Chỉnh sửa câu hỏi" aria-label="Chỉnh sửa câu hỏi">
             ${renderSF("square.and.pencil", { size: "15px" })}
           </button>
-          <button class="btn btn-ghost btn-icon-only btn-card-menu" data-quiz-id="${quiz.id}" title="Tùy chọn">
+          <button type="button" class="btn btn-ghost btn-icon-only btn-card-menu" data-quiz-id="${quiz.id}" title="Tùy chọn" aria-label="Tùy chọn bộ đề">
             ${renderSF("ellipsis", { size: "14px" })}
           </button>
         </div>

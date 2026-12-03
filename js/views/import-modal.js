@@ -24,13 +24,13 @@ export function renderImportModal(project, modalState) {
 
   return `
     <div class="modal-overlay open" id="import-modal-overlay">
-      <div class="modal-container" style="max-width: 780px; width: 100%; max-height: 88vh;">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="import-modal-title" style="max-width: 780px; width: 100%; max-height: 88vh;">
         <!-- Header -->
         <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            ${renderSF("sparkles", { size: "22px" })}
+            ${renderSF("doc.text", { size: "22px" })}
             <div>
-              <h2 style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
+              <h2 id="import-modal-title" style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
                 ${i18n.t("importDoc")}
               </h2>
               <div style="font-size: var(--text-xs); color: var(--text-secondary);">
@@ -39,7 +39,7 @@ export function renderImportModal(project, modalState) {
             </div>
           </div>
 
-          <button class="btn btn-ghost btn-icon-only" id="btn-close-import">
+          <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-import" aria-label="Đóng cửa sổ nhập tài liệu">
             ${renderSF("xmark", { size: "14px" })}
           </button>
         </div>

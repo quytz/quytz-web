@@ -9,7 +9,7 @@ export function renderSetupWizardModal(wizardState) {
 
   return `
     <div class="modal-overlay open" id="setup-wizard-overlay">
-      <div class="modal-container" style="max-width: 680px; width: 100%; min-height: auto; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-label="Cấu hình ban đầu Quýtz" style="max-width: 680px; width: 100%; min-height: auto; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
         <!-- Wizard Step Header Indicator -->
         <div style="padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); flex-shrink: 0;">
           <div style="display: flex; gap: 8px; width: 100%;">
@@ -68,15 +68,15 @@ export function renderSetupWizardModal(wizardState) {
     <!-- Why API Key Popup Dialog -->
     ${wizardState.showWhyKeyPopup ? `
       <div class="modal-overlay open" id="why-key-popup-overlay" style="z-index: 1100;">
-        <div class="modal-container" style="max-width: min(600px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="why-key-popup-title" style="max-width: min(600px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
           <div class="modal-header">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 20px;">🔑</span>
-              <div style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="why-key-popup-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
                 ${i18n.t("whyApiKeyPopupTitle")}
               </div>
             </div>
-            <button class="btn btn-ghost btn-icon-only" id="btn-close-why-key-popup">✕</button>
+            <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-why-key-popup" aria-label="Đóng giải đáp API Key">✕</button>
           </div>
           <div class="modal-body" style="padding: 1.25rem; font-size: var(--text-sm); line-height: 1.65; color: var(--text-primary); display: flex; flex-direction: column; gap: 14px; overflow-y: auto;">
             <!-- Section 1: API Key là gì? -->

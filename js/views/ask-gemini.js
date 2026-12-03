@@ -9,17 +9,17 @@ export function renderAskGeminiModal(question, askState) {
 
   return `
     <div class="modal-overlay open" id="ask-gemini-modal-overlay">
-      <div class="modal-container" style="max-width: 760px; width: 100%; height: 85vh;">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="ask-gemini-modal-title" style="max-width: 760px; width: 100%; height: 85vh;">
         <!-- Header -->
         <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            ${renderSF("sparkles", { size: "22px" })}
-            <h2 style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
+            ${renderSF("lightbulb", { size: "22px" })}
+            <h2 id="ask-gemini-modal-title" style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
               Hỏi Gemini AI về Câu hỏi này
             </h2>
           </div>
 
-          <button class="btn btn-ghost btn-icon-only" id="btn-close-ask-gemini">
+          <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-ask-gemini" aria-label="Đóng hộp thoại Hỏi Gemini AI">
             ${renderSF("xmark", { size: "14px" })}
           </button>
         </div>

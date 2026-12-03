@@ -16,9 +16,9 @@ export function renderEndingModal(quiz, progress, onRedoWrong, onReviewAnswers, 
 
   return `
     <div class="modal-overlay open" id="ending-modal-overlay">
-      <div class="modal-container" style="max-width: 540px; width: 100%;">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="ending-modal-title" style="max-width: 540px; width: 100%;">
         <div class="modal-header" style="text-align: center; justify-content: center;">
-          <h2 style="font-size: var(--text-xl); font-weight: 800; color: var(--text-primary);">
+          <h2 id="ending-modal-title" style="font-size: var(--text-xl); font-weight: 800; color: var(--text-primary);">
             ${i18n.t("quizFinishedTitle")}
           </h2>
         </div>
@@ -115,13 +115,13 @@ export function bindEndingModalEvents(onRedoWrong, onReviewAnswers, onBackDashbo
 export function renderNationalAnthemModal() {
   return `
     <div class="modal-overlay open" id="national-anthem-modal-overlay" style="z-index: 1200;">
-      <div class="modal-container" style="max-width: 540px; width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column; text-align: center;">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="anthem-modal-title" style="max-width: 540px; width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column; text-align: center;">
         <div class="modal-header" style="justify-content: center; position: relative;">
           <div style="font-size: 22px; margin-right: 6px;">🇻🇳</div>
-          <h2 style="font-size: var(--text-lg); font-weight: 800; color: var(--color-coral-red);">
+          <h2 id="anthem-modal-title" style="font-size: var(--text-lg); font-weight: 800; color: var(--ink-coral);">
             TIẾN QUÂN CA
           </h2>
-          <button class="btn btn-ghost btn-icon-only" id="btn-close-anthem" style="position: absolute; right: 12px; top: 10px;">
+          <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-anthem" aria-label="Đóng Tiến Quân Ca" style="position: absolute; right: 12px; top: 10px;">
             ${renderSF("xmark", { size: "14px" })}
           </button>
         </div>

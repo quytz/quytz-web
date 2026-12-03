@@ -16,14 +16,14 @@ export function renderQuizEditorModal(quiz, editorState) {
 
   return `
     <div class="modal-overlay open" id="editor-modal-overlay">
-      <div class="modal-container editor-modal-container">
+      <div class="modal-container editor-modal-container" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
         <!-- Header -->
         <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 8px;">
             ${renderSF("square.and.pencil", { size: "22px" })}
             <div>
-              <h2 style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
-                Chỉnh sửa Bộ đề: ${escapeHtml(quiz.title)}
+              <h2 id="editor-modal-title" style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
+                Chỉnh sửa bộ đề: ${escapeHtml(quiz.title)}
               </h2>
               <div style="font-size: var(--text-xs); color: var(--text-secondary);">
                 ${questions.length} câu hỏi trong bộ đề
@@ -31,7 +31,7 @@ export function renderQuizEditorModal(quiz, editorState) {
             </div>
           </div>
 
-          <button class="btn btn-ghost btn-icon-only" id="btn-close-editor">
+          <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-editor" aria-label="Đóng trình chỉnh sửa bộ đề">
             ${renderSF("xmark", { size: "14px" })}
           </button>
         </div>
@@ -67,14 +67,14 @@ export function renderQuizEditorModal(quiz, editorState) {
                 if (qPart === "part3") partBadge = "P.III";
 
                 return `
-                  <div class="project-item ${idx === currentIdx ? 'active' : ''}" data-editor-q-idx="${idx}">
-                    <span class="badge ${idx === currentIdx ? 'badge-blue' : 'badge-gray'}" style="font-size: 10px;">
-                      ${partBadge} • Câu ${idx + 1}
+                  <button type="button" class="project-item ${idx === currentIdx ? 'active' : ''}" data-editor-q-idx="${idx}">
+                    <span class="badge ${idx === currentIdx ? 'badge-blue' : 'badge-gray'}" style="font-size: var(--text-xs);">
+                      ${partBadge} — Câu ${idx + 1}
                     </span>
                     <div style="font-size: var(--text-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1;">
                       ${escapeHtml(q.text || 'Câu hỏi chưa có nội dung...')}
                     </div>
-                  </div>
+                  </button>
                 `;
               }).join('')}
             </div>

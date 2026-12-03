@@ -79,17 +79,17 @@ export function renderFeedbackModal(feedbackState) {
 
   return `
     <div class="modal-overlay open" id="feedback-modal-overlay">
-      <div class="modal-container" style="max-width: min(680px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" style="max-width: min(680px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
         <!-- Header -->
         <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 8px;">
             ${renderSF("bubble.left.and.bubble.right", { size: "20px", extraClass: "text-blue" })}
-            <h2 style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
+            <h2 id="feedback-modal-title" style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
               Gửi Phản Hồi & Báo Lỗi
             </h2>
           </div>
 
-          <button class="btn btn-ghost btn-icon-only" id="btn-close-feedback" title="Đóng">
+          <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-feedback" title="Đóng" aria-label="Đóng hộp thoại phản hồi">
             ${renderSF("xmark", { size: "14px" })}
           </button>
         </div>

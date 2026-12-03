@@ -21,12 +21,12 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
 
   return `
     <div class="modal-overlay open" id="review-modal-overlay">
-      <div class="modal-container" style="max-width: 820px; width: 100%; height: 85vh;">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="review-modal-title" style="max-width: 820px; width: 100%; height: 85vh;">
         <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 8px;">
             ${renderSF("book.closed", { size: "22px" })}
             <div>
-              <h2 style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
+              <h2 id="review-modal-title" style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary);">
                 ${i18n.t("reviewTitle")}
               </h2>
               <div style="font-size: var(--text-xs); color: var(--text-secondary);">
@@ -45,7 +45,7 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
               </button>
             </div>
 
-            <button class="btn btn-ghost btn-icon-only" id="btn-close-review">
+            <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-review" aria-label="Đóng xem lại đáp án">
               ${renderSF("xmark", { size: "14px" })}
             </button>
           </div>

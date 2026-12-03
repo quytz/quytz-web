@@ -53,7 +53,7 @@ export function renderFlashcardView(project, quiz, cardState) {
       <div class="study-body-split">
         <div class="flashcard-stage">
           ${currentItem ? `
-            <div class="flashcard-3d-box ${isFlipped ? 'flipped' : ''}" id="flashcard-3d-box">
+            <div class="flashcard-3d-box ${isFlipped ? 'flipped' : ''}" id="flashcard-3d-box" role="button" tabindex="0" aria-pressed="${isFlipped ? 'true' : 'false'}" aria-label="${isFlipped ? 'Mặt đáp án, nhấn Space hoặc Enter để lật lại' : 'Mặt câu hỏi, nhấn Space hoặc Enter để lật thẻ'}">
               <!-- FRONT FACE -->
               <div class="flashcard-face face-front">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -246,13 +246,21 @@ export function bindFlashcardEvents(project, quiz, cardState, handlers) {
   const finishBtn = document.getElementById("btn-finish-dashboard");
   if (finishBtn) finishBtn.onclick = () => handlers.onQuit();
 
-  // 3D Card Tap Flip
+  // 3D Card Tap & Keyboard Flip
   const cardBox = document.getElementById("flashcard-3d-box");
   if (cardBox) {
-    cardBox.onclick = () => {
+    const toggleFlip = () => {
       cardBox.classList.toggle("flipped");
       cardState.isFlipped = cardBox.classList.contains("flipped");
+      cardBox.setAttribute("aria-pressed", cardState.isFlipped ? "true" : "false");
       if (handlers.onFlip) handlers.onFlip(cardState.isFlipped);
+    };
+    cardBox.onclick = toggleFlip;
+    cardBox.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFlip();
+      }
     };
   }
 
