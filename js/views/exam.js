@@ -100,7 +100,7 @@ export function renderExamView(project, quiz, examState) {
 
         <!-- Main Question & Options Area (Center) -->
         <div class="study-main-area">
-          <div class="question-box">
+          <div class="question-box has-reg-marks">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
               <div style="display: flex; align-items: center; gap: 6px;">
                 <span class="badge ${partBadgeColor}">${partBadgeText}</span>
@@ -398,8 +398,9 @@ function renderExamNavSections(project, qList, currentIdx, examState) {
     else if (hasAns) navClass = "answered-exam";
 
     return `
-      <button class="nav-item-btn ${navClass}" data-nav-idx="${idx}">
-        ${idx + 1}
+      <button type="button" class="nav-item-btn ${navClass}" data-nav-idx="${idx}" aria-label="Câu ${idx + 1} — ${hasAns ? 'Đã trả lời' : 'Chưa trả lời'}" aria-current="${isCur ? 'true' : 'false'}">
+        <span>${idx + 1}</span>
+        ${hasAns ? `<span class="nav-status-mark" aria-hidden="true">●</span>` : ''}
       </button>
     `;
   };

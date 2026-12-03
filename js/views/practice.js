@@ -84,7 +84,7 @@ export function renderPracticeView(project, quiz, practiceState) {
 
         <!-- Main Question & Options Area (Center) -->
         <div class="study-main-area">
-          <div class="question-box">
+          <div class="question-box has-reg-marks">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
               <div style="display: flex; align-items: center; gap: 6px;">
                 <span class="badge ${partBadgeColor}">${partBadgeText}</span>
@@ -449,12 +449,29 @@ function renderPracticeNavSections(project, qList, currentIdx, practiceState) {
     const score = hasAns ? scoreQuestion(q, qAns) : null;
 
     let navClass = "";
+    let statusMark = "";
+    let statusLabel = "Chưa làm";
     if (isCur) navClass = "current";
-    else if (hasAns) navClass = score.isFullyCorrect ? "answered-correct" : (score.earnedPoints > 0 ? "answered-partial" : "answered-wrong");
+    if (hasAns) {
+      if (score.isFullyCorrect) {
+        if (!isCur) navClass = "answered-correct";
+        statusMark = "✓";
+        statusLabel = "Đúng";
+      } else if (score.earnedPoints > 0) {
+        if (!isCur) navClass = "answered-partial";
+        statusMark = "◐";
+        statusLabel = "Đúng một phần";
+      } else {
+        if (!isCur) navClass = "answered-wrong";
+        statusMark = "✕";
+        statusLabel = "Sai";
+      }
+    }
 
     return `
-      <button class="nav-item-btn ${navClass}" data-nav-idx="${idx}">
-        ${idx + 1}
+      <button type="button" class="nav-item-btn ${navClass}" data-nav-idx="${idx}" aria-label="Câu ${idx + 1} — ${statusLabel}" aria-current="${isCur ? 'true' : 'false'}">
+        <span>${idx + 1}</span>
+        ${statusMark ? `<span class="nav-status-mark" aria-hidden="true">${statusMark}</span>` : ''}
       </button>
     `;
   };

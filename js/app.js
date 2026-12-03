@@ -359,7 +359,7 @@ class QuizMasterApp {
   openExamTimerModal(quizId) {
     const project = this.getSelectedProject();
     if (!project) return;
-    const quiz = project.quizzes.find(q => q.id === quizId);
+    const quiz = project.quizzes.find(q => q.id === quizId) || (this.activeQuiz?.id === quizId ? this.activeQuiz : null);
     if (!quiz) return;
 
     const initialDuration = quiz.durationMinutes || (quiz.quizType === "languageLearning" || project.projectType === "thptQuocGia" ? 50 : 45);
@@ -378,7 +378,7 @@ class QuizMasterApp {
     const project = this.getSelectedProject();
     if (!project) return;
 
-    let quiz = project.quizzes.find(q => q.id === quizId);
+    let quiz = project.quizzes.find(q => q.id === quizId) || (this.activeQuiz?.id === quizId ? this.activeQuiz : null);
     if (!quiz) return;
 
     telemetry.trackExamMode("exam");
@@ -495,7 +495,7 @@ class QuizMasterApp {
     const project = this.getSelectedProject();
     if (!project) return;
 
-    const quiz = project.quizzes.find(q => q.id === quizId);
+    const quiz = project.quizzes.find(q => q.id === quizId) || (this.activeQuiz?.id === quizId ? this.activeQuiz : null);
     if (!quiz) return;
 
     telemetry.trackExamMode("flashcard");
@@ -644,7 +644,8 @@ class QuizMasterApp {
       quizType: project.projectType
     });
 
-    project.quizzes.push(comboQuiz);
+    this.activeProject = project;
+    this.activeQuiz = comboQuiz;
     this.appState.isMultiSelectMode = false;
     this.appState.selectedQuizIds.clear();
 
@@ -870,7 +871,7 @@ class QuizMasterApp {
   openExamTimerModal(quizId) {
     const project = this.getSelectedProject();
     if (!project) return;
-    const quiz = project.quizzes.find(q => q.id === quizId);
+    const quiz = project.quizzes.find(q => q.id === quizId) || (this.activeQuiz?.id === quizId ? this.activeQuiz : null);
     if (!quiz) return;
 
     this.activeModal = "examTimer";

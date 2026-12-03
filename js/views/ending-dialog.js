@@ -9,10 +9,7 @@ import { renderSF } from "../components/icons.js";
 export function renderEndingModal(quiz, progress, onRedoWrong, onReviewAnswers, onBackDashboard) {
   const scoreRes = calculateQuizScore(quiz, progress);
   const totalQ = quiz.questions.length;
-  const isPerfect = scoreRes.percentage === 100;
-  const starCount = scoreRes.percentage >= 85 ? 3 : (scoreRes.percentage >= 60 ? 2 : (scoreRes.percentage >= 30 ? 1 : 0));
-
-  const starsHtml = "⭐".repeat(starCount) + "☆".repeat(3 - starCount);
+  const isPass = scoreRes.percentage >= 50;
 
   return `
     <div class="modal-overlay open" id="ending-modal-overlay">
@@ -24,26 +21,16 @@ export function renderEndingModal(quiz, progress, onRedoWrong, onReviewAnswers, 
         </div>
 
         <div class="modal-body" style="text-align: center;">
-          <div style="margin-bottom: 12px; color: ${isPerfect ? 'var(--color-sunset-orange)' : 'var(--color-ocean-blue)'};">
-            ${renderSF(isPerfect ? "trophy" : "target", { size: "54px" })}
-          </div>
-
-          <div style="font-size: 32px; letter-spacing: 4px; margin-bottom: 16px;">
-            ${starsHtml}
+          <div class="score-stamp has-reg-marks ${isPass ? '' : 'is-review'}">
+            ${scoreRes.isTHPT ? `ĐẠT ${scoreRes.scoreOutOf10} / 10` : `HOÀN THÀNH ${scoreRes.percentage}%`}
           </div>
 
           ${scoreRes.isTHPT ? `
-            <div style="font-size: var(--text-3xl); font-weight: 900; color: var(--color-emerald-mint);">
-              ${scoreRes.scoreOutOf10} <span style="font-size: var(--text-lg); color: var(--text-secondary); font-weight: 600;">/ 10.0 đ</span>
-            </div>
-            <div style="font-size: var(--text-sm); font-weight: 700; color: var(--color-ocean-blue); margin-top: 4px;">
+            <div style="font-size: var(--text-sm); font-weight: 700; color: var(--text-secondary); margin-top: 2px;">
               Mức độ hoàn thành: ${scoreRes.percentage}% (${scoreRes.correctCount} / ${totalQ} câu hoàn thành)
             </div>
           ` : `
-            <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--color-emerald-mint);">
-              ${scoreRes.percentage}%
-            </div>
-            <div style="font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary); margin-top: 4px;">
+            <div style="font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary); margin-top: 2px;">
               ${i18n.t("masteryLevel")}: ${scoreRes.correctCount} / ${totalQ} câu đúng
             </div>
           `}
@@ -51,31 +38,31 @@ export function renderEndingModal(quiz, progress, onRedoWrong, onReviewAnswers, 
           <!-- THPT Breakdown -->
           ${scoreRes.isTHPT ? `
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 20px 0 12px;">
-              <div class="glass-card" style="padding: 10px 6px; text-align: center; border-color: rgba(var(--color-citrus-rgb), 0.3);">
-                <div style="font-size: 11px; font-weight: 800; color: var(--color-ocean-blue);">PHẦN I</div>
-                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px;">${scoreRes.parts.part1.earned}đ</div>
-                <div style="font-size: 10px; color: var(--text-secondary);">${scoreRes.parts.part1.correctCount}/${scoreRes.parts.part1.count} câu</div>
+              <div class="tonal-panel" style="padding: 10px 6px; text-align: center;">
+                <div style="font-size: var(--text-xs); font-weight: 800; color: var(--ink-citrus);">Phần I</div>
+                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part1.earned}đ</div>
+                <div style="font-size: var(--text-xs); color: var(--text-secondary);">${scoreRes.parts.part1.correctCount}/${scoreRes.parts.part1.count} câu</div>
               </div>
-              <div class="glass-card" style="padding: 10px 6px; text-align: center; border-color: rgba(122, 92, 204, 0.3);">
-                <div style="font-size: 11px; font-weight: 800; color: var(--color-deep-purple);">PHẦN II</div>
-                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px;">${scoreRes.parts.part2.earned}đ</div>
-                <div style="font-size: 10px; color: var(--text-secondary);">${scoreRes.parts.part2.correctCount}/${scoreRes.parts.part2.count} câu</div>
+              <div class="tonal-panel" style="padding: 10px 6px; text-align: center;">
+                <div style="font-size: var(--text-xs); font-weight: 800; color: var(--ink-purple);">Phần II</div>
+                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part2.earned}đ</div>
+                <div style="font-size: var(--text-xs); color: var(--text-secondary);">${scoreRes.parts.part2.correctCount}/${scoreRes.parts.part2.count} câu</div>
               </div>
-              <div class="glass-card" style="padding: 10px 6px; text-align: center; border-color: rgba(245, 158, 11, 0.3);">
-                <div style="font-size: 11px; font-weight: 800; color: var(--color-sunset-orange);">PHẦN III</div>
-                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px;">${scoreRes.parts.part3.earned}đ</div>
-                <div style="font-size: 10px; color: var(--text-secondary);">${scoreRes.parts.part3.correctCount}/${scoreRes.parts.part3.count} câu</div>
+              <div class="tonal-panel" style="padding: 10px 6px; text-align: center;">
+                <div style="font-size: var(--text-xs); font-weight: 800; color: var(--ink-citrus);">Phần III</div>
+                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part3.earned}đ</div>
+                <div style="font-size: var(--text-xs); color: var(--text-secondary);">${scoreRes.parts.part3.correctCount}/${scoreRes.parts.part3.count} câu</div>
               </div>
             </div>
           ` : `
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0 12px;">
-              <div class="glass-card" style="padding: 12px; text-align: center; border-color: rgba(46, 158, 102, 0.3);">
-                <div style="font-size: var(--text-xl); font-weight: 800; color: var(--color-emerald-mint);">${scoreRes.correctCount}</div>
-                <div style="font-size: var(--text-xs); color: var(--text-secondary);">Câu làm Đúng</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 12px;">
+              <div class="tonal-panel" style="padding: 12px; text-align: center;">
+                <div style="font-size: var(--text-xl); font-weight: 800; color: var(--ink-mint); font-variant-numeric: tabular-nums;">${scoreRes.correctCount}</div>
+                <div style="font-size: var(--text-xs); color: var(--text-secondary);">Câu làm đúng</div>
               </div>
-              <div class="glass-card" style="padding: 12px; text-align: center; border-color: rgba(214, 71, 82, 0.3);">
-                <div style="font-size: var(--text-xl); font-weight: 800; color: var(--color-coral-red);">${scoreRes.wrongCount}</div>
-                <div style="font-size: var(--text-xs); color: var(--text-secondary);">Câu làm Sai / Chưa xong</div>
+              <div class="tonal-panel" style="padding: 12px; text-align: center;">
+                <div style="font-size: var(--text-xl); font-weight: 800; color: var(--ink-coral); font-variant-numeric: tabular-nums;">${scoreRes.wrongCount}</div>
+                <div style="font-size: var(--text-xs); color: var(--text-secondary);">Câu làm sai / Chưa xong</div>
               </div>
             </div>
           `}
