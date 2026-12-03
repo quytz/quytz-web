@@ -25,7 +25,9 @@ const SF_ICONS = {
   "shuffle": `<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>`,
   "square.stack": `<path d="M4 7V4a2 2 0 0 1 2-2h8.5L20 7.5V17a2 2 0 0 1-2 2h-3"/><rect width="14" height="14" x="2" y="7" rx="2"/>`,
   "checklist": `<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/><path d="M7 8h2M7 12h2M7 16h2"/>`,
-  "sparkles": `<path d="m12 3-1.9 4.3L5.8 9.2l4.3 1.9L12 15.4l1.9-4.3 4.3-1.9-4.3-1.9L12 3z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/>`,
+  "cpu": `<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>`,
+  "wand.and.rays": `<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/>`,
+  "sparkles": `<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/>`,
   "arrow.left": `<path d="M19 12H5M12 19l-7-7 7-7"/>`,
   "arrow.right": `<path d="M5 12h14M12 5l7 7-7 7"/>`,
   "trophy": `<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16M12 15a6 6 0 0 0 6-6V3H6v6a6 6 0 0 0 6 6z"/><path d="M12 15v7"/>`,
@@ -55,7 +57,7 @@ const SF_ICONS = {
  * @returns {string} SVG markup string.
  */
 export function renderSF(name, options = {}) {
-  const innerPaths = SF_ICONS[name] || SF_ICONS["sparkles"];
+  const innerPaths = SF_ICONS[name] || SF_ICONS["info.circle"];
   const size = options.size || "1.1em";
   const extraClass = options.extraClass ? ` ${options.extraClass}` : "";
   const strokeWidth = options.strokeWidth || 2;

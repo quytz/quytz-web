@@ -65,11 +65,11 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
             const isPart1 = !isPart2 && !isPart3;
 
             return `
-              <div class="glass-card" style="margin-bottom: 16px; border-left: 4px solid ${scoreRes.isFullyCorrect ? 'var(--color-emerald-mint)' : (scoreRes.earnedPoints > 0 ? 'var(--color-sunset-orange)' : 'var(--color-coral-red)')};">
+              <div class="glass-card" style="margin-bottom: 14px; border-color: ${scoreRes.isFullyCorrect ? 'rgba(var(--color-mint-rgb), 0.45)' : (scoreRes.earnedPoints > 0 ? 'rgba(var(--color-citrus-rgb), 0.45)' : 'rgba(var(--color-coral-rgb), 0.45)')};">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
                   <div style="display: flex; align-items: center; gap: 6px;">
                     <span class="badge ${scoreRes.isFullyCorrect ? 'badge-green' : (scoreRes.earnedPoints > 0 ? 'badge-orange' : 'badge-red')}">
-                      ${scoreRes.isFullyCorrect ? renderSF("checkmark", { size: "11px" }) + ' Đúng' : (scoreRes.earnedPoints > 0 ? renderSF("checkmark", { size: "11px" }) + ' Một phần' : renderSF("xmark", { size: "11px" }) + ' Sai')} • Câu ${idx + 1}
+                      ${scoreRes.isFullyCorrect ? renderSF("checkmark", { size: "11px" }) + ' Đúng' : (scoreRes.earnedPoints > 0 ? renderSF("checkmark", { size: "11px" }) + ' Một phần' : renderSF("xmark", { size: "11px" }) + ' Sai')} — Câu ${idx + 1}
                     </span>
                     <span class="badge badge-gray">+${scoreRes.earnedPoints} / ${scoreRes.maxPoints} đ</span>
                   </div>

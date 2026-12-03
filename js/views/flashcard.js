@@ -27,10 +27,10 @@ export function renderFlashcardView(project, quiz, cardState) {
 
         <div class="study-header-center">
           <div class="study-header-title">
-            ${escapeHtml(quiz.title)} • <span style="color: var(--color-deep-purple);">${isLL ? 'Thẻ từ vựng CEFR' : i18n.t("flashcardMode")}</span>
+            ${escapeHtml(quiz.title)} — <span style="color: var(--ink-purple);">${isLL ? 'Thẻ từ vựng CEFR' : i18n.t("flashcardMode")}</span>
           </div>
           <div class="study-header-counter">
-            Vòng ${cardState.studyRound} • Còn lại ${remainingCount} thẻ
+            Vòng ${cardState.studyRound} — Còn lại ${remainingCount} thẻ
           </div>
         </div>
 
@@ -126,15 +126,15 @@ export function renderFlashcardView(project, quiz, cardState) {
 
             <!-- Action Buttons Bar -->
             <div class="flashcard-actions-bar">
-              <button class="btn btn-secondary" id="btn-card-prev" ${(isLL ? cardState.vocabHistory.length === 0 : cardState.historyStack.length === 0) ? 'disabled' : ''}>
-                <span>←</span> ${i18n.t("prevCard")}
+              <button type="button" class="btn btn-secondary" id="btn-card-prev" ${(isLL ? cardState.vocabHistory.length === 0 : cardState.historyStack.length === 0) ? 'disabled' : ''}>
+                ${i18n.t("prevCard")}
               </button>
 
-              <button class="btn btn-primary btn-green" id="btn-card-correct">
+              <button type="button" class="btn ${isFlipped ? 'btn-primary btn-green' : 'btn-secondary'}" id="btn-card-correct">
                 Đã thuộc bài (1)
               </button>
 
-              <button class="btn btn-primary btn-red" id="btn-card-wrong">
+              <button type="button" class="btn ${isFlipped ? 'btn-primary btn-red' : 'btn-secondary'}" id="btn-card-wrong">
                 Chưa thuộc (2)
               </button>
             </div>
@@ -174,11 +174,11 @@ export function renderFlashcardView(project, quiz, cardState) {
         <div class="shortcuts-hint">
           <span>Phím tắt:</span>
           <span class="kbd-tag">Spacebar</span> <span>Lật thẻ</span>
-          <span>•</span>
+          <span>/</span>
           <span class="kbd-tag">1</span> hoặc <span class="kbd-tag">V</span> <span>Đã thuộc</span>
-          <span>•</span>
+          <span>/</span>
           <span class="kbd-tag">2</span> hoặc <span class="kbd-tag">X</span> <span>Chưa thuộc</span>
-          <span>•</span>
+          <span>/</span>
           <span class="kbd-tag">←</span> <span>Thẻ trước</span>
         </div>
       </footer>

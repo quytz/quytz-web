@@ -27,20 +27,20 @@ export function renderAskGeminiModal(question, askState) {
         <!-- Body -->
         <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px;">
           <!-- Rate Limit Warning Banner -->
-          <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: var(--radius-md); background: rgba(224, 117, 51, 0.12); border: 1px solid rgba(224, 117, 51, 0.35);">
-            <span style="color: var(--color-sunset-orange);">${renderSF("info.circle", { size: "18px" })}</span>
+          <div class="tonal-panel" style="display: flex; align-items: flex-start; gap: 10px; border-color: rgba(224, 117, 51, 0.35);">
+            <span style="color: var(--ink-citrus);">${renderSF("info.circle", { size: "18px" })}</span>
             <div>
-              <div style="font-size: var(--text-xs); font-weight: 800; color: var(--color-sunset-orange);">
-                CẢNH BÁO GIỚI HẠN API (API RATE LIMIT):
+              <div style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-citrus);">
+                Lưu ý giới hạn API
               </div>
-              <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">
-                Chỉ nên đặt câu hỏi trực tiếp cho AI đối với những câu thực sự quan trọng hoặc phức tạp để tránh quá tải hạn ngạch sử dụng Google AI Studio API Key của bạn.
+              <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 2px;">
+                Chỉ nên đặt câu hỏi trực tiếp cho AI đối với những câu thực sự quan trọng hoặc phức tạp để tránh quá tải hạn ngạch Google AI Studio API Key của bạn. Nội dung AI chỉ mang tính tham khảo — hãy kiểm tra lại với đáp án chính thức.
               </div>
             </div>
           </div>
 
-          <!-- Question Preview Card -->
-          <div class="glass-card">
+          <!-- Question Preview -->
+          <div class="modal-section">
             <span class="badge badge-blue" style="margin-bottom: 8px;">Câu hỏi đang xem</span>
             <div style="font-size: var(--text-base); font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">
               ${formatMarkdownHTML(question.text)}
@@ -50,7 +50,7 @@ export function renderAskGeminiModal(question, askState) {
               ${question.options.map(opt => {
                 const isCorrect = opt.id === question.options[question.correctAnswerIndex]?.id;
                 return `
-                  <div style="font-size: var(--text-xs); color: ${isCorrect ? 'var(--color-emerald-mint)' : 'var(--text-secondary)'}; font-weight: ${isCorrect ? '700' : '400'};">
+                  <div style="font-size: var(--text-xs); color: ${isCorrect ? 'var(--ink-mint)' : 'var(--text-secondary)'}; font-weight: ${isCorrect ? '700' : '400'};">
                     ${opt.label}. ${escapeHtml(opt.text)} ${isCorrect ? '✓ (Đáp án đúng)' : ''}
                   </div>
                 `;
@@ -77,13 +77,13 @@ export function renderAskGeminiModal(question, askState) {
           </div>
 
           <!-- Custom Query Input -->
-          <div class="glass-card">
-            <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 6px;">
-              Thắc mắc cụ thể của bạn (Tùy chọn):
+          <div class="modal-section">
+            <label for="ask-user-query-input" style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 6px;">
+              Thắc mắc cụ thể của bạn (tùy chọn)
             </label>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <input type="text" class="form-input" id="ask-user-query-input" placeholder="Ví dụ: Tại sao phương án B lại sai trong trường hợp này?..." value="${escapeHtml(askState.userQuery || '')}" style="flex: 1; min-width: 200px;">
-              <button class="btn btn-primary" id="btn-send-gemini-query" ${isQuerying ? 'disabled' : ''}>
+              <button type="button" class="btn btn-primary" id="btn-send-gemini-query" ${isQuerying ? 'disabled' : ''}>
                 Gửi tới Gemini
               </button>
             </div>
@@ -92,8 +92,8 @@ export function renderAskGeminiModal(question, askState) {
           <!-- Loading State -->
           ${isQuerying ? `
             <div style="text-align: center; padding: 24px;">
-              <div style="font-size: 28px; animation: pulse 1s infinite; margin-bottom: 8px;">✨</div>
-              <div style="font-size: var(--text-sm); font-weight: 700; color: var(--color-ocean-blue);">
+              <div style="margin-bottom: 8px; color: var(--ink-citrus);">${renderSF("lightbulb", { size: "26px" })}</div>
+              <div style="font-size: var(--text-sm); font-weight: 700; color: var(--ink-citrus);">
                 Gemini AI đang phân tích và soạn câu trả lời chi tiết...
               </div>
             </div>
@@ -101,18 +101,18 @@ export function renderAskGeminiModal(question, askState) {
 
           <!-- Error Alert -->
           ${errorMsg ? `
-            <div style="padding: 12px; border-radius: var(--radius-sm); background: rgba(214, 71, 82, 0.12); border: 1px solid var(--color-coral-red); color: var(--color-coral-red); font-size: var(--text-xs); font-weight: 600;">
+            <div style="padding: 12px; border-radius: var(--radius-sm); background: rgba(var(--color-coral-rgb), 0.10); border: 1px solid var(--ink-coral); color: var(--ink-coral); font-size: var(--text-xs); font-weight: 600;">
               ✕ Lỗi: ${escapeHtml(errorMsg)}
             </div>
           ` : ''}
 
-          <!-- AI Response Card -->
+          <!-- AI Response -->
           ${aiText && !isQuerying ? `
-            <div class="glass-card" style="border-left: 4px solid var(--color-ocean-blue);">
+            <div class="tonal-panel" style="border-color: rgba(var(--color-citrus-rgb), 0.35);">
               <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
-                <span style="color: var(--color-ocean-blue);">✨</span>
-                <span style="font-size: var(--text-sm); font-weight: 800; color: var(--color-ocean-blue);">
-                  Giải thích Chi tiết từ Gemini AI:
+                <span style="color: var(--ink-citrus);">${renderSF("lightbulb", { size: "15px" })}</span>
+                <span style="font-size: var(--text-sm); font-weight: 800; color: var(--ink-citrus);">
+                  Giải thích chi tiết từ Gemini AI
                 </span>
               </div>
               <div style="font-size: var(--text-sm); line-height: 1.6; color: var(--text-primary);">

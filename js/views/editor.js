@@ -92,9 +92,9 @@ export function renderQuizEditorModal(quiz, editorState) {
                 </div>
 
                 <!-- Part / Question Type Selector -->
-                <div class="glass-card">
+                <div class="tonal-panel">
                   <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 6px;">
-                    DẠNG CÂU HỎI / PHẦN THI:
+                    Dạng câu hỏi / Phần thi
                   </label>
                   <div class="segmented-control" style="width: 100%;">
                     <button class="segment-btn ${isPart1 ? 'active' : ''}" data-set-part="part1" style="flex: 1;">
@@ -110,14 +110,14 @@ export function renderQuizEditorModal(quiz, editorState) {
                 </div>
 
                 <div>
-                  <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">NỘI DUNG CÂU HỎI:</label>
+                  <label for="editor-q-text" style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Nội dung câu hỏi</label>
                   <textarea class="form-textarea" id="editor-q-text" rows="3" style="width: 100%; resize: vertical;">${escapeHtml(currentQ.text)}</textarea>
                 </div>
 
                 <!-- FORM FOR PART 1: 4 Options Multiple Choice -->
                 ${isPart1 ? `
                   <div>
-                    <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 8px;">CÁC PHƯƠNG ÁN LỰA CHỌN (TÍCH CHỌN ĐÁP ÁN ĐÚNG):</label>
+                    <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 8px;">Các phương án lựa chọn (chọn đáp án đúng)</label>
                     <div style="display: flex; flex-direction: column; gap: 8px;">
                       ${currentQ.options.map((opt, optIdx) => {
                         const isCorrect = currentQ.correctAnswerIndex === optIdx;
@@ -174,7 +174,7 @@ export function renderQuizEditorModal(quiz, editorState) {
                 ` : ''}
 
                 <div>
-                  <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">GIẢI THÍCH CHI TIẾT (TÙY CHỌN):</label>
+                  <label for="editor-q-explanation" style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Giải thích chi tiết (tùy chọn)</label>
                   <textarea class="form-textarea" id="editor-q-explanation" rows="3" style="width: 100%; resize: vertical;">${escapeHtml(currentQ.explanation || '')}</textarea>
                 </div>
               </div>

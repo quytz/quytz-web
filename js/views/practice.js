@@ -33,13 +33,13 @@ export function renderPracticeView(project, quiz, practiceState) {
   let partBadgeText = "Trắc nghiệm";
   let partBadgeColor = "badge-blue";
   if (isPart2) {
-    partBadgeText = "PHẦN II • Đúng / Sai (4 ý)";
+    partBadgeText = "Phần II — Đúng / Sai (4 ý)";
     partBadgeColor = "badge-purple";
   } else if (isPart3) {
-    partBadgeText = "PHẦN III • Trả lời ngắn";
+    partBadgeText = "Phần III — Trả lời ngắn";
     partBadgeColor = "badge-orange";
   } else if (currentQ.part === "part1" || quiz.quizType === "thptQuocGia") {
-    partBadgeText = "PHẦN I • Nhiều lựa chọn (1 trong 4)";
+    partBadgeText = "Phần I — Nhiều lựa chọn";
     partBadgeColor = "badge-blue";
   }
 
@@ -91,8 +91,8 @@ export function renderPracticeView(project, quiz, practiceState) {
                 <span class="badge badge-gray">Câu ${currentIdx + 1} / ${totalQ}</span>
               </div>
 
-              <button class="btn btn-pill btn-secondary" id="btn-ask-gemini" style="color: var(--color-deep-purple); border-color: rgba(122, 92, 204, 0.3); font-size: var(--text-xs); padding: 0.25rem 0.6rem;">
-                ${renderSF("sparkles", { size: "13px" })} Hỏi AI
+              <button type="button" class="btn btn-pill btn-secondary" id="btn-ask-gemini" style="color: var(--ink-purple); border-color: rgba(122, 92, 204, 0.35); font-size: var(--text-xs); padding: 0.25rem 0.65rem;">
+                ${renderSF("lightbulb", { size: "13px" })} Hỏi AI
               </button>
             </div>
 
@@ -263,14 +263,14 @@ export function renderPracticeView(project, quiz, practiceState) {
         <div class="shortcuts-hint">
           <span>Phím:</span>
           <span class="kbd-tag">A</span> <span class="kbd-tag">B</span> <span class="kbd-tag">C</span> <span class="kbd-tag">D</span>
-          <span>•</span>
+          <span>/</span>
           <span class="kbd-tag">Enter</span> <span>${i18n.t("nextQuestion")}</span>
         </div>
 
         <div style="flex: 1; display: flex; justify-content: flex-end;">
           ${isAnswered ? `
-            <button class="btn btn-primary ${currentIdx + 1 < totalQ ? 'btn-blue' : 'btn-green'}" id="btn-practice-next">
-              ${currentIdx + 1 < totalQ ? i18n.t("nextQuestion") + ' →' : i18n.t("finishPractice")}
+            <button type="button" class="btn btn-primary ${currentIdx + 1 < totalQ ? '' : 'btn-green'}" id="btn-practice-next">
+              ${currentIdx + 1 < totalQ ? i18n.t("nextQuestion") : i18n.t("finishPractice")}
             </button>
           ` : ''}
         </div>

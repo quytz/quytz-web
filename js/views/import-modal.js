@@ -236,8 +236,8 @@ function renderTHPTGeminiTab(project, modalState) {
 
       <!-- Quiz Title -->
       <div>
-        <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">
-          TÊN BỘ ĐỀ THI THPT QUỐC GIA:
+        <label for="input-thpt-quiz-title" style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">
+          Tên bộ đề thi THPT Quốc gia
         </label>
         <input type="text" class="form-input" id="input-thpt-quiz-title" placeholder="Đề thi thử THPT Quốc gia môn Toán..." value="${escapeHtml(modalState.quizTitle || '')}">
       </div>

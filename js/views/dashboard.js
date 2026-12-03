@@ -34,7 +34,7 @@ export function renderDashboard(project, appState) {
           </button>
           <div class="top-header-title">
             <h1>${escapeHtml(project.name)}</h1>
-            <p>${project.quizzes.length} ${i18n.t("quizzesCount")} • ${stats.totalQuestions} ${i18n.t("questionsCount")}</p>
+            <p>${project.quizzes.length} ${i18n.t("quizzesCount")} / ${stats.totalQuestions} ${i18n.t("questionsCount")}</p>
           </div>
         </div>
 
@@ -157,7 +157,7 @@ function renderQuizCard(quiz, project, appState) {
         <span class="badge ${isTHPT ? 'badge-orange' : (isLL ? 'badge-purple' : 'badge-blue')}">
           ${quiz.questions.length} ${i18n.t("questionsCount")}
         </span>
-        ${isTHPT ? `<span class="badge badge-red">THPT QG (3 Phần)</span>` : ''}
+        ${isTHPT ? `<span class="badge badge-red">THPT QG (3 phần)</span>` : ''}
         ${isLL && quiz.vocabularies ? `<span class="badge badge-teal">${quiz.vocabularies.length} từ vựng</span>` : ''}
         ${scoreBadgeHtml}
       </div>

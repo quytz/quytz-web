@@ -43,13 +43,13 @@ export function renderExamView(project, quiz, examState) {
   let partBadgeText = "Trắc nghiệm";
   let partBadgeColor = "badge-blue";
   if (isPart2) {
-    partBadgeText = "PHẦN II • Đúng / Sai (4 ý)";
+    partBadgeText = "Phần II — Đúng / Sai (4 ý)";
     partBadgeColor = "badge-purple";
   } else if (isPart3) {
-    partBadgeText = "PHẦN III • Trả lời ngắn";
+    partBadgeText = "Phần III — Trả lời ngắn";
     partBadgeColor = "badge-orange";
   } else if (currentQ.part === "part1" || quiz.quizType === "thptQuocGia") {
-    partBadgeText = "PHẦN I • Nhiều lựa chọn (1 trong 4)";
+    partBadgeText = "Phần I — Nhiều lựa chọn";
     partBadgeColor = "badge-blue";
   }
 
@@ -66,7 +66,7 @@ export function renderExamView(project, quiz, examState) {
             ${escapeHtml(quiz.title)}
           </div>
           <div class="study-header-counter">
-            ${i18n.t("progressFormat", currentIdx + 1, totalQ)} • Đã làm ${answeredCount}/${totalQ} câu
+            ${i18n.t("progressFormat", currentIdx + 1, totalQ)} — Đã làm ${answeredCount}/${totalQ} câu
           </div>
         </div>
 
@@ -199,7 +199,7 @@ export function renderExamView(project, quiz, examState) {
         <div class="shortcuts-hint">
           <span>Phím:</span>
           <span class="kbd-tag">A</span> <span class="kbd-tag">B</span> <span class="kbd-tag">C</span> <span class="kbd-tag">D</span>
-          <span>•</span>
+          <span>/</span>
           <span class="kbd-tag">←</span> <span class="kbd-tag">→</span> <span>Chuyển câu</span>
         </div>
 

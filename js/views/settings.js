@@ -30,38 +30,38 @@ export function renderSettingsModal(settingsState) {
         <!-- Body -->
         <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px; overflow-y: auto; flex: 1;">
           <!-- API Key Section -->
-          <div class="glass-card">
+          <div class="modal-section">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 4px;">
-              <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
+              <label for="input-api-key" style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
                 ${i18n.t("apiKeyLabel")}
               </label>
-              <a href="${APP_CONFIG.aiStudioUrl}" target="_blank" rel="noopener noreferrer" style="font-size: var(--text-xs); font-weight: 700; color: var(--color-ocean-blue); text-decoration: none;">
+              <a href="${APP_CONFIG.aiStudioUrl}" target="_blank" rel="noopener noreferrer" style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-citrus); text-decoration: none;">
                 ${i18n.t("getApiKeyFromStudio")} ↗
               </a>
             </div>
 
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <input type="password" class="form-input" id="input-api-key" placeholder="${i18n.t("apiKeyHint")}" value="${escapeHtml(settingsState.apiKey || '')}" style="flex: 1 1 220px; min-width: 0;">
-              <button class="btn btn-secondary" id="btn-test-api-key" ${isTestingKey ? 'disabled' : ''} style="flex: 0 1 auto; white-space: nowrap;">
+              <button type="button" class="btn btn-secondary" id="btn-test-api-key" ${isTestingKey ? 'disabled' : ''} style="flex: 0 1 auto; white-space: nowrap;">
                 ${isTestingKey ? i18n.t("testingKey") : i18n.t("testApiKey")}
               </button>
             </div>
 
             ${keyValidationResult !== null ? `
-              <div style="margin-top: 8px; font-size: var(--text-xs); font-weight: 700; color: ${keyValidationResult ? 'var(--color-emerald-mint)' : 'var(--color-coral-red)'};">
+              <div style="margin-top: 8px; font-size: var(--text-xs); font-weight: 700; color: ${keyValidationResult ? 'var(--ink-mint)' : 'var(--ink-coral)'};">
                 ${keyValidationResult ? i18n.t("apiKeyValid") : i18n.t("apiKeyInvalid")}
               </div>
             ` : ''}
           </div>
 
-          <!-- AI Model Selection (Gemini 3.5 Flash Lite vs Gemini 3.8 Flash) -->
-          <div class="glass-card" style="display: flex; flex-direction: column; gap: 10px;">
+          <!-- AI Model Selection -->
+          <div class="modal-section" style="display: flex; flex-direction: column; gap: 10px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
               <div>
                 <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block;">
                   ${i18n.t("modelLabel")}
                 </label>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px;">
                   Chọn mô hình Google Gemini phục vụ phân tích, quét đề và tạo câu hỏi.
                 </div>
               </div>
@@ -103,7 +103,7 @@ export function renderSettingsModal(settingsState) {
           </div>
 
           <!-- Display & Theme Section -->
-          <div class="glass-card" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="modal-section" style="display: flex; flex-direction: column; gap: 14px;">
             <div style="font-size: var(--text-sm); font-weight: 800; color: var(--text-primary);">
               ${i18n.t("displayAndThemeHeader")}
             </div>
@@ -128,23 +128,23 @@ export function renderSettingsModal(settingsState) {
           </div>
 
           <!-- Backup & Restore Database Section -->
-          <div class="glass-card">
+          <div class="modal-section">
             <div style="font-size: var(--text-sm); font-weight: 800; color: var(--text-primary); margin-bottom: 8px;">
               Sao lưu & Khôi phục Dữ liệu
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button class="btn btn-secondary" id="btn-export-database" style="flex: 1 1 200px; min-width: 0;">
+              <button type="button" class="btn btn-secondary" id="btn-export-database" style="flex: 1 1 200px; min-width: 0;">
                 Tải xuống tệp Sao lưu (JSON)
               </button>
               <input type="file" id="file-import-database" accept=".json" style="display: none;">
-              <button class="btn btn-secondary" id="btn-import-database" style="flex: 1 1 200px; min-width: 0;">
+              <button type="button" class="btn btn-secondary" id="btn-import-database" style="flex: 1 1 200px; min-width: 0;">
                 Khôi phục từ tệp Sao lưu
               </button>
             </div>
           </div>
 
           <!-- Feedback Section -->
-          <div class="glass-card">
+          <div class="modal-section">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
               <div>
                 <div style="font-size: var(--text-sm); font-weight: 800; color: var(--text-primary);">
@@ -154,14 +154,14 @@ export function renderSettingsModal(settingsState) {
                   Gửi báo cáo sự cố kèm nhật ký hệ thống hoặc đề xuất tính năng mới cho tác giả.
                 </div>
               </div>
-              <button class="btn btn-secondary" id="btn-settings-open-feedback" style="display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+              <button type="button" class="btn btn-secondary" id="btn-settings-open-feedback" style="display: flex; align-items: center; gap: 6px; white-space: nowrap;">
                 ${renderSF("bubble.left.and.bubble.right", { size: "14px" })} Gửi phản hồi
               </button>
             </div>
           </div>
 
           <!-- Author Info Section -->
-          <div class="glass-card">
+          <div class="tonal-panel">
             <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
               <img src="assets/AppIcon.png" alt="Quýtz" style="width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;">
               <div style="flex: 1 1 200px; min-width: 0;">

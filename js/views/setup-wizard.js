@@ -3,6 +3,7 @@
  */
 import { i18n } from "../localization/i18n.js";
 import { APP_CONFIG } from "../config.js";
+import { renderSF } from "../components/icons.js";
 
 export function renderSetupWizardModal(wizardState) {
   const currentStep = wizardState.step || 1;
@@ -119,25 +120,25 @@ function renderStep1() {
         ${i18n.t("welcomeSubtitle")}
       </p>
 
-      <div style="display: flex; flex-direction: column; gap: 10px; text-align: left;">
-        <div class="glass-card" style="padding: 12px 16px; display: flex; gap: 12px; align-items: center;">
-          <div style="font-size: 24px;">🤖</div>
+      <div style="display: flex; flex-direction: column; text-align: left; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-tonal);">
+        <div style="padding: 12px 16px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--border-subtle);">
+          <span style="color: var(--ink-citrus); flex-shrink: 0;">${renderSF("doc.text", { size: "20px" })}</span>
           <div>
             <div style="font-size: var(--text-sm); font-weight: 700;">${i18n.t("feature1Title")}</div>
             <div style="font-size: var(--text-xs); color: var(--text-secondary);">${i18n.t("feature1Desc")}</div>
           </div>
         </div>
 
-        <div class="glass-card" style="padding: 12px 16px; display: flex; gap: 12px; align-items: center;">
-          <div style="font-size: 24px;">🎯</div>
+        <div style="padding: 12px 16px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--border-subtle);">
+          <span style="color: var(--ink-purple); flex-shrink: 0;">${renderSF("target", { size: "20px" })}</span>
           <div>
             <div style="font-size: var(--text-sm); font-weight: 700;">${i18n.t("feature2Title")}</div>
             <div style="font-size: var(--text-xs); color: var(--text-secondary);">${i18n.t("feature2Desc")}</div>
           </div>
         </div>
 
-        <div class="glass-card" style="padding: 12px 16px; display: flex; gap: 12px; align-items: center;">
-          <div style="font-size: 24px;">🔒</div>
+        <div style="padding: 12px 16px; display: flex; gap: 12px; align-items: center;">
+          <span style="color: var(--ink-mint); flex-shrink: 0;">${renderSF("checkmark.circle", { size: "20px" })}</span>
           <div>
             <div style="font-size: var(--text-sm); font-weight: 700;">${i18n.t("feature3Title")}</div>
             <div style="font-size: var(--text-xs); color: var(--text-secondary);">${i18n.t("feature3Desc")}</div>

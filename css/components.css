@@ -26,6 +26,25 @@
   background: var(--bg-card);
 }
 
+/* Flat Tonal Panel & Hairline Modal Section (replaces nested .glass-card stacks) */
+.tonal-panel {
+  background: var(--bg-tonal);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  color: var(--text-primary);
+}
+
+.modal-section {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-section:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
 /* Inline & Block Code Formatting */
 .inline-code {
   background: var(--bg-tonal);
@@ -491,9 +510,9 @@ button:focus:not(:focus-visible),
   animation: slideInUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.toast-success { border-left: 4px solid var(--color-emerald-mint); }
-.toast-error { border-left: 4px solid var(--color-coral-red); }
-.toast-info { border-left: 4px solid var(--color-ocean-blue); }
+.toast-success { border-color: rgba(var(--color-mint-rgb), 0.45); }
+.toast-error { border-color: rgba(var(--color-coral-rgb), 0.45); }
+.toast-info { border-color: rgba(var(--color-citrus-rgb), 0.45); }
 
 @keyframes slideInUp {
   from { opacity: 0; transform: translateY(16px); }
