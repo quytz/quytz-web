@@ -118,7 +118,7 @@ export function renderImportModal(project, modalState) {
               <div style="width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
                   <span>Tiến độ xử lý AI</span>
-                  <span id="scan-progress-percent" style="color: var(--ink-purple); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;">
+                  <span id="scan-progress-percent" style="color: var(--ink-purple); font-size: var(--text-xs); font-weight: 800; font-variant-numeric: tabular-nums;">
                     ${Math.round(modalState.scanProgress || 15)}%
                   </span>
                 </div>
@@ -197,7 +197,7 @@ function renderAnswerFileCard(modalState, inputId, browseBtnId, removeBtnId, lab
           ${i18n.t("separateAnswerFileLabel")}
         </label>
         ${hasFile ? `
-          <button class="btn btn-ghost btn-xs" id="${removeBtnId}" style="color: var(--ink-coral); padding: 2px 6px; font-size: 11px; height: auto;">
+          <button class="btn btn-ghost btn-xs" id="${removeBtnId}" style="color: var(--ink-coral); padding: 2px 6px; font-size: var(--text-xs); height: auto;">
             ${renderSF("trash", { size: "12px" })} ${i18n.t("removeAnswerFileBtn")}
           </button>
         ` : ''}
@@ -211,7 +211,7 @@ function renderAnswerFileCard(modalState, inputId, browseBtnId, removeBtnId, lab
           ${modalState.selectedAnswerFileName || i18n.t("noAnswerFileSelected")}
         </div>
       </div>
-      <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 6px; line-height: 1.4;">
+      <div style="font-size: var(--text-xs); color: var(--text-tertiary); margin-top: 6px; line-height: 1.4;">
         ${i18n.t("separateAnswerFileDesc")}
       </div>
     </div>
@@ -262,7 +262,7 @@ function renderGeneralGeminiTab(project, modalState) {
     return `
       <div style="text-align: center; padding: 40px 20px;">
         <div style="font-size: 48px; margin-bottom: 12px;">⚠️</div>
-        <div style="font-size: var(--text-md); font-weight: 700; color: var(--ink-coral);">
+        <div style="font-size: var(--text-base); font-weight: 700; color: var(--ink-coral);">
           ${i18n.t("onlyInGeneralProjectNotice")}
         </div>
         <p style="margin: 8px 0 16px; color: var(--text-secondary); font-size: var(--text-sm);">
@@ -343,7 +343,7 @@ function renderLanguageExamTab(project, modalState) {
     return `
       <div style="text-align: center; padding: 40px 20px;">
         <div style="font-size: 48px; margin-bottom: 12px;">⚠️</div>
-        <div style="font-size: var(--text-md); font-weight: 700; color: var(--ink-coral);">
+        <div style="font-size: var(--text-base); font-weight: 700; color: var(--ink-coral);">
           ${i18n.t("onlyInLLProjectNotice")}
         </div>
         <p style="margin: 8px 0 16px; color: var(--text-secondary); font-size: var(--text-sm);">
@@ -406,7 +406,7 @@ function renderPremadeTab(project, modalState) {
     <div style="display: flex; flex-direction: column; gap: 16px;">
       <div class="glass-card" style="text-align: center; padding: 32px 20px;">
         <div style="margin-bottom: 12px; color: var(--ink-citrus);">${renderSF("tray.and.arrow.down", { size: "42px" })}</div>
-        <div style="font-size: var(--text-md); font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">
+        <div style="font-size: var(--text-base); font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">
           ${i18n.t("selectQuizFilePrompt")}
         </div>
         <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 16px;">
@@ -578,12 +578,12 @@ function renderLanguageAIGenTab(project, modalState) {
             <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
               DANH SÁCH TỪ VỰNG CẦN ÔN TẬP (*):
             </label>
-            <span class="badge badge-purple" id="badge-vocab-detected-count" style="font-size: 11px;">
+            <span class="badge badge-purple" id="badge-vocab-detected-count" style="font-size: var(--text-xs);">
               ${wordCount > 0 ? `Đã nhận diện: ${wordCount} từ` : 'Dán danh sách từ, nghĩa hoặc ví dụ'}
             </span>
           </div>
-          <textarea class="form-textarea" id="textarea-lang-ai-vocab-list" placeholder="Nhập hoặc dán danh sách từ vựng vào đây (mỗi từ một dòng hoặc cách nhau bằng dấu phẩy)&#10;Ví dụ:&#10;resilient: có khả năng phục hồi&#10;mitigate&#10;sustainable - phát triển bền vững&#10;ubiquitous&#10;vulnerable" rows="5" style="font-family: monospace; font-size: 13px;">${escapeHtml(modalState.langAIVocabList || '')}</textarea>
-          <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">
+          <textarea class="form-textarea" id="textarea-lang-ai-vocab-list" placeholder="Nhập hoặc dán danh sách từ vựng vào đây (mỗi từ một dòng hoặc cách nhau bằng dấu phẩy)&#10;Ví dụ:&#10;resilient: có khả năng phục hồi&#10;mitigate&#10;sustainable - phát triển bền vững&#10;ubiquitous&#10;vulnerable" rows="5" style="font-family: monospace; font-size: var(--text-xs);">${escapeHtml(modalState.langAIVocabList || '')}</textarea>
+          <div style="font-size: var(--text-xs); color: var(--text-tertiary); margin-top: 4px;">
             💡 AI sẽ phân tích danh sách từ, tạo câu hỏi ngữ cảnh đa dạng và xuất 100% thẻ Flashcard có phiên âm IPA & nghĩa tiếng Việt.
           </div>
         </div>
@@ -594,7 +594,7 @@ function renderLanguageAIGenTab(project, modalState) {
             <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
               TẦN SUẤT LẶP LẠI MỖI TỪ:
             </label>
-            <span class="badge badge-teal" id="badge-vocab-calc-count" style="font-size: 11px; font-weight: 700;">
+            <span class="badge badge-teal" id="badge-vocab-calc-count" style="font-size: var(--text-xs); font-weight: 700;">
               ${wordCount > 0 ? `${wordCount} từ × ${vocabMultiplier}x = ${computedVocabQuestions} câu hỏi` : `Mỗi từ xuất hiện ${vocabMultiplier} lần`}
             </span>
           </div>
@@ -612,7 +612,7 @@ function renderLanguageAIGenTab(project, modalState) {
               4x (Thành thạo)
             </button>
           </div>
-          <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 6px; line-height: 1.4;">
+          <div style="font-size: var(--text-xs); color: var(--text-tertiary); margin-top: 6px; line-height: 1.4;">
             💡 Tần suất cao giúp mỗi từ được kiểm tra qua nhiều dạng bài khác nhau (điền từ trong ngữ cảnh, đồng nghĩa/trái nghĩa, collocation, câu hỏi định nghĩa) để khắc sâu trí nhớ.
           </div>
         </div>
@@ -689,7 +689,7 @@ function renderLanguageAIGenTab(project, modalState) {
             ].map(fTopic => {
               const isSelected = (modalState.langAITopic === fTopic) || (!modalState.langAITopic && fTopic.startsWith('Tự động'));
               return `
-                <button type="button" class="btn btn-sm btn-ielts-forecast ${isSelected ? 'btn-primary' : 'btn-secondary'}" data-topic="${escapeHtml(fTopic)}" style="font-size: 11px; padding: 4px 10px; border-radius: var(--radius-full);">
+                <button type="button" class="btn btn-sm btn-ielts-forecast ${isSelected ? 'btn-primary' : 'btn-secondary'}" data-topic="${escapeHtml(fTopic)}" style="font-size: var(--text-xs); padding: 4px 10px; border-radius: var(--radius-full);">
                   ${fTopic}
                 </button>
               `;
@@ -705,7 +705,7 @@ function renderLanguageAIGenTab(project, modalState) {
         </label>
         <textarea class="form-textarea" id="textarea-lang-ai-topic" placeholder="${isVocabMode ? 'Để trống để AI tự động tạo ngữ cảnh tự nhiên bám sát nghĩa của từng từ vựng...' : 'Ví dụ: Trí tuệ nhân tạo, biến đổi khí hậu, lịch sử khảo cổ, giáo dục...'}" rows="2">${escapeHtml(modalState.langAITopic || '')}</textarea>
         ${isVocabMode ? `
-          <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">
+          <div style="font-size: var(--text-xs); color: var(--text-tertiary); margin-top: 4px;">
             💡 Nếu để trống, AI sẽ tạo các câu hỏi với ngữ cảnh tự nhiên, chuẩn mực nhất theo đúng ngữ nghĩa và collocation của từng từ.
           </div>
         ` : ''}

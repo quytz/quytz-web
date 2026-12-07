@@ -112,7 +112,7 @@ export function renderFeedbackModal(feedbackState) {
                 `;
               }).join("")}
             </div>
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 5px;">
+            <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 5px;">
               ${currentSection.description}
             </div>
           </div>
@@ -161,7 +161,7 @@ export function renderFeedbackModal(feedbackState) {
                 Đính kèm nhật ký chẩn đoán & thông tin hệ thống (Logs)
               </span>
             </label>
-            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px; margin-left: 24px; line-height: 1.4;">
+            <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 4px; margin-left: 24px; line-height: 1.4;">
               Giúp tác giả nhanh chóng khoanh vùng nguyên nhân lỗi. Cam kết bảo mật: API Key và thông tin cá nhân đều được tự động ẩn đi hoàn toàn.
             </div>
 
@@ -170,7 +170,7 @@ export function renderFeedbackModal(feedbackState) {
               <summary style="font-size: var(--text-xs); color: var(--ink-citrus); font-weight: 600; cursor: pointer;">
                 Xem trước nội dung Nhật ký (Logs) gửi đi
               </summary>
-              <pre style="margin-top: 6px; padding: 8px; font-family: var(--font-family-mono); font-size: 11px; background: var(--bg-window); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); max-height: 160px; overflow: auto; white-space: pre-wrap; word-break: break-all; color: var(--text-secondary);">${escapeHtml(diagnosticsPreview)}</pre>
+              <pre style="margin-top: 6px; padding: 8px; font-family: var(--font-family-mono); font-size: var(--text-xs); background: var(--bg-window); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); max-height: 160px; overflow: auto; white-space: pre-wrap; word-break: break-all; color: var(--text-secondary);">${escapeHtml(diagnosticsPreview)}</pre>
             </details>
           </div>
         </div>

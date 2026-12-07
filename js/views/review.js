@@ -55,7 +55,7 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
           ${displayedQuestions.length === 0 ? `
             <div style="text-align: center; padding: 48px; color: var(--text-secondary);">
               <div style="margin-bottom: 8px; color: var(--ink-mint);">${renderSF("trophy", { size: "48px" })}</div>
-              <div style="font-size: var(--text-md); font-weight: 700;">Không có câu hỏi làm sai nào!</div>
+              <div style="font-size: var(--text-base); font-weight: 700;">Không có câu hỏi làm sai nào!</div>
             </div>
           ` : displayedQuestions.map((q, idx) => {
             const userAns = progress?.userSelectedOptionIds?.[q.id] ?? progress?.userAnswers?.[q.id];

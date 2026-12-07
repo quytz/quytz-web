@@ -2043,7 +2043,7 @@ class QuizMasterApp {
         <div class="modal-overlay open" id="author-easter-egg-overlay">
           <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="author-modal-title" style="max-width: 480px; width: 100%;">
             <div class="modal-header">
-              <div id="author-modal-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="author-modal-title" style="font-size: var(--text-base); font-weight: 800; color: var(--text-primary);">
                 Thông điệp từ tác giả
               </div>
               <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-author-modal" aria-label="Đóng thông điệp tác giả">✕</button>
@@ -2079,7 +2079,7 @@ class QuizMasterApp {
         <div class="modal-overlay open" id="action-sheet-overlay">
           <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="quiz-action-title" style="max-width: 480px; width: 100%;">
             <div class="modal-header">
-              <div id="quiz-action-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="quiz-action-title" style="font-size: var(--text-base); font-weight: 800; color: var(--text-primary);">
                 Tùy chọn: ${escapeHtml(quiz.title)}
               </div>
               <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-action-sheet" aria-label="Đóng tùy chọn bộ đề">✕</button>
@@ -2169,7 +2169,7 @@ class QuizMasterApp {
         <div class="modal-overlay open" id="action-sheet-overlay">
           <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="project-action-title" style="max-width: 480px; width: 100%;">
             <div class="modal-header">
-              <div id="project-action-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="project-action-title" style="font-size: var(--text-base); font-weight: 800; color: var(--text-primary);">
                 Tùy chọn: ${escapeHtml(project.name)}
               </div>
               <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-action-sheet" aria-label="Đóng tùy chọn dự án">
@@ -2232,7 +2232,7 @@ class QuizMasterApp {
         <div class="modal-overlay open" id="new-project-overlay">
           <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="new-project-title" style="max-width: 520px; width: 100%;">
             <div class="modal-header">
-              <div id="new-project-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="new-project-title" style="font-size: var(--text-base); font-weight: 800; color: var(--text-primary);">
                 ${i18n.t("newProjectTitle")}
               </div>
               <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-new-project" aria-label="Đóng tạo dự án mới">
@@ -2325,7 +2325,7 @@ class QuizMasterApp {
         <div class="modal-overlay open" id="exam-timer-overlay">
           <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="exam-timer-title" style="max-width: min(540px, 94vw); width: 100%; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;">
             <div class="modal-header">
-              <div id="exam-timer-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="exam-timer-title" style="font-size: var(--text-base); font-weight: 800; color: var(--text-primary);">
                 ${i18n.t("customTimerTitle")}
               </div>
               <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-exam-timer" aria-label="Đóng cài đặt thời gian thi">✕</button>

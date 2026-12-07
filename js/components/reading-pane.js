@@ -31,12 +31,12 @@ export function renderReadingPassagePane(passageText, state, onStateChange) {
           <span style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-purple);">Đoạn văn đọc hiểu</span>
         </div>
         <div style="display: flex; align-items: center; gap: 6px;">
-          <button class="btn btn-secondary btn-icon-only ${isExpanded ? 'active' : ''}" id="btn-reading-widen" title="${isExpanded ? 'Thu hẹp khung đọc (Về 380px)' : 'Mở rộng khung đọc (Lên 650px / 50%)'}" style="font-size: 11px; font-weight: 800;">
+          <button class="btn btn-secondary btn-icon-only ${isExpanded ? 'active' : ''}" id="btn-reading-widen" title="${isExpanded ? 'Thu hẹp khung đọc (Về 380px)' : 'Mở rộng khung đọc (Lên 650px / 50%)'}" style="font-size: var(--text-xs); font-weight: 800;">
             ${isExpanded ? '⇥⇤' : '⇤⇥'}
           </button>
-          <button class="btn btn-secondary btn-icon-only" id="btn-font-dec" title="Giảm cỡ chữ" style="font-size: 11px; font-weight: 800;">A-</button>
-          <button class="btn btn-secondary btn-icon-only" id="btn-font-inc" title="Tăng cỡ chữ" style="font-size: 11px; font-weight: 800;">A+</button>
-          <button class="btn btn-pill ${state.showDrawer ? 'active' : 'btn-secondary'}" id="btn-toggle-reading-drawer" style="font-size: 11px;">
+          <button class="btn btn-secondary btn-icon-only" id="btn-font-dec" title="Giảm cỡ chữ" style="font-size: var(--text-xs); font-weight: 800;">A-</button>
+          <button class="btn btn-secondary btn-icon-only" id="btn-font-inc" title="Tăng cỡ chữ" style="font-size: var(--text-xs); font-weight: 800;">A+</button>
+          <button class="btn btn-pill ${state.showDrawer ? 'active' : 'btn-secondary'}" id="btn-toggle-reading-drawer" style="font-size: var(--text-xs);">
             ⚙️ Tùy chỉnh
           </button>
         </div>

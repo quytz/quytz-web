@@ -343,7 +343,7 @@ button:focus:not(:focus-visible),
     flex: 1 1 auto;
     min-width: 80px;
     padding: 0.45em 0.5em;
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
   }
 }
 

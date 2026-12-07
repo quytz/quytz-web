@@ -41,7 +41,7 @@ body {
 }
 
 .admin-title h1 {
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: 800;
   margin: 0;
   letter-spacing: -0.02em;
@@ -94,7 +94,7 @@ body {
 .metric-card .value {
   font-family: var(--font-family-mono);
   font-variant-numeric: tabular-nums;
-  font-size: var(--text-3xl);
+  font-size: var(--text-xl);
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: var(--space-1);

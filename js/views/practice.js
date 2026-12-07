@@ -491,24 +491,24 @@ function renderPracticeNavSections(project, qList, currentIdx, practiceState) {
     let html = "";
     if (p1.length > 0) {
       html += `
-        <div style="font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin: 8px 0 6px 0;">
-          Phần I: Trắc nghiệm (${p1.length} câu)
+        <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); margin: 8px 0 6px 0;">
+          Phần I — Trắc nghiệm (${p1.length} câu)
         </div>
         <div class="nav-grid">${p1.map(item => renderButton(item.q, item.idx)).join('')}</div>
       `;
     }
     if (p2.length > 0) {
       html += `
-        <div style="font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin: 12px 0 6px 0;">
-          Phần II: Đúng / Sai (${p2.length} câu)
+        <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); margin: 12px 0 6px 0;">
+          Phần II — Đúng / Sai (${p2.length} câu)
         </div>
         <div class="nav-grid">${p2.map(item => renderButton(item.q, item.idx)).join('')}</div>
       `;
     }
     if (p3.length > 0) {
       html += `
-        <div style="font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin: 12px 0 6px 0;">
-          Phần III: Trả lời ngắn (${p3.length} câu)
+        <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); margin: 12px 0 6px 0;">
+          Phần III — Trả lời ngắn (${p3.length} câu)
         </div>
         <div class="nav-grid">${p3.map(item => renderButton(item.q, item.idx)).join('')}</div>
       `;
@@ -527,7 +527,7 @@ function renderPracticeNavSections(project, qList, currentIdx, practiceState) {
     const gKeys = Object.keys(groups);
     if (gKeys.length > 1) {
       return gKeys.map(k => `
-        <div style="font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin: 10px 0 6px 0;">
+        <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); margin: 10px 0 6px 0;">
           ${escapeHtml(k)} (${groups[k].length} câu)
         </div>
         <div class="nav-grid">${groups[k].map(item => renderButton(item.q, item.idx)).join('')}</div>

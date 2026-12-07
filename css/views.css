@@ -217,7 +217,7 @@
   border-radius: 4px;
   padding: 1px 5px;
   font-family: var(--font-family-mono);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -241,7 +241,7 @@
 .has-reg-marks::after {
   position: absolute;
   font-family: var(--font-family-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1;
   color: var(--text-muted);
   opacity: 0.55;
@@ -417,7 +417,7 @@
 }
 
 .explanation-header {
-  font-size: var(--text-md);
+  font-size: var(--text-base);
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -787,7 +787,7 @@ body.reading-resizing-active {
 }
 
 .flashcard-vocab-word {
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: 800;
   text-align: center;
   color: var(--text-primary);

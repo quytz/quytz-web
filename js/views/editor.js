@@ -54,7 +54,7 @@ export function renderQuizEditorModal(quiz, editorState) {
           <div class="editor-questions-sidebar">
             <div class="editor-sidebar-header">
               <span style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary);">DANH SÁCH CÂU HỎI</span>
-              <button class="btn btn-pill btn-primary" id="btn-editor-add-q" style="font-size: 11px; padding: 4px 10px;">
+              <button class="btn btn-pill btn-primary" id="btn-editor-add-q" style="font-size: var(--text-xs); padding: 4px 10px;">
                 ${renderSF("plus", { size: "12px" })} Thêm câu
               </button>
             </div>
@@ -145,11 +145,11 @@ export function renderQuizEditorModal(quiz, editorState) {
                       ${(currentQ.subItems || []).map((sub, sIdx) => {
                         return `
                           <div style="display: flex; align-items: center; gap: 8px; background: var(--bg-card); padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
-                            <span class="badge badge-purple" style="font-size: 11px; width: 28px; justify-content: center;">${sub.label || String.fromCharCode(97 + sIdx)}</span>
+                            <span class="badge badge-purple" style="font-size: var(--text-xs); width: 28px; justify-content: center;">${sub.label || String.fromCharCode(97 + sIdx)}</span>
                             <input type="text" class="form-input editor-sub-text" data-sub-idx="${sIdx}" value="${escapeHtml(sub.text)}" placeholder="Nội dung ý ${sub.label}..." style="flex: 1; min-width: 0;">
                             <div class="segmented-control" style="flex-shrink: 0;">
-                              <button class="segment-btn ${sub.isCorrect ? 'active' : ''}" data-set-sub-tf="true" data-sub-idx="${sIdx}" style="padding: 4px 10px; font-size: 11px;">Đúng</button>
-                              <button class="segment-btn ${!sub.isCorrect ? 'active' : ''}" data-set-sub-tf="false" data-sub-idx="${sIdx}" style="padding: 4px 10px; font-size: 11px;">Sai</button>
+                              <button class="segment-btn ${sub.isCorrect ? 'active' : ''}" data-set-sub-tf="true" data-sub-idx="${sIdx}" style="padding: 4px 10px; font-size: var(--text-xs);">Đúng</button>
+                              <button class="segment-btn ${!sub.isCorrect ? 'active' : ''}" data-set-sub-tf="false" data-sub-idx="${sIdx}" style="padding: 4px 10px; font-size: var(--text-xs);">Sai</button>
                             </div>
                           </div>
                         `;

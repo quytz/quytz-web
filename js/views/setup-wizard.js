@@ -73,7 +73,7 @@ export function renderSetupWizardModal(wizardState) {
           <div class="modal-header">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 20px;">🔑</span>
-              <div id="why-key-popup-title" style="font-size: var(--text-md); font-weight: 800; color: var(--text-primary);">
+              <div id="why-key-popup-title" style="font-size: var(--text-base); font-weight: 800; color: var(--text-primary);">
                 ${i18n.t("whyApiKeyPopupTitle")}
               </div>
             </div>
@@ -113,7 +113,7 @@ function renderStep1() {
   return `
     <div style="text-align: center;">
       <img src="assets/AppIcon.png" alt="Quýtz" style="width: 68px; height: 68px; border-radius: 16px; border: 1px solid var(--border-card); margin-bottom: 14px;">
-      <h2 style="font-size: var(--text-2xl); font-weight: 800; color: var(--text-primary);">
+      <h2 style="font-size: var(--text-xl); font-weight: 800; color: var(--text-primary);">
         ${i18n.t("welcomeTitle")}
       </h2>
       <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: 6px; margin-bottom: 20px;">
@@ -186,7 +186,7 @@ function renderStep2(wizardState) {
         ` : ''}
       </div>
 
-      <div style="margin-top: 12px; font-size: 11px; color: var(--text-muted); text-align: center;">
+      <div style="margin-top: 12px; font-size: var(--text-xs); color: var(--text-muted); text-align: center;">
         Bạn có thể bỏ qua bước này và cài đặt API Key sau trong mục Cài đặt (Settings).
       </div>
     </div>
@@ -242,7 +242,7 @@ function renderStep4() {
   return `
     <div style="text-align: center;">
       <div style="font-size: 54px; margin-bottom: 14px;">🎉</div>
-      <h2 style="font-size: var(--text-2xl); font-weight: 800; color: var(--text-primary);">
+      <h2 style="font-size: var(--text-xl); font-weight: 800; color: var(--text-primary);">
         ${i18n.t("setupFinishTitle")}
       </h2>
       <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: 6px;">

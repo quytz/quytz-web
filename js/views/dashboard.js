@@ -105,7 +105,7 @@ export function renderDashboard(project, appState) {
           </div>
         ` : filteredQuizzes.length === 0 ? `
           <div style="text-align: center; padding: 48px 20px; color: var(--text-secondary); max-width: 460px; margin: 0 auto;">
-            <div style="font-size: var(--text-md); font-weight: 700; color: var(--text-primary);">Không tìm thấy bộ đề phù hợp</div>
+            <div style="font-size: var(--text-base); font-weight: 700; color: var(--text-primary);">Không tìm thấy bộ đề phù hợp</div>
             <p style="margin: 6px 0 14px; font-size: var(--text-sm);">Không có bộ đề nào khớp với từ khóa "${escapeHtml(searchQuery)}".</p>
             <button type="button" class="btn btn-secondary" id="btn-clear-dashboard-search">Xóa bộ lọc</button>
           </div>

@@ -40,17 +40,17 @@ export function renderEndingModal(quiz, progress, onRedoWrong, onReviewAnswers, 
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 20px 0 12px;">
               <div class="tonal-panel" style="padding: 10px 6px; text-align: center;">
                 <div style="font-size: var(--text-xs); font-weight: 800; color: var(--ink-citrus);">Phần I</div>
-                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part1.earned}đ</div>
+                <div style="font-size: var(--text-base); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part1.earned}đ</div>
                 <div style="font-size: var(--text-xs); color: var(--text-secondary);">${scoreRes.parts.part1.correctCount}/${scoreRes.parts.part1.count} câu</div>
               </div>
               <div class="tonal-panel" style="padding: 10px 6px; text-align: center;">
                 <div style="font-size: var(--text-xs); font-weight: 800; color: var(--ink-purple);">Phần II</div>
-                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part2.earned}đ</div>
+                <div style="font-size: var(--text-base); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part2.earned}đ</div>
                 <div style="font-size: var(--text-xs); color: var(--text-secondary);">${scoreRes.parts.part2.correctCount}/${scoreRes.parts.part2.count} câu</div>
               </div>
               <div class="tonal-panel" style="padding: 10px 6px; text-align: center;">
                 <div style="font-size: var(--text-xs); font-weight: 800; color: var(--ink-citrus);">Phần III</div>
-                <div style="font-size: var(--text-md); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part3.earned}đ</div>
+                <div style="font-size: var(--text-base); font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">${scoreRes.parts.part3.earned}đ</div>
                 <div style="font-size: var(--text-xs); color: var(--text-secondary);">${scoreRes.parts.part3.correctCount}/${scoreRes.parts.part3.count} câu</div>
               </div>
             </div>
