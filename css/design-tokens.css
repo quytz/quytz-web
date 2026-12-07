@@ -75,14 +75,14 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
 
-  /* Sharp Geometry (0px) + Pill Reserve (global_design.txt Section 6.1) */
-  --radius-floating: 0;
-  --radius-card: 0;
-  --radius-sub: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
+  /* Rounded Geometry + Pill Reserve */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-card: var(--radius-lg);
+  --radius-floating: var(--radius-xl);
+  --radius-sub: var(--radius-md);
   --radius-pill: 9999px;
 
   /* Transitions */

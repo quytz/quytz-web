@@ -112,7 +112,7 @@ export function renderSetupWizardModal(wizardState) {
 function renderStep1() {
   return `
     <div style="text-align: center;">
-      <img src="assets/AppIcon.png" alt="Quýtz" style="width: 68px; height: 68px; border: 1px solid var(--border-card); margin-bottom: 14px;">
+      <img src="assets/AppIcon.png" alt="Quýtz" style="width: 68px; height: 68px; border-radius: 16px; border: 1px solid var(--border-card); margin-bottom: 14px;">
       <h2 style="font-size: var(--text-2xl); font-weight: 800; color: var(--text-primary);">
         ${i18n.t("welcomeTitle")}
       </h2>

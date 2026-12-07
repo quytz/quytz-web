@@ -77,6 +77,7 @@ export function renderSettingsModal(settingsState) {
                 return `
                   <button type="button" role="radio" aria-checked="${isActive ? 'true' : 'false'}" class="model-option-card ${isActive ? 'active' : ''}" data-setting-model="${m.id}" style="
                     padding: 12px 14px;
+                    border-radius: var(--radius-md);
                     border: 1.5px solid ${isActive ? 'var(--ink-purple)' : 'var(--border-subtle)'};
                     background: ${isActive ? 'rgba(var(--color-purple-rgb), 0.08)' : 'var(--bg-tonal)'};
                     cursor: pointer;
@@ -104,7 +105,7 @@ export function renderSettingsModal(settingsState) {
               }).join("")}
             </div>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; padding: 10px 12px; background: var(--bg-tonal); border: 1px solid var(--border-subtle);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; padding: 10px 12px; background: var(--bg-tonal); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
               <label class="custom-checkbox" style="font-size: var(--text-xs); font-weight: 600; color: var(--text-primary); flex: 1; min-width: 220px;">
                 <input type="checkbox" id="chk-auto-model-fallback" ${autoFallbackEnabled ? 'checked' : ''}>
                 <span>Tự động hạ cấp mô hình khi hết hạn mức (4 Hydrogen → 3.8 Flash → 3.6 Flash → 3.5 Flash Lite)</span>
@@ -199,7 +200,7 @@ export function renderSettingsModal(settingsState) {
           <!-- Author Info Section -->
           <div class="tonal-panel">
             <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-              <img src="assets/AppIcon.png" alt="Quýtz" style="width: 44px; height: 44px; border: 1px solid var(--border-subtle); flex-shrink: 0;">
+              <img src="assets/AppIcon.png" alt="Quýtz" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border-subtle); flex-shrink: 0;">
               <div style="flex: 1 1 200px; min-width: 0;">
                 <div style="font-size: var(--text-base); font-weight: 800;">
                   Quýtz Web <span class="badge badge-blue">${APP_CONFIG.version}</span>

@@ -373,7 +373,7 @@ export function formatMarkdownHTML(rawText) {
   text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, src) => {
     const idx = imageBlocks.length;
     const safeAlt = escapeHtml(alt);
-    imageBlocks.push(`<div class="question-img-container" style="text-align: center; margin: 12px 0;"><img src="${src}" alt="${safeAlt}" class="question-inline-img" style="max-width: 100%; max-height: 420px; border: 1px solid var(--border-subtle); object-fit: contain;">${safeAlt ? `<div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 4px; font-style: italic;">${safeAlt}</div>` : ''}</div>`);
+    imageBlocks.push(`<div class="question-img-container" style="text-align: center; margin: 12px 0;"><img src="${src}" alt="${safeAlt}" class="question-inline-img" style="max-width: 100%; max-height: 420px; border-radius: 8px; border: 1px solid var(--border-subtle); object-fit: contain;">${safeAlt ? `<div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 4px; font-style: italic;">${safeAlt}</div>` : ''}</div>`);
     return `§§IMAGEBLOCK${idx}§§`;
   });
 
