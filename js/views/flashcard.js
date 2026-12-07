@@ -187,48 +187,137 @@ export function renderFlashcardView(project, quiz, cardState) {
 }
 
 function renderCompletionScreen(project, quiz, cardState, isLL) {
-  const totalCount = isLL ? cardState.allVocabs.length : cardState.allQuestions.length;
-  const masteredCount = cardState.masteredIds.size;
-  const wrongCount = cardState.needReviewIds.size;
-  const is100Percent = wrongCount === 0;
+  const activeItems = isLL ? (cardState.allVocabs || []) : (cardState.allQuestions || []);
+  const totalCount = activeItems.length;
+  const masteredCount = activeItems.filter(it => cardState.masteredIds.has(it.id)).length;
+  const wrongCount = activeItems.filter(it => cardState.needReviewIds.has(it.id)).length;
+  const progressPct = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
+  const is100Percent = wrongCount === 0 && masteredCount === totalCount && totalCount > 0;
+  const showDetails = !!cardState.showRoundProgress;
+  const filter = cardState.roundProgressFilter || "all";
+
+  const filteredItems = activeItems.map((it, idx) => ({ it, idx })).filter(({ it }) => {
+    if (filter === "mastered") return cardState.masteredIds.has(it.id);
+    if (filter === "review") return cardState.needReviewIds.has(it.id);
+    return true;
+  });
 
   return `
     <div class="study-view-shell" id="flashcard-view-shell">
       <div class="study-header">
-        <button class="btn btn-ghost" id="btn-quit-flashcard">
-          <span>←</span> ${i18n.t("quitQuiz")}
+        <button type="button" class="btn btn-ghost" id="btn-quit-flashcard" title="${i18n.t("quitQuiz")}">
+          ${renderSF("arrow.left", { size: "16px" })} <span class="btn-text-hide-mobile">${i18n.t("quitQuiz")}</span>
         </button>
+
+        <div class="study-header-center">
+          <div class="study-header-title">
+            ${escapeHtml(quiz.title)} — <span style="color: var(--ink-purple);">${isLL ? 'Thẻ từ vựng CEFR' : i18n.t("flashcardMode")}</span>
+          </div>
+          <div class="study-header-counter">
+            Kết thúc Vòng ${cardState.studyRound} — ${masteredCount}/${totalCount} thẻ đã thuộc
+          </div>
+        </div>
+
+        <div class="study-header-actions">
+          <button type="button" class="btn btn-pill ${showDetails ? 'active' : 'btn-secondary'}" id="btn-toggle-round-progress" aria-expanded="${showDetails ? 'true' : 'false'}">
+            ${renderSF("list.bullet", { size: "14px" })} <span>Xem tiến độ</span>
+          </button>
+        </div>
       </div>
 
-      <div style="margin: auto; max-width: 500px; padding: 24px;">
-        <div class="glass-card" style="text-align: center; padding: 36px 28px;">
-          <div style="font-size: 54px; margin-bottom: 12px;">
-            ${is100Percent ? '🏆' : '🎉'}
+      <div style="flex: 1; overflow-y: auto; padding: 24px 16px; display: flex; flex-direction: column; align-items: center;">
+        <div class="glass-card has-reg-marks" style="width: 100%; max-width: 620px; text-align: center; padding: 28px 24px;">
+          <div class="score-stamp ${is100Percent ? '' : 'is-review'}">
+            ${is100Percent ? `HOÀN THÀNH 100%` : `TIẾN ĐỘ ${progressPct}%`}
           </div>
 
-          <div style="font-size: var(--text-2xl); font-weight: 800; color: var(--text-primary);">
-            ${i18n.t("roundCompleted")}
+          <div style="font-size: var(--text-xl); font-weight: 800; color: var(--text-primary);">
+            ${i18n.t("roundCompleted")} — Vòng ${cardState.studyRound}
           </div>
 
-          <p style="margin: 12px 0 24px; color: var(--text-secondary); line-height: 1.5;">
+          <p style="margin: 8px 0 16px; color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.55;">
             ${is100Percent
-              ? `Chúc mừng! Bạn đã ghi nhớ xuất sắc 100% (${totalCount}/${totalCount} thẻ) trong bộ đề thi!`
-              : `Kết thúc Vòng ${cardState.studyRound}: Thuộc ${masteredCount}/${totalCount} thẻ. Còn lại ${wrongCount} thẻ chưa thuộc.`
+              ? `Bạn đã ghi nhớ toàn bộ ${totalCount}/${totalCount} thẻ trong bộ đề này.`
+              : `Đã thuộc ${masteredCount}/${totalCount} thẻ. Còn lại ${wrongCount} thẻ cần ôn tập ở vòng tiếp theo.`
             }
           </p>
 
-          <div style="display: flex; flex-direction: column; gap: 12px;">
-            ${!is100Percent ? `
-              <button class="btn btn-primary btn-orange" id="btn-continue-round" style="width: 100%;">
+          <!-- Linear Mastery Progress Bar -->
+          <div class="progress-bar-container" style="height: 8px; margin-bottom: 16px;" aria-label="Tiến độ ghi nhớ ${progressPct}%">
+            <div class="progress-bar-fill" style="width: ${progressPct}%; --progress-color: ${is100Percent ? 'var(--btn-mint-bg)' : 'var(--btn-primary-bg)'};"></div>
+          </div>
+
+          <!-- 3-Column Tabular Stats -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px;">
+            <div class="tonal-panel" style="padding: 10px 8px; text-align: center;">
+              <div style="font-size: var(--text-xl); font-weight: 800; color: var(--text-primary); font-family: var(--font-family-mono); font-variant-numeric: tabular-nums;">${totalCount}</div>
+              <div style="font-size: var(--text-xs); color: var(--text-secondary);">Tổng số thẻ</div>
+            </div>
+            <div class="tonal-panel" style="padding: 10px 8px; text-align: center;">
+              <div style="font-size: var(--text-xl); font-weight: 800; color: var(--ink-mint); font-family: var(--font-family-mono); font-variant-numeric: tabular-nums;">${masteredCount}</div>
+              <div style="font-size: var(--text-xs); color: var(--text-secondary);">Đã thuộc</div>
+            </div>
+            <div class="tonal-panel" style="padding: 10px 8px; text-align: center;">
+              <div style="font-size: var(--text-xl); font-weight: 800; color: var(--ink-coral); font-family: var(--font-family-mono); font-variant-numeric: tabular-nums;">${wrongCount}</div>
+              <div style="font-size: var(--text-xs); color: var(--text-secondary);">Chưa thuộc</div>
+            </div>
+          </div>
+
+          <!-- Expandable Card-by-Card Progress Breakdown -->
+          ${showDetails ? `
+            <div style="text-align: left; border-top: 1px solid var(--border-subtle); padding-top: 16px; margin-bottom: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                <span style="font-size: var(--text-sm); font-weight: 800; color: var(--text-primary);">Chi tiết tiến độ từng thẻ</span>
+                <div class="segmented-control" role="group" aria-label="Lọc danh sách thẻ">
+                  <button type="button" class="segment-btn ${filter === 'all' ? 'active' : ''}" data-round-filter="all">Tất cả (${totalCount})</button>
+                  <button type="button" class="segment-btn ${filter === 'review' ? 'active' : ''}" data-round-filter="review">Chưa thuộc (${wrongCount})</button>
+                  <button type="button" class="segment-btn ${filter === 'mastered' ? 'active' : ''}" data-round-filter="mastered">Đã thuộc (${masteredCount})</button>
+                </div>
+              </div>
+
+              <div style="max-height: 260px; overflow-y: auto; border: 1px solid var(--border-subtle); background: var(--bg-tonal);">
+                ${filteredItems.length === 0 ? `
+                  <div style="padding: 16px; text-align: center; font-size: var(--text-xs); color: var(--text-secondary);">
+                    Không có thẻ nào trong mục này.
+                  </div>
+                ` : filteredItems.map(({ it, idx }) => {
+                  const isM = cardState.masteredIds.has(it.id);
+                  const isR = cardState.needReviewIds.has(it.id);
+                  const labelText = isLL ? (it.word || '') : (it.text || '');
+                  const cleanPreview = labelText.replace(/[#*`_\n]+/g, ' ').trim();
+                  const statusBadge = isM
+                    ? `<span class="badge badge-green">✓ Đã thuộc</span>`
+                    : (isR ? `<span class="badge badge-red">✕ Chưa thuộc</span>` : `<span class="badge badge-gray">— Chưa học</span>`);
+                  return `
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border-subtle);">
+                      <div style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;">
+                        <span style="font-family: var(--font-family-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); flex-shrink: 0;">#${idx + 1}</span>
+                        <span style="font-size: var(--text-xs); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(cleanPreview)}</span>
+                      </div>
+                      <div style="flex-shrink: 0;">${statusBadge}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="button" class="btn btn-secondary" id="btn-toggle-round-progress-inline" style="width: 100%;" aria-expanded="${showDetails ? 'true' : 'false'}">
+              ${renderSF("list.bullet", { size: "14px" })} ${showDetails ? 'Ẩn tiến độ chi tiết' : 'Xem tiến độ chi tiết từng thẻ'}
+            </button>
+
+            ${wrongCount > 0 ? `
+              <button type="button" class="btn btn-primary btn-orange" id="btn-continue-round" style="width: 100%;">
                 Tiếp tục học Vòng ${cardState.studyRound + 1} (${wrongCount} thẻ chưa thuộc)
               </button>
             ` : ''}
 
-            <button class="btn btn-primary" id="btn-study-again" style="width: 100%;">
+            <button type="button" class="btn btn-primary" id="btn-study-again" style="width: 100%;">
               ${i18n.t("studyAgain")}
             </button>
 
-            <button class="btn btn-secondary" id="btn-finish-dashboard" style="width: 100%;">
+            <button type="button" class="btn btn-secondary" id="btn-finish-dashboard" style="width: 100%;">
               ${i18n.t("backToDashboard")}
             </button>
           </div>
@@ -303,6 +392,24 @@ export function bindFlashcardEvents(project, quiz, cardState, handlers) {
 
   const againBtn = document.getElementById("btn-study-again");
   if (againBtn) againBtn.onclick = () => handlers.onStudyAgain();
+
+  const toggleProgressBtn = document.getElementById("btn-toggle-round-progress");
+  if (toggleProgressBtn && handlers.onToggleRoundProgress) {
+    toggleProgressBtn.onclick = () => handlers.onToggleRoundProgress();
+  }
+
+  const toggleProgressInlineBtn = document.getElementById("btn-toggle-round-progress-inline");
+  if (toggleProgressInlineBtn && handlers.onToggleRoundProgress) {
+    toggleProgressInlineBtn.onclick = () => handlers.onToggleRoundProgress();
+  }
+
+  document.querySelectorAll("[data-round-filter]").forEach(btn => {
+    btn.onclick = () => {
+      if (handlers.onFilterRoundProgress) {
+        handlers.onFilterRoundProgress(btn.dataset.roundFilter);
+      }
+    };
+  });
 
   // Keyboard shortcuts
   keyboard.setHandler((e) => {

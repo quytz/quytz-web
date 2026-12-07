@@ -552,6 +552,8 @@ class QuizMasterApp {
         studyRound: 1,
         isCompleted: false,
         showNavPane: false,
+        showRoundProgress: false,
+        roundProgressFilter: "all",
         cefrFilter: "ALL"
       };
       if (vocabs.length > 0) {
@@ -573,7 +575,9 @@ class QuizMasterApp {
         isFlipped: false,
         studyRound: 1,
         isCompleted: false,
-        showNavPane: false
+        showNavPane: false,
+        showRoundProgress: false,
+        roundProgressFilter: "all"
       };
       if (questions.length > 0) {
         this.flashcardState.cardQueue.shift();
@@ -593,6 +597,7 @@ class QuizMasterApp {
       this.flashcardState.masteredIds.add(currentItem.id);
       this.flashcardState.needReviewIds.delete(currentItem.id);
     } else {
+      this.flashcardState.masteredIds.delete(currentItem.id);
       this.flashcardState.needReviewIds.add(currentItem.id);
     }
 
@@ -1566,6 +1571,8 @@ class QuizMasterApp {
           const isLL = this.flashcardState.allVocabs !== undefined;
           this.flashcardState.studyRound++;
           this.flashcardState.isCompleted = false;
+          this.flashcardState.showRoundProgress = false;
+          this.flashcardState.roundProgressFilter = "all";
           if (isLL) {
             const needReview = this.flashcardState.allVocabs.filter(v => this.flashcardState.needReviewIds.has(v.id));
             this.flashcardState.vocabQueue = [...needReview];
@@ -1583,6 +1590,14 @@ class QuizMasterApp {
         },
         onStudyAgain: () => {
           this.startFlashcard(this.activeQuiz.id);
+        },
+        onToggleRoundProgress: () => {
+          this.flashcardState.showRoundProgress = !this.flashcardState.showRoundProgress;
+          this.render();
+        },
+        onFilterRoundProgress: (filter) => {
+          this.flashcardState.roundProgressFilter = filter;
+          this.render();
         },
         onUpdateView: () => this.render()
       });
