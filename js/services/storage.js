@@ -30,8 +30,12 @@ class StorageService {
         }
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && !parsed.model) {
+          const validIds = new Set((APP_CONFIG.availableModels || []).map(m => m.id));
+          if (parsed && (!parsed.model || !validIds.has(parsed.model))) {
             parsed.model = APP_CONFIG.defaultModel;
+          }
+          if (parsed && parsed.autoModelFallback === undefined) {
+            parsed.autoModelFallback = true;
           }
           return parsed;
         }
@@ -42,6 +46,7 @@ class StorageService {
     return {
       apiKey: "",
       model: APP_CONFIG.defaultModel,
+      autoModelFallback: true,
       theme: "system",
       uiScale: "default",
       fontSize: "default",

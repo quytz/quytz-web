@@ -35,7 +35,9 @@ class TelemetryService {
       ai_features: {
         total_queries: 0,
         questions_generated: 0,
-        explanations_asked: 0
+        explanations_asked: 0,
+        models: {},
+        fallbacks: 0
       },
       exports: {
         total: 0,
@@ -92,7 +94,7 @@ class TelemetryService {
     if (Object.keys(p.locations).length > 0) return true;
     if (p.imported_documents.total > 0) return true;
     if (p.exam_modes.practice > 0 || p.exam_modes.exam > 0 || p.exam_modes.flashcard > 0) return true;
-    if (p.ai_features.total_queries > 0 || p.ai_features.questions_generated > 0 || p.ai_features.explanations_asked > 0) return true;
+    if (p.ai_features.total_queries > 0 || p.ai_features.questions_generated > 0 || p.ai_features.explanations_asked > 0 || p.ai_features.fallbacks > 0 || Object.keys(p.ai_features.models || {}).length > 0) return true;
     if (p.exports.total > 0) return true;
     return false;
   }
@@ -147,6 +149,18 @@ class TelemetryService {
     } else if (action === "explanations_asked") {
       this.pendingData.ai_features.explanations_asked += count;
     }
+    this._scheduleFlush();
+  }
+
+  trackModelUsage(modelId) {
+    if (!modelId) return;
+    if (!this.pendingData.ai_features.models) this.pendingData.ai_features.models = {};
+    this.pendingData.ai_features.models[modelId] = (this.pendingData.ai_features.models[modelId] || 0) + 1;
+    this._scheduleFlush();
+  }
+
+  trackModelFallback() {
+    this.pendingData.ai_features.fallbacks = (this.pendingData.ai_features.fallbacks || 0) + 1;
     this._scheduleFlush();
   }
 

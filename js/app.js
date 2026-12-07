@@ -44,6 +44,21 @@ class QuizMasterApp {
       dashboardSearch: ""
     };
     this.scanSessionId = 0;
+    this.activeScanAbortController = null;
+
+    // Wire Gemini Quota Fallback & Usage Callbacks
+    geminiService.onModelFallback = (info) => {
+      telemetry.trackModelFallback();
+      logger.warn("Tự động hạ cấp mô hình Gemini do hết hạn mức", info);
+      this.showToast("info", `${info.fromName} đã hết hạn mức — tự động chuyển sang ${info.toName}.`);
+      const statusEl = document.getElementById("scan-progress-status");
+      if (statusEl && this.modalState?.isScanning) {
+        statusEl.textContent = `Đang tiếp tục bằng ${info.toName}...`;
+      }
+    };
+    geminiService.onModelUsed = (modelId) => {
+      telemetry.trackModelUsage(modelId);
+    };
 
     this.practiceState = null;
     this.examState = null;
@@ -724,6 +739,7 @@ class QuizMasterApp {
     this.modalState = {
       apiKey: storage.settings.apiKey,
       model: storage.settings.model || APP_CONFIG.defaultModel,
+      autoModelFallback: storage.settings.autoModelFallback !== false,
       theme: storage.settings.theme,
       fontSize: storage.settings.fontSize,
       uiScale: storage.settings.uiScale,
@@ -925,6 +941,10 @@ class QuizMasterApp {
 
   cancelActiveScan() {
     this.scanSessionId++;
+    if (this.activeScanAbortController) {
+      this.activeScanAbortController.abort();
+      this.activeScanAbortController = null;
+    }
     this.stopScanProgressTicker();
     if (this.modalState) {
       this.modalState.isScanning = false;
@@ -959,6 +979,9 @@ class QuizMasterApp {
     });
 
     const activeScanId = ++this.scanSessionId;
+    if (this.activeScanAbortController) this.activeScanAbortController.abort();
+    this.activeScanAbortController = new AbortController();
+    const scanSignal = this.activeScanAbortController.signal;
     this.modalState.isScanning = true;
     this.modalState.scanProgress = 10;
     this.modalState.scanStatusText = "Đang chuẩn bị quét tài liệu...";
@@ -986,6 +1009,7 @@ class QuizMasterApp {
         depthMode: this.modalState.depthMode,
         images,
         model: this.modalState.model || storage.settings.model,
+        signal: scanSignal,
         onProgress: (pct, msg) => {
           if (activeScanId === this.scanSessionId) this.updateScanProgress(pct, msg);
         }
@@ -1010,6 +1034,7 @@ class QuizMasterApp {
       this.showToast("success", `Đã xử lý thành công ${questions.length} câu hỏi trắc nghiệm!`);
       this.closeModal();
     } catch (e) {
+      if (e.name === "AbortError" || activeScanId !== this.scanSessionId) return;
       logger.error("Lỗi khi quét tài liệu Gemini AI", { error: e.message });
       this.modalState.isScanning = false;
       this.showToast("error", `Lỗi quét AI: ${e.message}`);
@@ -1042,6 +1067,11 @@ class QuizMasterApp {
       targetCEFR: this.modalState.targetCEFR
     });
 
+    const activeScanId = ++this.scanSessionId;
+    if (this.activeScanAbortController) this.activeScanAbortController.abort();
+    this.activeScanAbortController = new AbortController();
+    const scanSignal = this.activeScanAbortController.signal;
+
     this.modalState.isScanning = true;
     this.modalState.scanProgress = 10;
     this.modalState.scanStatusText = "Đang chuẩn bị quét đề thi ngoại ngữ...";
@@ -1067,8 +1097,13 @@ class QuizMasterApp {
         apiKey: storage.settings.apiKey,
         images,
         model: this.modalState.model || storage.settings.model,
-        onProgress: (pct, msg) => this.updateScanProgress(pct, msg)
+        signal: scanSignal,
+        onProgress: (pct, msg) => {
+          if (activeScanId === this.scanSessionId) this.updateScanProgress(pct, msg);
+        }
       });
+
+      if (activeScanId !== this.scanSessionId) return;
 
       if (!result.questions || result.questions.length === 0) {
         throw new Error("Không tìm thấy câu hỏi nào trong đề thi.");
@@ -1091,6 +1126,7 @@ class QuizMasterApp {
       this.showToast("success", `Đã quét thành công ${result.questions.length} câu hỏi & ${result.vocabularies.length} thẻ từ vựng CEFR!`);
       this.closeModal();
     } catch (e) {
+      if (e.name === "AbortError" || activeScanId !== this.scanSessionId) return;
       logger.error("Lỗi khi quét đề thi ngoại ngữ", { error: e.message });
       this.modalState.isScanning = false;
       this.showToast("error", `Lỗi quét đề ngoại ngữ: ${e.message}`);
@@ -1119,6 +1155,11 @@ class QuizMasterApp {
       fileName: this.modalState.selectedFileName
     });
 
+    const activeScanId = ++this.scanSessionId;
+    if (this.activeScanAbortController) this.activeScanAbortController.abort();
+    this.activeScanAbortController = new AbortController();
+    const scanSignal = this.activeScanAbortController.signal;
+
     this.modalState.isScanning = true;
     this.modalState.scanProgress = 10;
     this.modalState.scanStatusText = "Đang chuẩn bị quét đề thi THPT Quốc gia...";
@@ -1140,7 +1181,10 @@ class QuizMasterApp {
           apiKey: storage.settings.apiKey,
           images: images,
           model: this.modalState.model || storage.settings.model,
-          onProgress: (pct, msg) => this.updateScanProgress(pct, msg)
+          signal: scanSignal,
+          onProgress: (pct, msg) => {
+            if (activeScanId === this.scanSessionId) this.updateScanProgress(pct, msg);
+          }
         });
       } else {
         questions = await geminiService.generateTHPTQuiz({
@@ -1148,9 +1192,14 @@ class QuizMasterApp {
           answerText: this.modalState.selectedAnswerContent,
           apiKey: storage.settings.apiKey,
           model: this.modalState.model || storage.settings.model,
-          onProgress: (pct, msg) => this.updateScanProgress(pct, msg)
+          signal: scanSignal,
+          onProgress: (pct, msg) => {
+            if (activeScanId === this.scanSessionId) this.updateScanProgress(pct, msg);
+          }
         });
       }
+
+      if (activeScanId !== this.scanSessionId) return;
 
       if (!questions || questions.length === 0) {
         throw new Error("Không tìm thấy câu hỏi nào trong đề thi.");
@@ -1170,6 +1219,7 @@ class QuizMasterApp {
       this.showToast("success", `Đã quét thành công ${questions.length} câu hỏi theo cấu trúc THPT Quốc gia (3 Phần)!`);
       this.closeModal();
     } catch (e) {
+      if (e.name === "AbortError" || activeScanId !== this.scanSessionId) return;
       logger.error("Lỗi khi quét đề thi THPT", { error: e.message });
       this.modalState.isScanning = false;
       this.showToast("error", `Lỗi quét đề THPT: ${e.message}`);
@@ -1284,6 +1334,11 @@ class QuizMasterApp {
       vocabCount: vocabList ? vocabList.split(/\n|,/).filter(Boolean).length : 0
     });
 
+    const activeScanId = ++this.scanSessionId;
+    if (this.activeScanAbortController) this.activeScanAbortController.abort();
+    this.activeScanAbortController = new AbortController();
+    const scanSignal = this.activeScanAbortController.signal;
+
     this.modalState.isScanning = true;
     this.modalState.scanProgress = 10;
     this.modalState.scanStatusText = mode === "vocab"
@@ -1304,8 +1359,13 @@ class QuizMasterApp {
         difficulty,
         apiKey: storage.settings.apiKey,
         model: this.modalState.model || storage.settings.model,
-        onProgress: (pct, msg) => this.updateScanProgress(pct, msg)
+        signal: scanSignal,
+        onProgress: (pct, msg) => {
+          if (activeScanId === this.scanSessionId) this.updateScanProgress(pct, msg);
+        }
       });
+
+      if (activeScanId !== this.scanSessionId) return;
 
       if (!result.questions || result.questions.length === 0) {
         throw new Error("Không thể tạo câu hỏi nào từ yêu cầu của bạn.");
@@ -1336,6 +1396,7 @@ class QuizMasterApp {
       this.showToast("success", `Đã tạo thành công ${result.questions.length} câu hỏi & ${result.vocabularies?.length || 0} thẻ từ vựng CEFR!`);
       this.closeModal();
     } catch (e) {
+      if (e.name === "AbortError" || activeScanId !== this.scanSessionId) return;
       logger.error("Lỗi khi tạo đề thi Ngoại ngữ bằng AI", { error: e.message });
       this.modalState.isScanning = false;
       this.showToast("error", `Lỗi tạo đề bằng AI: ${e.message}`);
@@ -1388,6 +1449,11 @@ class QuizMasterApp {
       difficulty
     });
 
+    const activeScanId = ++this.scanSessionId;
+    if (this.activeScanAbortController) this.activeScanAbortController.abort();
+    this.activeScanAbortController = new AbortController();
+    const scanSignal = this.activeScanAbortController.signal;
+
     this.modalState.isScanning = true;
     this.modalState.scanProgress = 10;
     this.modalState.scanStatusText = "Đang chuẩn bị tạo đề thi THPT bằng AI...";
@@ -1404,8 +1470,13 @@ class QuizMasterApp {
         difficulty,
         apiKey: storage.settings.apiKey,
         model: this.modalState.model || storage.settings.model,
-        onProgress: (pct, msg) => this.updateScanProgress(pct, msg)
+        signal: scanSignal,
+        onProgress: (pct, msg) => {
+          if (activeScanId === this.scanSessionId) this.updateScanProgress(pct, msg);
+        }
       });
+
+      if (activeScanId !== this.scanSessionId) return;
 
       if (!questions || questions.length === 0) {
         throw new Error("Không thể tạo câu hỏi nào từ yêu cầu của bạn.");
@@ -1425,6 +1496,7 @@ class QuizMasterApp {
       this.showToast("success", `Đã tạo thành công ${questions.length} câu hỏi theo cấu trúc THPT Quốc gia (3 Phần)!`);
       this.closeModal();
     } catch (e) {
+      if (e.name === "AbortError" || activeScanId !== this.scanSessionId) return;
       logger.error("Lỗi khi tạo đề thi THPT bằng AI", { error: e.message });
       this.modalState.isScanning = false;
       this.showToast("error", `Lỗi tạo đề bằng AI: ${e.message}`);
@@ -1788,6 +1860,7 @@ class QuizMasterApp {
           storage.saveSettings({
             apiKey: this.modalState.apiKey,
             model: this.modalState.model,
+            autoModelFallback: this.modalState.autoModelFallback !== false,
             theme: this.modalState.theme,
             fontSize: this.modalState.fontSize,
             uiScale: this.modalState.uiScale,

@@ -131,32 +131,166 @@ function extractVocabListItems(rawText) {
 
 class GeminiAPIService {
   constructor() {
-    this.model = APP_CONFIG.defaultModel || "gemini-3.5-flash-lite";
+    this.model = APP_CONFIG.defaultModel || "gemini-4-hydrogen";
+    this.lastUsedModel = null;
+    this.onModelFallback = null;
+    this.onModelUsed = null;
+    this._activeCallOptions = null;
+    this.quotaCooldowns = this._loadCooldowns();
+  }
+
+  _loadCooldowns() {
+    if (typeof sessionStorage === "undefined") return {};
+    try {
+      const raw = sessionStorage.getItem("QuytzModelCooldowns");
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      const now = Date.now();
+      const active = {};
+      for (const [k, v] of Object.entries(parsed || {})) {
+        if (v && v.until > now) active[k] = v;
+      }
+      return active;
+    } catch {
+      return {};
+    }
+  }
+
+  _saveCooldowns() {
+    if (typeof sessionStorage === "undefined") return;
+    try {
+      sessionStorage.setItem("QuytzModelCooldowns", JSON.stringify(this.quotaCooldowns));
+    } catch {
+      // Ignore storage quota errors
+    }
   }
 
   getModel(overrideModel = null) {
     if (overrideModel) return overrideModel;
-    return storage?.settings?.model || APP_CONFIG.defaultModel || "gemini-3.5-flash-lite";
+    if (this._activeCallOptions?.model) return this._activeCallOptions.model;
+    return storage?.settings?.model || APP_CONFIG.defaultModel || "gemini-4-hydrogen";
+  }
+
+  getModelDisplayName(modelId) {
+    const found = (APP_CONFIG.availableModels || []).find(m => m.id === modelId);
+    return found ? found.name : modelId;
+  }
+
+  getFallbackChain(startModel, allowFallback = true) {
+    const order = APP_CONFIG.modelFallbackOrder || [
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite"
+    ];
+    const start = startModel || order[0];
+    if (!allowFallback) return [start];
+    const idx = order.indexOf(start);
+    if (idx === -1) return [start, ...order];
+    return order.slice(idx);
+  }
+
+  isModelCoolingDown(modelId) {
+    const entry = this.quotaCooldowns[modelId];
+    if (!entry) return false;
+    if (Date.now() >= entry.until) {
+      delete this.quotaCooldowns[modelId];
+      this._saveCooldowns();
+      return false;
+    }
+    return true;
+  }
+
+  getModelStatusList() {
+    const now = Date.now();
+    return (APP_CONFIG.availableModels || []).map(m => {
+      const entry = this.quotaCooldowns[m.id];
+      const isCooling = !!(entry && entry.until > now);
+      return {
+        ...m,
+        isCoolingDown: isCooling,
+        remainingSeconds: isCooling ? Math.ceil((entry.until - now) / 1000) : 0,
+        cooldownReason: isCooling ? entry.reason : null
+      };
+    });
+  }
+
+  clearQuotaCooldowns() {
+    this.quotaCooldowns = {};
+    this._saveCooldowns();
+  }
+
+  isQuotaOrAvailabilityError(status, errBody = "") {
+    const body = String(errBody || "");
+    if (/api_key_invalid|api key not valid|permission_denied/i.test(body) || status === 401 || status === 403) {
+      return false;
+    }
+    if (status === 429 || status === 503 || status === 404) return true;
+    if (status === 500 && /overloaded|unavailable|resource_exhausted/i.test(body)) return true;
+    return /resource_exhausted|quota|rate.?limit|too many requests|overloaded|capacity|limit.?exceeded|not found|not supported/i.test(body);
+  }
+
+  computeCooldownMs(status, errBody = "") {
+    const body = String(errBody || "");
+    if (/per.?day|daily|rpd|day limit/i.test(body)) {
+      return 15 * 60 * 1000;
+    }
+    return 60 * 1000;
+  }
+
+  markModelCooldown(modelId, status, errBody = "") {
+    const ms = this.computeCooldownMs(status, errBody);
+    const reason = status === 404
+      ? "Mô hình không khả dụng"
+      : (ms >= 15 * 60 * 1000 ? "Hết hạn mức ngày" : "Vượt giới hạn tốc độ");
+    this.quotaCooldowns[modelId] = {
+      until: Date.now() + ms,
+      reason
+    };
+    this._saveCooldowns();
+    return this.quotaCooldowns[modelId];
+  }
+
+  async runWithModelContext(options, fn) {
+    const prev = this._activeCallOptions;
+    this._activeCallOptions = { ...(prev || {}), ...(options || {}) };
+    try {
+      return await fn();
+    } finally {
+      this._activeCallOptions = prev;
+    }
   }
 
   async validateAPIKey(apiKey, model = null) {
     const key = (apiKey || "").trim();
     if (!key) return false;
-    const activeModel = this.getModel(model);
-    this.model = activeModel;
+    const startModel = this.getModel(model);
+    const allowFallback = storage?.settings?.autoModelFallback !== false;
+    const chain = this.getFallbackChain(startModel, allowFallback);
 
-    const url = `${APP_CONFIG.geminiBaseUrl}/${activeModel}:generateContent?key=${key}`;
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: "Ping test. Respond with OK." }] }]
-        })
-      });
-      if (res.ok) return true;
-    } catch (e) {
-      console.warn(`Validate API key failed for ${activeModel}:`, e);
+    for (const candidate of chain) {
+      const url = `${APP_CONFIG.geminiBaseUrl}/${candidate}:generateContent?key=${key}`;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: "Ping test. Respond with OK." }] }]
+          })
+        });
+        if (res.ok) {
+          this.model = candidate;
+          this.lastUsedModel = candidate;
+          return true;
+        }
+        const errBody = await res.text();
+        if (!this.isQuotaOrAvailabilityError(res.status, errBody)) {
+          return false;
+        }
+        this.markModelCooldown(candidate, res.status, errBody);
+      } catch (e) {
+        console.warn(`Validate API key failed for ${candidate}:`, e);
+      }
     }
     return false;
   }
@@ -170,8 +304,10 @@ class GeminiAPIService {
     depthMode = "normal",
     images = [],
     model = null,
+    signal = null,
     onProgress = null
   }) {
+    return this.runWithModelContext({ model, signal }, async () => {
     const key = (apiKey || "").trim();
     if (!key) {
       throw new Error("Vui lòng cấu hình Google AI Studio API Key trong Cài đặt trước khi quét.");
@@ -241,6 +377,7 @@ class GeminiAPIService {
     });
     if (onProgress) onProgress(98, "Đang hoàn tất bộ câu hỏi...");
     return res;
+    });
   }
 
   async generateQuizSingleBatch({
@@ -388,8 +525,10 @@ ${documentText}`;
     apiKey,
     images = [],
     model = null,
+    signal = null,
     onProgress = null
   }) {
+    return this.runWithModelContext({ model, signal }, async () => {
     const key = (apiKey || "").trim();
     if (!key) {
       throw new Error("Vui lòng cấu hình Google AI Studio API Key trong Cài đặt trước khi quét.");
@@ -472,6 +611,7 @@ ${documentText}`;
     });
     if (onProgress) onProgress(98, "Đang hoàn tất bộ đề thi ngoại ngữ...");
     return res;
+    });
   }
 
   async generateLanguageExamSingleBatch({ documentText, answerText = "", targetCEFR, apiKey, images = [], model = null }) {
@@ -620,7 +760,7 @@ ${documentText}`;
     return this.parseLanguageExamFromGeminiResponse(data);
   }
 
-  async askQuestionDetail({ question, userQuery = "", apiKey, language = "vi" }) {
+  async askQuestionDetail({ question, userQuery = "", apiKey, model = null, signal = null, language = "vi" }) {
     const key = (apiKey || "").trim();
     if (!key) {
       throw new Error("Vui lòng cấu hình Google AI Studio API Key trong Cài đặt.");
@@ -656,7 +796,7 @@ Instructions for Tutor Response:
       }
     };
 
-    const data = await this.callGeminiAPI(payload, key);
+    const data = await this.callGeminiAPI(payload, key, model, { signal });
     const candidate = data.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!candidate) {
       throw new Error("Không nhận được câu trả lời từ Gemini AI.");
@@ -664,22 +804,72 @@ Instructions for Tutor Response:
     return candidate;
   }
 
-  async callGeminiAPI(payload, apiKey, model = null) {
-    const activeModel = this.getModel(model);
-    this.model = activeModel;
-    const url = `${APP_CONFIG.geminiBaseUrl}/${activeModel}:generateContent?key=${apiKey}`;
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
+  async callGeminiAPI(payload, apiKey, model = null, options = {}) {
+    const startModel = this.getModel(model);
+    const allowFallback = options.allowFallback ?? (storage?.settings?.autoModelFallback !== false);
+    const signal = options.signal || this._activeCallOptions?.signal || undefined;
+    const chain = this.getFallbackChain(startModel, allowFallback);
 
-    if (!response.ok) {
+    // Prefer non-cooling models, but keep the lowest tier as a last-resort attempt
+    const activeCandidates = chain.filter((m, idx) => !this.isModelCoolingDown(m) || idx === chain.length - 1);
+    let lastError = null;
+    let previousModel = null;
+
+    for (let i = 0; i < activeCandidates.length; i++) {
+      const candidateModel = activeCandidates[i];
+      if (previousModel) {
+        const info = {
+          fromModel: previousModel,
+          toModel: candidateModel,
+          fromName: this.getModelDisplayName(previousModel),
+          toName: this.getModelDisplayName(candidateModel),
+          reason: this.quotaCooldowns[previousModel]?.reason || "Hết hạn mức"
+        };
+        if (options.onModelFallback) options.onModelFallback(info);
+        if (this.onModelFallback) this.onModelFallback(info);
+      }
+
+      this.model = candidateModel;
+      const url = `${APP_CONFIG.geminiBaseUrl}/${candidateModel}:generateContent?key=${apiKey}`;
+
+      const fetchOpts = {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      };
+      if (signal) fetchOpts.signal = signal;
+
+      const response = await fetch(url, fetchOpts);
+
+      if (response.ok) {
+        this.lastUsedModel = candidateModel;
+        this.model = candidateModel;
+        if (this.onModelUsed) {
+          this.onModelUsed(candidateModel, candidateModel !== startModel);
+        }
+        return await response.json();
+      }
+
       const errBody = await response.text();
-      throw new Error(`HTTP ${response.status} (${activeModel}): ${errBody}`);
+      const err = new Error(`HTTP ${response.status} (${candidateModel}): ${errBody}`);
+      lastError = err;
+
+      const hasNextTier = i < activeCandidates.length - 1;
+      if (allowFallback && hasNextTier && this.isQuotaOrAvailabilityError(response.status, errBody)) {
+        this.markModelCooldown(candidateModel, response.status, errBody);
+        previousModel = candidateModel;
+        continue;
+      }
+
+      if (this.isQuotaOrAvailabilityError(response.status, errBody)) {
+        this.markModelCooldown(candidateModel, response.status, errBody);
+        throw new Error(`Tất cả mô hình Gemini khả dụng đã hết hạn mức (${activeCandidates.map(m => this.getModelDisplayName(m)).join(" → ")}). Vui lòng thử lại sau ít phút.`);
+      }
+
+      throw err;
     }
 
-    return await response.json();
+    throw lastError || new Error("Không thể kết nối đến Gemini API.");
   }
 
   splitDocumentIntoChunks(text, targetChunkSize) {
@@ -1066,8 +1256,11 @@ Instructions for Tutor Response:
     answerText = "",
     apiKey,
     images = [],
+    model = null,
+    signal = null,
     onProgress = null
   }) {
+    return this.runWithModelContext({ model, signal }, async () => {
     const key = (apiKey || "").trim();
     if (!key) {
       throw new Error("Vui lòng cấu hình Google AI Studio API Key trong Cài đặt trước khi quét.");
@@ -1181,6 +1374,7 @@ Instructions for Tutor Response:
     });
     if (onProgress) onProgress(98, "Đang hoàn tất đề thi THPT...");
     return res;
+    });
   }
 
   splitTHPTSections(fullText) {
@@ -1607,8 +1801,11 @@ ${documentText}`;
     topic = "",
     difficulty = "medium",
     apiKey,
+    model = null,
+    signal = null,
     onProgress = null
   }) {
+    return this.runWithModelContext({ model, signal }, async () => {
     const key = (apiKey || "").trim();
     if (!key) {
       throw new Error("Vui lòng cấu hình Google AI Studio API Key trong Cài đặt trước khi tạo đề.");
@@ -1803,6 +2000,7 @@ LƯU Ý QUAN TRỌNG: Mảng "questions" BẮT BUỘC PHẢI CHỨA ĐỦ ĐÚNG
     if (onProgress) onProgress(98, "Đang hoàn tất bộ đề thi Ngoại ngữ...");
 
     return result;
+    });
   }
 
   // Dedicated Multi-Passage IELTS Academic Generator (Cambridge 17-19 Standard: 3 Essays, 40 Questions, 60 Mins)
@@ -2148,8 +2346,11 @@ Trả về DUY NHẤT một JSON object hợp lệ:
     topics,
     difficulty,
     apiKey,
+    model = null,
+    signal = null,
     onProgress = null
   }) {
+    return this.runWithModelContext({ model, signal }, async () => {
     const key = (apiKey || "").trim();
     if (!key) {
       throw new Error("Vui lòng cấu hình Google AI Studio API Key trong Cài đặt trước khi tạo đề.");
@@ -2248,6 +2449,7 @@ Nội dung hướng dẫn chi tiết: Hãy tạo đề thi THPT Quốc gia dựa
     if (onProgress) onProgress(98, "Đang hoàn tất bộ đề thi THPT Quốc gia...");
 
     return questions;
+    });
   }
 
   // Helper method to extract vocabulary from generated questions (for language learning mode)

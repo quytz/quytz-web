@@ -45,16 +45,16 @@ export function renderImportModal(project, modalState) {
         </div>
 
         <!-- AI Model Switcher Sub-bar -->
-        <div style="padding: 7px 20px; background: rgba(122, 92, 204, 0.05); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <div style="padding: 8px 20px; background: var(--bg-tonal); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
             ${renderSF("cpu", { size: "13px" })}
-            <span>Mô hình Gemini AI:</span>
+            <span>Mô hình Gemini AI${storage.settings?.autoModelFallback !== false ? ' (tự động hạ cấp khi hết hạn mức)' : ''}:</span>
           </div>
-          <div class="segmented-control" style="font-size: 11px;">
+          <div class="segmented-control">
             ${(APP_CONFIG.availableModels || []).map(m => {
               const active = (modalState.model || storage.settings?.model || APP_CONFIG.defaultModel) === m.id;
               return `
-                <button class="segment-btn ${active ? 'active' : ''}" data-import-model="${m.id}" style="padding: 3px 10px; font-size: 11px; font-weight: 700;">
+                <button type="button" class="segment-btn ${active ? 'active' : ''}" data-import-model="${m.id}">
                   ${m.name}
                 </button>
               `;
@@ -108,7 +108,7 @@ export function renderImportModal(project, modalState) {
                 ${renderSF("sparkles", { size: "48px" })}
               </div>
               <div style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" id="scan-progress-status">
-                ${escapeHtml(modalState.scanStatusText || 'Gemini 3.5 Flash Lite đang phân tích và quét đề thi...')}
+                ${escapeHtml(modalState.scanStatusText || 'Gemini đang phân tích và quét đề thi...')}
               </div>
               <p style="color: var(--text-secondary); font-size: var(--text-xs); margin-bottom: 24px;">
                 Vui lòng giữ cửa sổ mở trong quá trình AI phân tích tài liệu và cấu trúc câu hỏi.

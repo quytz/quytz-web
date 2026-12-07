@@ -3,12 +3,16 @@
  */
 import { i18n } from "../localization/i18n.js";
 import { storage } from "../services/storage.js";
+import { geminiService } from "../services/gemini.js";
 import { APP_CONFIG } from "../config.js";
 import { renderSF } from "../components/icons.js";
 
 export function renderSettingsModal(settingsState) {
   const isTestingKey = settingsState.isTestingKey;
   const keyValidationResult = settingsState.keyValidationResult;
+  const modelStatuses = geminiService.getModelStatusList();
+  const hasAnyCooldown = modelStatuses.some(m => m.isCoolingDown);
+  const autoFallbackEnabled = settingsState.autoModelFallback !== false;
 
   return `
     <div class="modal-overlay open" id="settings-modal-overlay">
@@ -68,14 +72,13 @@ export function renderSettingsModal(settingsState) {
             </div>
 
             <div role="radiogroup" aria-label="${i18n.t("modelLabel")}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 4px;">
-              ${(APP_CONFIG.availableModels || []).map(m => {
+              ${modelStatuses.map((m, idx) => {
                 const isActive = (settingsState.model || APP_CONFIG.defaultModel) === m.id;
                 return `
                   <button type="button" role="radio" aria-checked="${isActive ? 'true' : 'false'}" class="model-option-card ${isActive ? 'active' : ''}" data-setting-model="${m.id}" style="
                     padding: 12px 14px;
-                    border-radius: var(--radius-md);
                     border: 1.5px solid ${isActive ? 'var(--ink-purple)' : 'var(--border-subtle)'};
-                    background: ${isActive ? 'rgba(122, 92, 204, 0.08)' : 'var(--bg-tonal)'};
+                    background: ${isActive ? 'rgba(var(--color-purple-rgb), 0.08)' : 'var(--bg-tonal)'};
                     cursor: pointer;
                     transition: border-color var(--transition-fast), background-color var(--transition-fast);
                     display: flex;
@@ -85,12 +88,12 @@ export function renderSettingsModal(settingsState) {
                     width: 100%;
                     font-family: inherit;
                   ">
-                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px; flex-wrap: wrap;">
                       <div style="font-size: var(--text-sm); font-weight: 800; color: ${isActive ? 'var(--ink-purple)' : 'var(--text-primary)'};">
-                        ${m.name}
+                        ${idx + 1}. ${m.name}
                       </div>
-                      <span class="badge ${isActive ? 'badge-purple' : 'badge-gray'}" style="font-size: var(--text-xs); font-weight: 700;">
-                        ${m.badge}
+                      <span class="badge ${m.isCoolingDown ? 'badge-red' : (isActive ? 'badge-purple' : 'badge-gray')}" style="font-size: var(--text-xs); font-weight: 700;">
+                        ${m.isCoolingDown ? `Tạm nghỉ (${m.remainingSeconds}s)` : m.badge}
                       </span>
                     </div>
                     <div style="font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.35;">
@@ -99,6 +102,18 @@ export function renderSettingsModal(settingsState) {
                   </button>
                 `;
               }).join("")}
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; padding: 10px 12px; background: var(--bg-tonal); border: 1px solid var(--border-subtle);">
+              <label class="custom-checkbox" style="font-size: var(--text-xs); font-weight: 600; color: var(--text-primary); flex: 1; min-width: 220px;">
+                <input type="checkbox" id="chk-auto-model-fallback" ${autoFallbackEnabled ? 'checked' : ''}>
+                <span>Tự động hạ cấp mô hình khi hết hạn mức (4 Hydrogen → 3.8 Flash → 3.6 Flash → 3.5 Flash Lite)</span>
+              </label>
+              ${hasAnyCooldown ? `
+                <button type="button" class="btn btn-secondary" id="btn-reset-model-cooldowns" style="font-size: var(--text-xs); min-height: 2rem; padding: 0.3em 0.7em;">
+                  Đặt lại trạng thái hạn mức
+                </button>
+              ` : ''}
             </div>
           </div>
 
@@ -244,6 +259,21 @@ export function bindSettingsEvents(settingsState, handlers) {
       handlers.onUpdateView();
     };
   });
+
+  const fallbackChk = document.getElementById("chk-auto-model-fallback");
+  if (fallbackChk) {
+    fallbackChk.onchange = (e) => {
+      settingsState.autoModelFallback = e.target.checked;
+    };
+  }
+
+  const resetCooldownBtn = document.getElementById("btn-reset-model-cooldowns");
+  if (resetCooldownBtn) {
+    resetCooldownBtn.onclick = () => {
+      geminiService.clearQuotaCooldowns();
+      handlers.onUpdateView();
+    };
+  }
 
   // Theme chips
   document.querySelectorAll("[data-setting-theme]").forEach(btn => {
