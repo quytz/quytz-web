@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Dashboard View Component (Multi-Platform Responsive)
+ * Quýtz Web - Dashboard View Component (Multi-Platform Responsive)
  */
 import { i18n } from "../localization/i18n.js";
 import { storage } from "../services/storage.js";
@@ -11,7 +11,7 @@ export function renderDashboard(project, appState) {
     return `
       <main class="app-main">
         <div style="margin: auto; text-align: center; color: var(--text-secondary); padding: 40px 20px;">
-          <div style="margin-bottom: 12px; color: var(--color-ocean-blue);">${renderSF("folder", { size: "54px" })}</div>
+          <div style="margin-bottom: 12px; color: var(--ink-citrus);">${renderSF("folder", { size: "54px" })}</div>
           <div style="font-size: var(--text-lg); font-weight: 700;">${i18n.t("noProjectsYet")}</div>
           <p style="margin-top: 6px;">${i18n.t("createFirstProjectPrompt")}</p>
         </div>
@@ -61,7 +61,7 @@ export function renderDashboard(project, appState) {
           </button>
 
           <!-- Import Document Button -->
-          <button class="btn btn-primary btn-rainbow" id="btn-open-import">
+          <button class="btn btn-primary" id="btn-open-import">
             ${renderSF("plus", { size: "16px" })} <span>${i18n.t("importDoc")}</span>
           </button>
         </div>
@@ -70,7 +70,7 @@ export function renderDashboard(project, appState) {
       <!-- Multi-select Toolbar -->
       ${isMulti && selectedCount > 0 ? `
         <div class="multi-select-bar">
-          <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--color-ocean-blue); font-size: var(--text-sm);">
+          <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink-citrus); font-size: var(--text-sm);">
             ${renderSF("checkmark", { size: "14px" })}
             <span>Đã chọn ${selectedCount} bộ đề</span>
           </div>
@@ -85,7 +85,7 @@ export function renderDashboard(project, appState) {
             <button class="btn btn-secondary" id="btn-multi-move">
               Chuyển...
             </button>
-            <button class="btn btn-secondary" id="btn-multi-delete" style="color: var(--color-coral-red);">
+            <button class="btn btn-secondary" id="btn-multi-delete" style="color: var(--ink-coral);">
               ${renderSF("trash", { size: "13px" })} Xóa (${selectedCount})
             </button>
           </div>
@@ -96,10 +96,10 @@ export function renderDashboard(project, appState) {
       <div class="dashboard-content">
         ${project.quizzes.length === 0 ? `
           <div style="text-align: center; padding: 60px 20px; color: var(--text-secondary); max-width: 500px; margin: 0 auto;">
-            <div style="margin-bottom: 12px; color: var(--color-ocean-blue);">${renderSF("doc.text", { size: "48px" })}</div>
+            <div style="margin-bottom: 12px; color: var(--ink-citrus);">${renderSF("doc.text", { size: "48px" })}</div>
             <div style="font-size: var(--text-lg); font-weight: 700; color: var(--text-primary);">${i18n.t("noQuizzesInProject")}</div>
             <p style="margin: 8px 0 16px; font-size: var(--text-sm);">Tải lên tài liệu PDF, Word .docx hoặc bài giảng để Gemini AI tự động tạo đề thi.</p>
-            <button class="btn btn-primary btn-rainbow" id="btn-empty-import">
+            <button class="btn btn-primary" id="btn-empty-import">
               ${renderSF("plus", { size: "16px" })} ${i18n.t("importDoc")}
             </button>
           </div>
@@ -147,7 +147,7 @@ function renderQuizCard(quiz, project, appState) {
   }
 
   return `
-    <div class="glass-card quiz-card ${isFullyCompleted ? 'card-completed-rainbow' : ''}" data-quiz-id="${quiz.id}">
+    <div class="glass-card quiz-card ${isFullyCompleted ? 'card-completed' : ''}" data-quiz-id="${quiz.id}">
       <div class="quiz-card-header">
         ${appState.isMultiSelectMode ? `
           <input type="checkbox" class="quiz-select-checkbox custom-checkbox" data-quiz-id="${quiz.id}" aria-label="Chọn bộ đề ${escapeHtml(quiz.title)}" ${isSelectedInMulti ? 'checked' : ''} style="width: 22px; height: 22px; flex-shrink: 0;">

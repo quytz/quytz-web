@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Quiz Editor Modal Component
+ * Quýtz Web - Quiz Editor Modal Component
  */
 import { i18n } from "../localization/i18n.js";
 import { createQuestion, createQuestionOption, createSubItem } from "../models/types.js";
@@ -86,7 +86,7 @@ export function renderQuizEditorModal(quiz, editorState) {
               <div style="display: flex; flex-direction: column; gap: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                   <span class="badge badge-blue">Chi tiết Câu hỏi ${currentIdx + 1} / ${questions.length}</span>
-                  <button class="btn btn-secondary" id="btn-editor-delete-q" style="color: var(--color-coral-red); font-size: var(--text-xs); white-space: nowrap;">
+                  <button class="btn btn-secondary" id="btn-editor-delete-q" style="color: var(--ink-coral); font-size: var(--text-xs); white-space: nowrap;">
                     ${renderSF("trash", { size: "13px" })} Xóa câu này
                   </button>
                 </div>

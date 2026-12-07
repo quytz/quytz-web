@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Ending Dialog View Component
+ * Quýtz Web - Ending Dialog View Component
  */
 import { i18n } from "../localization/i18n.js";
 import { formatMarkdownHTML } from "../components/reading-pane.js";
@@ -116,11 +116,11 @@ export function renderNationalAnthemModal() {
         <div class="modal-body" style="padding: 20px; overflow-y: auto;">
           <div style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); margin-bottom: 16px;">
             Quốc ca Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam<br>
-            <span style="color: var(--color-ocean-blue);">Tác giả: Nhạc sĩ Văn Cao</span>
+            <span style="color: var(--ink-citrus);">Tác giả: Nhạc sĩ Văn Cao</span>
           </div>
 
-          <div class="glass-card" style="padding: 18px; line-height: 1.8; font-size: var(--text-sm); color: var(--text-primary); text-align: center; background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(245, 158, 11, 0.08) 100%); border-color: rgba(239, 68, 68, 0.3);">
-            <div style="font-weight: 700; margin-bottom: 12px; color: var(--color-coral-red);">— LỜI 1 —</div>
+          <div class="tonal-panel" style="padding: 18px; line-height: 1.8; font-size: var(--text-sm); color: var(--text-primary); text-align: center; border-color: rgba(var(--color-coral-rgb), 0.35);">
+            <div style="font-weight: 700; margin-bottom: 12px; color: var(--ink-coral);">— LỜI 1 —</div>
             <p style="margin: 0 0 12px; font-style: italic;">
               Đoàn quân Việt Nam đi chung lòng cứu quốc,<br>
               Bước chân dồn vang trên đường gập ghềnh xa.<br>
@@ -134,7 +134,7 @@ export function renderNationalAnthemModal() {
               Nước non Việt Nam ta vững bền.
             </p>
 
-            <div style="font-weight: 700; margin: 16px 0 12px; color: var(--color-coral-red);">— LỜI 2 —</div>
+            <div style="font-weight: 700; margin: 16px 0 12px; color: var(--ink-coral);">— LỜI 2 —</div>
             <p style="margin: 0; font-style: italic;">
               Đoàn quân Việt Nam đi sao vàng phấp phới,<br>
               Dắt giống nòi quê hương qua nơi lầm than.<br>
@@ -149,13 +149,13 @@ export function renderNationalAnthemModal() {
             </p>
           </div>
 
-          <div style="margin-top: 14px; font-size: 11px; color: var(--text-muted);">
-            ⭐ Tự hào Tổ quốc Việt Nam • Quýtz Web Edition 🇻🇳
+          <div style="margin-top: 14px; font-size: var(--text-xs); color: var(--text-muted);">
+            Tự hào Tổ quốc Việt Nam — Quýtz Web Edition 🇻🇳
           </div>
         </div>
 
         <div class="modal-footer" style="justify-content: center;">
-          <button class="btn btn-primary btn-rainbow" id="btn-done-anthem" style="min-width: 140px;">
+          <button type="button" class="btn btn-primary" id="btn-done-anthem" style="min-width: 140px;">
             Đóng
           </button>
         </div>

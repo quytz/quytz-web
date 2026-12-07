@@ -103,7 +103,7 @@ export function renderFlashcardView(project, quiz, cardState) {
                   </div>
                 ` : `
                   <div style="margin: auto 0; width: 100%;">
-                    <div style="font-size: var(--text-sm); font-weight: 800; color: var(--color-emerald-mint); margin-bottom: 8px;">
+                    <div style="font-size: var(--text-sm); font-weight: 800; color: var(--ink-mint); margin-bottom: 8px;">
                       Đáp án đúng: ${currentItem.options[currentItem.correctAnswerIndex]?.label || 'A'}
                     </div>
                     <div class="flashcard-answer-text">
@@ -111,7 +111,7 @@ export function renderFlashcardView(project, quiz, cardState) {
                     </div>
                     ${currentItem.explanation ? `
                       <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-subtle); line-height: 1.55;">
-                        <strong style="color: var(--color-ocean-blue);">Giải thích:</strong>
+                        <strong style="color: var(--ink-citrus);">Giải thích:</strong>
                         ${formatMarkdownHTML(currentItem.explanation)}
                       </div>
                     ` : ''}

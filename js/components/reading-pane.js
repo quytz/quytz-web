@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Reading Passage Pane Component
+ * Quýtz Web - Reading Passage Pane Component
  */
 
 export function renderReadingPassagePane(passageText, state, onStateChange) {
@@ -27,8 +27,8 @@ export function renderReadingPassagePane(passageText, state, onStateChange) {
     <div class="reading-pane ${themeClass}" id="reading-pane-box" style="width: ${savedWidth}px; --reading-pane-width: ${savedWidth}px;">
       <div class="reading-pane-header">
         <div style="display: flex; align-items: center; gap: 6px;">
-          <span style="color: var(--color-deep-purple); font-size: 16px;">📖</span>
-          <span style="font-size: var(--text-xs); font-weight: 700; color: var(--color-deep-purple);">Đoạn văn đọc hiểu</span>
+          <span style="color: var(--ink-purple); font-size: 16px;">📖</span>
+          <span style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-purple);">Đoạn văn đọc hiểu</span>
         </div>
         <div style="display: flex; align-items: center; gap: 6px;">
           <button class="btn btn-secondary btn-icon-only ${isExpanded ? 'active' : ''}" id="btn-reading-widen" title="${isExpanded ? 'Thu hẹp khung đọc (Về 380px)' : 'Mở rộng khung đọc (Lên 650px / 50%)'}" style="font-size: 11px; font-weight: 800;">
@@ -78,7 +78,7 @@ export function renderReadingPassagePane(passageText, state, onStateChange) {
             <label class="custom-checkbox" style="font-size: var(--text-xs);">
               <input type="checkbox" id="chk-reading-bold" ${state.isBold ? 'checked' : ''}> Tăng độ tương phản chữ
             </label>
-            <button class="btn btn-ghost" id="btn-reading-reset" style="font-size: 11px; color: var(--color-ocean-blue);">Khôi phục mặc định</button>
+            <button class="btn btn-ghost" id="btn-reading-reset" style="font-size: var(--text-xs); color: var(--ink-citrus);">Khôi phục mặc định</button>
           </div>
         </div>
       ` : ''}
@@ -373,7 +373,7 @@ export function formatMarkdownHTML(rawText) {
   text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, src) => {
     const idx = imageBlocks.length;
     const safeAlt = escapeHtml(alt);
-    imageBlocks.push(`<div class="question-img-container" style="text-align: center; margin: 12px 0;"><img src="${src}" alt="${safeAlt}" class="question-inline-img" style="max-width: 100%; max-height: 420px; border-radius: 8px; border: 1.5px solid var(--border-subtle); box-shadow: 0 2px 10px rgba(0,0,0,0.06); object-fit: contain;">${safeAlt ? `<div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 4px; font-style: italic;">${safeAlt}</div>` : ''}</div>`);
+    imageBlocks.push(`<div class="question-img-container" style="text-align: center; margin: 12px 0;"><img src="${src}" alt="${safeAlt}" class="question-inline-img" style="max-width: 100%; max-height: 420px; border: 1px solid var(--border-subtle); object-fit: contain;">${safeAlt ? `<div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 4px; font-style: italic;">${safeAlt}</div>` : ''}</div>`);
     return `§§IMAGEBLOCK${idx}§§`;
   });
 

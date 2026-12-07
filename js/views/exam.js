@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Exam Mode View Component
+ * Quýtz Web - Exam Mode View Component
  */
 import { i18n } from "../localization/i18n.js";
 import { storage } from "../services/storage.js";
@@ -110,8 +110,8 @@ export function renderExamView(project, quiz, examState) {
 
             ${currentQ.skill || currentQ.subTopic ? `
               <div style="display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
-                ${currentQ.skill ? `<span style="font-size: var(--text-xs); font-weight: 700; color: var(--color-deep-purple);">${currentQ.skill}</span>` : ''}
-                ${currentQ.subTopic ? `<span style="font-size: var(--text-xs); font-weight: 700; color: var(--color-cyan-teal);">${currentQ.subTopic}</span>` : ''}
+                ${currentQ.skill ? `<span style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-purple);">${currentQ.skill}</span>` : ''}
+                ${currentQ.subTopic ? `<span style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-teal);">${currentQ.subTopic}</span>` : ''}
               </div>
             ` : ''}
 
@@ -129,7 +129,7 @@ export function renderExamView(project, quiz, examState) {
                   <button class="option-btn ${isSelected ? 'exam-selected' : ''}" data-opt-id="${opt.id}" data-opt-idx="${optIdx}">
                     <div class="option-label-circle">${opt.label}</div>
                     <div class="option-btn-text">${formatMarkdownHTML(opt.text)}</div>
-                    ${isSelected ? `<span style="font-size: 16px; color: var(--color-sunset-orange);">${renderSF("checkmark.circle", { size: "18px" })}</span>` : ''}
+                    ${isSelected ? `<span style="font-size: 16px; color: var(--ink-citrus);">${renderSF("checkmark.circle", { size: "18px" })}</span>` : ''}
                   </button>
                 `;
               }).join('')}

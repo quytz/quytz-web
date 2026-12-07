@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Data Models & Factories
+ * Quýtz Web - Data Models & Factories
  */
 
 export const PROJECT_TYPES = {
@@ -32,7 +32,7 @@ export const CEFR_LEVELS = {
 
 export const LANGUAGE_SKILLS = {
   reading: { id: "reading", name: "Đọc hiểu (Reading)", icon: "book.closed" },
-  listening: { id: "listening", name: "Nghe hiểu (Listening)", icon: "sparkles" },
+  listening: { id: "listening", name: "Nghe hiểu (Listening)", icon: "text.bubble" },
   lexical: { id: "lexical", name: "Ngữ pháp & Từ vựng (Lexical)", icon: "square.and.pencil" },
   general: { id: "general", name: "Tổng hợp", icon: "doc.text" }
 };

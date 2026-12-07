@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Internationalization (i18n)
+ * Quýtz Web - Internationalization (i18n)
  */
 export const DICTIONARIES = {
   vi: {
@@ -156,7 +156,7 @@ export const DICTIONARIES = {
     feature3Desc: "Dữ liệu lưu offline trên máy người dùng, dùng API Key cá nhân hoàn toàn miễn phí.",
     guideBullet1: "1. Bấm nút '+' ở Sidebar để tạo Dự án môn học mới.",
     guideBullet2: "2. Chọn 'Nhập Tài liệu / Bộ đề' để quét tự động với Gemini AI.",
-    guideBullet3: "3. Phím tắt: Spacebar (Lật thẻ 3D) • 1,2,3,4 (Chọn phương án) • Enter (Next).",
+    guideBullet3: "3. Phím tắt: Spacebar (Lật thẻ 3D) / 1, 2, 3, 4 (Chọn phương án) / Enter (Tiếp theo).",
     documentLengthWarningNote: "Lưu ý: Tài liệu càng dài thì Gemini AI phân tích và xử lý sẽ càng lâu. Bạn nên kiểm tra và rút gọn bớt trước khi quét.",
     examTimerLabel: "Đồng hồ",
     examTimerHelp: "Bật/Tắt đồng hồ đếm giờ làm bài thi thử",

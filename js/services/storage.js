@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Local Storage & Persistence Service
+ * Quýtz Web - Local Storage & Persistence Service
  */
 import { APP_CONFIG } from "../config.js";
 import { createStudyProject, createQuiz, createQuestion, createQuestionOption, createSubItem, createVocabularyCard } from "../models/types.js";

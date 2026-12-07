@@ -6,9 +6,8 @@
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   padding: 1.1rem;
-  box-shadow: var(--shadow-xs);
   color: var(--text-primary);
   transition: border-color var(--transition-fast);
   position: relative;
@@ -132,32 +131,24 @@
 .btn-primary {
   background: var(--btn-bg, var(--btn-primary-bg));
   color: var(--text-on-accent);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: var(--shadow-xs);
+  border: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .btn-primary:hover:not(:disabled) {
   filter: brightness(1.06);
-  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary.btn-purple { --btn-bg: var(--btn-purple-bg); }
 .btn-primary.btn-orange { --btn-bg: var(--btn-sunset-bg); }
 .btn-primary.btn-green { --btn-bg: var(--btn-mint-bg); }
 .btn-primary.btn-red { --btn-bg: var(--btn-coral-bg); }
-
-/* Retired Rainbow Button: mapped cleanly to single primary Citrus CTA */
-.btn-primary.btn-rainbow {
-  --btn-bg: var(--btn-primary-bg);
-}
 .btn-primary.btn-teal { --btn-bg: var(--btn-teal-bg); }
 
 /* Secondary Button */
 .btn-secondary {
   background: var(--bg-card);
   color: var(--text-primary);
-  border: 1.2px solid var(--border-strong);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-strong);
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -227,15 +218,15 @@ button:focus:not(:focus-visible),
   width: 100%;
   height: 6px;
   background-color: var(--bg-secondary);
-  border-radius: 9999px;
+  border-radius: 0;
   overflow: hidden;
   position: relative;
 }
 
 .progress-bar-fill {
   height: 100%;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, var(--progress-color, var(--color-ocean-blue)) 0%, var(--progress-color-end, var(--color-ocean-blue)) 100%);
+  border-radius: 0;
+  background: var(--progress-color, var(--btn-primary-bg));
   transition: width var(--transition-normal);
 }
 
@@ -249,17 +240,16 @@ button:focus:not(:focus-visible),
   font-size: var(--text-base);
   color: var(--text-primary);
   background: var(--bg-glass-input);
-  border: 1.5px solid var(--border-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-sm);
   padding: 0.55em 0.75em;
   outline: none;
   line-height: 1.4;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .form-input:focus, .form-textarea:focus, .form-select:focus {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(var(--color-citrus-rgb), 0.2);
 }
 
 .form-textarea {
@@ -341,7 +331,6 @@ button:focus:not(:focus-visible),
   border: 1px solid var(--border-card) !important;
   background: var(--bg-card) !important;
   color: var(--ink-citrus) !important;
-  box-shadow: var(--shadow-xs);
   font-weight: 700;
 }
 
@@ -371,7 +360,7 @@ button:focus:not(:focus-visible),
 .custom-checkbox input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--color-ocean-blue);
+  accent-color: var(--color-accent);
   cursor: pointer;
 }
 
@@ -398,20 +387,17 @@ button:focus:not(:focus-visible),
 }
 
 .modal-container {
-  background: var(--bg-window);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-floating);
   max-width: 90vw;
   max-height: 90vh;
   max-height: 90dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transform: scale(0.95) translateY(8px);
-  transition: transform var(--transition-spring);
+  transform: scale(0.97) translateY(6px);
+  transition: transform var(--transition-normal);
 }
 
 .modal-overlay.open .modal-container {
@@ -501,13 +487,12 @@ button:focus:not(:focus-visible),
   gap: 10px;
   padding: 12px 18px;
   background: var(--bg-card);
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
   color: var(--text-primary);
   font-size: var(--text-sm);
   font-weight: 600;
-  animation: slideInUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: slideInUp 0.22s ease;
 }
 
 .toast-success { border-color: rgba(var(--color-mint-rgb), 0.45); }
@@ -544,12 +529,12 @@ button:focus:not(:focus-visible),
 
 /* Completed Card Reset Button */
 .btn-card-reset {
-  color: var(--color-ocean-blue);
+  color: var(--ink-citrus);
   transition: transform var(--transition-fast), color var(--transition-fast);
 }
 
 .btn-card-reset:hover {
-  color: var(--color-coral-red) !important;
+  color: var(--ink-coral) !important;
   transform: rotate(-90deg) scale(1.1);
 }
 
@@ -576,13 +561,13 @@ button:focus:not(:focus-visible),
 }
 
 .thpt-subitem-row.is-correct {
-  border-color: var(--color-emerald-mint);
-  background: rgba(46, 158, 102, 0.08);
+  border-color: var(--ink-mint);
+  background: rgba(var(--color-mint-rgb), 0.08);
 }
 
 .thpt-subitem-row.is-wrong {
-  border-color: var(--color-coral-red);
-  background: rgba(214, 71, 82, 0.08);
+  border-color: var(--ink-coral);
+  background: rgba(var(--color-coral-rgb), 0.08);
 }
 
 .thpt-subitem-text {
@@ -616,8 +601,8 @@ button:focus:not(:focus-visible),
 }
 
 .thpt-tf-btn:hover:not(:disabled) {
-  border-color: var(--color-ocean-blue);
-  color: var(--color-ocean-blue);
+  border-color: var(--ink-citrus);
+  color: var(--ink-citrus);
 }
 
 /* User selected while ticking (neutral accent, NOT red/green) */
@@ -733,7 +718,6 @@ button:focus:not(:focus-visible),
   border-color: var(--color-accent);
   background: var(--bg-card);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(var(--color-citrus-rgb), 0.2);
 }
 
 /* ==========================================================================
@@ -813,15 +797,38 @@ code.inline-code {
 }
 
 @media (prefers-reduced-transparency: reduce) {
+  .top-header-bar,
+  .study-header,
+  .study-footer,
+  .modal-overlay,
+  .sidebar-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .top-header-bar,
+  .study-header,
+  .study-footer {
+    background: var(--bg-card) !important;
+  }
+}
+
+@media print {
+  body::before,
   .app-sidebar,
   .top-header-bar,
   .study-header,
   .study-footer,
-  .question-nav-pane,
-  .modal-container {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background: var(--bg-card) !important;
+  .toast-container,
+  .skip-link {
+    display: none !important;
+  }
+
+  body,
+  .app-main,
+  .glass-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #cccccc !important;
   }
 }
 

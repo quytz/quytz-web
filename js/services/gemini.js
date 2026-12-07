@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Google Gemini AI Client Service
+ * Quýtz Web - Google Gemini AI Client Service
  * 100% Client-Side API Integration (Direct to Google AI Studio)
  * Exclusively uses Gemini 3.5 Flash Lite
  */

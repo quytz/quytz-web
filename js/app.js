@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Central Application Controller & Router
+ * Quýtz Web - Central Application Controller & Router
  * Version: v1.2.0
  */
 import { APP_CONFIG } from "./config.js";
@@ -2101,7 +2101,7 @@ class QuizMasterApp {
               <button class="btn btn-secondary" id="btn-act-reset" style="justify-content: flex-start;">
                 Đặt lại tiến độ học
               </button>
-              <button class="btn btn-secondary" id="btn-act-delete" style="justify-content: flex-start; color: var(--color-coral-red);">
+              <button class="btn btn-secondary" id="btn-act-delete" style="justify-content: flex-start; color: var(--ink-coral);">
                 Xóa bộ đề thi
               </button>
             </div>
@@ -2183,7 +2183,7 @@ class QuizMasterApp {
               <button class="btn btn-secondary" id="btn-proj-reset" style="justify-content: flex-start;">
                 ${renderSF("arrow.counterclockwise", { size: "14px" })} Đặt lại tiến độ học của dự án
               </button>
-              <button class="btn btn-secondary" id="btn-proj-delete" style="justify-content: flex-start; color: var(--color-coral-red);">
+              <button class="btn btn-secondary" id="btn-proj-delete" style="justify-content: flex-start; color: var(--ink-coral);">
                 ${renderSF("trash", { size: "14px" })} Xóa dự án
               </button>
             </div>
@@ -2252,8 +2252,8 @@ class QuizMasterApp {
                   Loại dự án:
                 </label>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
-                  <label class="glass-card" style="display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px;">
-                    <input type="radio" name="project-type" value="general" checked style="width: 18px; height: 18px; accent-color: var(--color-ocean-blue);">
+                  <label class="tonal-panel" style="display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px;">
+                    <input type="radio" name="project-type" value="general" checked style="width: 18px; height: 18px; accent-color: var(--color-accent);">
                     <div>
                       <div style="font-size: var(--text-sm); font-weight: 700; display: flex; align-items: center; gap: 6px;">
                         ${renderSF("folder", { size: "15px" })} <span>Dự án Ôn tập Chung</span>
@@ -2263,8 +2263,8 @@ class QuizMasterApp {
                       </div>
                     </div>
                   </label>
-                  <label class="glass-card" style="display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px;">
-                    <input type="radio" name="project-type" value="languageLearning" style="width: 18px; height: 18px; accent-color: var(--color-deep-purple);">
+                  <label class="tonal-panel" style="display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px;">
+                    <input type="radio" name="project-type" value="languageLearning" style="width: 18px; height: 18px; accent-color: var(--ink-purple);">
                     <div>
                       <div style="font-size: var(--text-sm); font-weight: 700; display: flex; align-items: center; gap: 6px;">
                         ${renderSF("book.closed", { size: "15px" })} <span>Dự án Học Ngoại ngữ</span>
@@ -2274,8 +2274,8 @@ class QuizMasterApp {
                       </div>
                     </div>
                   </label>
-                  <label class="glass-card" style="display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px;">
-                    <input type="radio" name="project-type" value="thptQuocGia" style="width: 18px; height: 18px; accent-color: var(--color-deep-purple);">
+                  <label class="tonal-panel" style="display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px;">
+                    <input type="radio" name="project-type" value="thptQuocGia" style="width: 18px; height: 18px; accent-color: var(--ink-purple);">
                     <div>
                       <div style="font-size: var(--text-sm); font-weight: 700; display: flex; align-items: center; gap: 6px;">
                         ${renderSF("graduationcap", { size: "15px" })} <span>Dự án THPT Quốc gia (3 Phần)</span>
@@ -2336,9 +2336,9 @@ class QuizMasterApp {
               </div>
 
               <!-- Presets Grid -->
-              <div class="glass-card" style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="tonal-panel" style="display: flex; flex-direction: column; gap: 10px;">
                 <div style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
-                  CÁC TÙY CHỌN THỜI GIAN:
+                  Các tùy chọn thời gian:
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;">
                   <button class="btn ${!isUnlimited && curDuration === 15 ? 'btn-primary btn-orange' : 'btn-secondary'}" data-timer-val="15">
@@ -2367,7 +2367,7 @@ class QuizMasterApp {
 
               <!-- Custom Minutes Box -->
               ${!isUnlimited ? `
-                <div class="glass-card" style="display: flex; flex-direction: column; gap: 8px;">
+                <div class="tonal-panel" style="display: flex; flex-direction: column; gap: 8px;">
                   <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
                     ${i18n.t("customTimerSubtitle")}
                   </label>

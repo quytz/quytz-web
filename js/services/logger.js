@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Client-Side Diagnostic & Error Logger Service
+ * Quýtz Web - Client-Side Diagnostic & Error Logger Service
  * Keeps an in-memory buffer of recent logs and provides sanitized system diagnostics.
  */
 import { storage } from "./storage.js";

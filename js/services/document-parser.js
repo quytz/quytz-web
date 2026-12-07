@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Client-Side Document Processor
+ * Quýtz Web - Client-Side Document Processor
  * Parses PDF, DOCX, TXT, and ZIP Bundles 100% in the browser.
  */
 import { createQuiz, createQuestion, createQuestionOption } from "../models/types.js";

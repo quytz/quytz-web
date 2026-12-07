@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Answer Review Modal Component
+ * Quýtz Web - Answer Review Modal Component
  */
 import { i18n } from "../localization/i18n.js";
 import { formatMarkdownHTML } from "../components/reading-pane.js";
@@ -30,7 +30,7 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
                 ${i18n.t("reviewTitle")}
               </h2>
               <div style="font-size: var(--text-xs); color: var(--text-secondary);">
-                ${overallScore.isTHPT ? `Điểm số THPT QG: <strong style="color: var(--color-emerald-mint);">${overallScore.scoreOutOf10} / 10.0 đ</strong> (${overallScore.percentage}%)` : `Kết quả: <strong style="color: var(--color-emerald-mint);">${overallScore.percentage}%</strong> (${overallScore.correctCount}/${quiz.questions.length} câu đúng)`}
+                ${overallScore.isTHPT ? `Điểm số THPT QG: <strong style="color: var(--ink-mint);">${overallScore.scoreOutOf10} / 10.0 đ</strong> (${overallScore.percentage}%)` : `Kết quả: <strong style="color: var(--ink-mint);">${overallScore.percentage}%</strong> (${overallScore.correctCount}/${quiz.questions.length} câu đúng)`}
               </div>
             </div>
           </div>
@@ -54,7 +54,7 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
         <div class="modal-body">
           ${displayedQuestions.length === 0 ? `
             <div style="text-align: center; padding: 48px; color: var(--text-secondary);">
-              <div style="margin-bottom: 8px; color: var(--color-emerald-mint);">${renderSF("trophy", { size: "48px" })}</div>
+              <div style="margin-bottom: 8px; color: var(--ink-mint);">${renderSF("trophy", { size: "48px" })}</div>
               <div style="font-size: var(--text-md); font-weight: 700;">Không có câu hỏi làm sai nào!</div>
             </div>
           ` : displayedQuestions.map((q, idx) => {
@@ -87,15 +87,15 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
 
                   return `
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-                      <div style="padding: 10px; border-radius: var(--radius-sm); background: ${scoreRes.isFullyCorrect ? 'rgba(46, 158, 102, 0.1)' : 'rgba(214, 71, 82, 0.1)'}; border: 1px solid ${scoreRes.isFullyCorrect ? 'var(--color-emerald-mint)' : 'var(--color-coral-red)'};">
-                        <div style="font-size: var(--text-xs); font-weight: 700; color: ${scoreRes.isFullyCorrect ? 'var(--color-emerald-mint)' : 'var(--color-coral-red)'};">${i18n.t("yourChoice")}</div>
+                      <div style="padding: 10px; border-radius: var(--radius-sm); background: ${scoreRes.isFullyCorrect ? 'rgba(46, 158, 102, 0.1)' : 'rgba(214, 71, 82, 0.1)'}; border: 1px solid ${scoreRes.isFullyCorrect ? 'var(--ink-mint)' : 'var(--ink-coral)'};">
+                        <div style="font-size: var(--text-xs); font-weight: 700; color: ${scoreRes.isFullyCorrect ? 'var(--ink-mint)' : 'var(--ink-coral)'};">${i18n.t("yourChoice")}</div>
                         <div style="font-size: var(--text-sm); font-weight: 600; margin-top: 4px;">
                           ${userOpt ? `${userOpt.label}. ${formatMarkdownHTML(userOpt.text)}` : 'Chưa chọn đáp án'}
                         </div>
                       </div>
 
-                      <div style="padding: 10px; border-radius: var(--radius-sm); background: rgba(46, 158, 102, 0.1); border: 1px solid var(--color-emerald-mint);">
-                        <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-emerald-mint);">${i18n.t("correctChoice")}</div>
+                      <div style="padding: 10px; border-radius: var(--radius-sm); background: rgba(46, 158, 102, 0.1); border: 1px solid var(--ink-mint);">
+                        <div style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-mint);">${i18n.t("correctChoice")}</div>
                         <div style="font-size: var(--text-sm); font-weight: 600; margin-top: 4px;">
                           ${correctOpt.label}. ${formatMarkdownHTML(correctOpt.text)}
                         </div>
@@ -114,14 +114,14 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
                         const isSubMatch = userChoice !== undefined && Boolean(userChoice) === Boolean(sub.isCorrect);
 
                         return `
-                          <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: ${isSubMatch ? 'rgba(46, 158, 102, 0.08)' : 'rgba(214, 71, 82, 0.08)'}; border: 1px solid ${isSubMatch ? 'var(--color-emerald-mint)' : 'var(--color-coral-red)'}; border-radius: var(--radius-sm); font-size: var(--text-sm);">
+                          <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: ${isSubMatch ? 'rgba(46, 158, 102, 0.08)' : 'rgba(214, 71, 82, 0.08)'}; border: 1px solid ${isSubMatch ? 'var(--ink-mint)' : 'var(--ink-coral)'}; border-radius: var(--radius-sm); font-size: var(--text-sm);">
                             <div style="flex: 1;">
                               <strong>${sub.label || String.fromCharCode(97 + sIdx)})</strong> ${formatMarkdownHTML(sub.text)}
                             </div>
                             <div style="display: flex; gap: 8px; align-items: center; font-size: var(--text-xs); font-weight: 700;">
-                              <span>Bạn chọn: <strong style="color: ${isSubMatch ? 'var(--color-emerald-mint)' : 'var(--color-coral-red)'};">${userChoice === true ? 'Đúng' : (userChoice === false ? 'Sai' : 'Chưa chọn')}</strong></span>
-                              <span>•</span>
-                              <span style="color: var(--color-emerald-mint);">Đáp án: <strong>${sub.isCorrect ? 'Đúng' : 'Sai'}</strong></span>
+                              <span>Bạn chọn: <strong style="color: ${isSubMatch ? 'var(--ink-mint)' : 'var(--ink-coral)'};">${userChoice === true ? 'Đúng' : (userChoice === false ? 'Sai' : 'Chưa chọn')}</strong></span>
+                              <span>—</span>
+                              <span style="color: var(--ink-mint);">Đáp án: <strong>${sub.isCorrect ? 'Đúng' : 'Sai'}</strong></span>
                             </div>
                           </div>
                         `;
@@ -133,15 +133,15 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
                 <!-- PART 3: Short Answer Review -->
                 ${isPart3 ? `
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-                    <div style="padding: 10px; border-radius: var(--radius-sm); background: ${scoreRes.isFullyCorrect ? 'rgba(46, 158, 102, 0.1)' : 'rgba(214, 71, 82, 0.1)'}; border: 1px solid ${scoreRes.isFullyCorrect ? 'var(--color-emerald-mint)' : 'var(--color-coral-red)'};">
-                      <div style="font-size: var(--text-xs); font-weight: 700; color: ${scoreRes.isFullyCorrect ? 'var(--color-emerald-mint)' : 'var(--color-coral-red)'};">${i18n.t("yourChoice")}</div>
+                    <div style="padding: 10px; border-radius: var(--radius-sm); background: ${scoreRes.isFullyCorrect ? 'rgba(46, 158, 102, 0.1)' : 'rgba(214, 71, 82, 0.1)'}; border: 1px solid ${scoreRes.isFullyCorrect ? 'var(--ink-mint)' : 'var(--ink-coral)'};">
+                      <div style="font-size: var(--text-xs); font-weight: 700; color: ${scoreRes.isFullyCorrect ? 'var(--ink-mint)' : 'var(--ink-coral)'};">${i18n.t("yourChoice")}</div>
                       <div style="font-size: var(--text-sm); font-weight: 700; margin-top: 4px;">
                         ${typeof userAns === 'string' && userAns ? formatMarkdownHTML(userAns) : 'Chưa điền đáp án'}
                       </div>
                     </div>
 
-                    <div style="padding: 10px; border-radius: var(--radius-sm); background: rgba(46, 158, 102, 0.1); border: 1px solid var(--color-emerald-mint);">
-                      <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-emerald-mint);">${i18n.t("correctChoice")}</div>
+                    <div style="padding: 10px; border-radius: var(--radius-sm); background: rgba(46, 158, 102, 0.1); border: 1px solid var(--ink-mint);">
+                      <div style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-mint);">${i18n.t("correctChoice")}</div>
                       <div style="font-size: var(--text-sm); font-weight: 700; margin-top: 4px;">
                         ${formatMarkdownHTML(q.shortAnswer || (q.acceptedAnswers || []).join(" / "))}
                       </div>
@@ -151,7 +151,7 @@ export function renderReviewModal(quiz, progress, filterMode = "all") {
 
                 ${q.explanation ? `
                   <div style="padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-secondary); font-size: var(--text-sm); line-height: 1.5;">
-                    <strong style="color: var(--color-ocean-blue);">${renderSF("lightbulb", { size: "14px" })} Giải thích chi tiết:</strong><br>
+                    <strong style="color: var(--ink-citrus);">${renderSF("lightbulb", { size: "14px" })} Giải thích chi tiết:</strong><br>
                     ${formatMarkdownHTML(q.explanation)}
                   </div>
                 ` : ''}

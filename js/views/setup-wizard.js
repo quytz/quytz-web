@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - First-Time Setup Wizard View Component
+ * Quýtz Web - First-Time Setup Wizard View Component
  */
 import { i18n } from "../localization/i18n.js";
 import { APP_CONFIG } from "../config.js";
@@ -15,16 +15,16 @@ export function renderSetupWizardModal(wizardState) {
         <div style="padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); flex-shrink: 0;">
           <div style="display: flex; gap: 8px; width: 100%;">
             <div class="progress-bar-container" style="flex: 1; height: 6px;">
-              <div class="progress-bar-fill" style="width: ${currentStep >= 1 ? '100%' : '0%'}; --progress-color: var(--color-ocean-blue);"></div>
+              <div class="progress-bar-fill" style="width: ${currentStep >= 1 ? '100%' : '0%'}; --progress-color: var(--ink-citrus);"></div>
             </div>
             <div class="progress-bar-container" style="flex: 1; height: 6px;">
-              <div class="progress-bar-fill" style="width: ${currentStep >= 2 ? '100%' : '0%'}; --progress-color: var(--color-ocean-blue);"></div>
+              <div class="progress-bar-fill" style="width: ${currentStep >= 2 ? '100%' : '0%'}; --progress-color: var(--ink-citrus);"></div>
             </div>
             <div class="progress-bar-container" style="flex: 1; height: 6px;">
-              <div class="progress-bar-fill" style="width: ${currentStep >= 3 ? '100%' : '0%'}; --progress-color: var(--color-ocean-blue);"></div>
+              <div class="progress-bar-fill" style="width: ${currentStep >= 3 ? '100%' : '0%'}; --progress-color: var(--ink-citrus);"></div>
             </div>
             <div class="progress-bar-container" style="flex: 1; height: 6px;">
-              <div class="progress-bar-fill" style="width: ${currentStep >= 4 ? '100%' : '0%'}; --progress-color: var(--color-emerald-mint);"></div>
+              <div class="progress-bar-fill" style="width: ${currentStep >= 4 ? '100%' : '0%'}; --progress-color: var(--ink-mint);"></div>
             </div>
           </div>
         </div>
@@ -47,7 +47,7 @@ export function renderSetupWizardModal(wizardState) {
 
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;">
             ${currentStep === 2 ? `
-              <button class="btn btn-ghost" id="btn-wizard-why-key" style="font-size: var(--text-xs); color: var(--color-ocean-blue); padding: 0.4rem 0.6rem; text-decoration: underline;">
+              <button class="btn btn-ghost" id="btn-wizard-why-key" style="font-size: var(--text-xs); color: var(--ink-citrus); padding: 0.4rem 0.6rem; text-decoration: underline;">
                 ${i18n.t("whyApiKeyBtn")}
               </button>
             ` : ''}
@@ -81,8 +81,8 @@ export function renderSetupWizardModal(wizardState) {
           </div>
           <div class="modal-body" style="padding: 1.25rem; font-size: var(--text-sm); line-height: 1.65; color: var(--text-primary); display: flex; flex-direction: column; gap: 14px; overflow-y: auto;">
             <!-- Section 1: API Key là gì? -->
-            <div class="glass-card" style="padding: 1rem;">
-              <div style="font-size: var(--text-sm); font-weight: 800; color: var(--color-ocean-blue); margin-bottom: 6px;">
+            <div class="tonal-panel" style="padding: 1rem;">
+              <div style="font-size: var(--text-sm); font-weight: 800; color: var(--ink-citrus); margin-bottom: 6px;">
                 ${i18n.t("whatIsApiKeyTitle")}
               </div>
               <p style="font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.6; margin: 0;">
@@ -91,8 +91,8 @@ export function renderSetupWizardModal(wizardState) {
             </div>
 
             <!-- Section 2: Tại sao lại yêu cầu API Key? -->
-            <div class="glass-card" style="padding: 1rem;">
-              <div style="font-size: var(--text-sm); font-weight: 800; color: var(--color-deep-purple); margin-bottom: 6px;">
+            <div class="tonal-panel" style="padding: 1rem;">
+              <div style="font-size: var(--text-sm); font-weight: 800; color: var(--ink-purple); margin-bottom: 6px;">
                 ${i18n.t("whyApiKeyTitle")}
               </div>
               <p style="font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.6; margin: 0;">
@@ -112,7 +112,7 @@ export function renderSetupWizardModal(wizardState) {
 function renderStep1() {
   return `
     <div style="text-align: center;">
-      <img src="assets/AppIcon.png" alt="Quýtz" style="width: 68px; height: 68px; border-radius: 16px; margin-bottom: 14px; box-shadow: var(--shadow-md);">
+      <img src="assets/AppIcon.png" alt="Quýtz" style="width: 68px; height: 68px; border: 1px solid var(--border-card); margin-bottom: 14px;">
       <h2 style="font-size: var(--text-2xl); font-weight: 800; color: var(--text-primary);">
         ${i18n.t("welcomeTitle")}
       </h2>
@@ -162,12 +162,12 @@ function renderStep2(wizardState) {
         ${i18n.t("setupApiKeyNotice")}
       </p>
 
-      <div class="glass-card" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="tonal-panel" style="display: flex; flex-direction: column; gap: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;">
           <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
             GOOGLE AI STUDIO API KEY:
           </label>
-          <a href="${APP_CONFIG.aiStudioUrl}" target="_blank" rel="noopener noreferrer" style="font-size: var(--text-xs); font-weight: 700; color: var(--color-ocean-blue); text-decoration: none;">
+          <a href="${APP_CONFIG.aiStudioUrl}" target="_blank" rel="noopener noreferrer" style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-citrus); text-decoration: none;">
             ${i18n.t("getApiKeyFromStudio")} ↗
           </a>
         </div>
@@ -180,7 +180,7 @@ function renderStep2(wizardState) {
         </div>
 
         ${wizardState.keyValidationResult !== null ? `
-          <div style="font-size: var(--text-xs); font-weight: 700; color: ${wizardState.keyValidationResult ? 'var(--color-emerald-mint)' : 'var(--color-coral-red)'};">
+          <div style="font-size: var(--text-xs); font-weight: 700; color: ${wizardState.keyValidationResult ? 'var(--ink-mint)' : 'var(--ink-coral)'};">
             ${wizardState.keyValidationResult ? i18n.t("apiKeyValid") : i18n.t("apiKeyInvalid")}
           </div>
         ` : ''}
@@ -203,7 +203,7 @@ function renderStep3(wizardState) {
         </h2>
       </div>
 
-      <div class="glass-card" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px;">
+      <div class="tonal-panel" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px;">
         <!-- Theme Picker -->
         <div>
           <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 6px;">
@@ -224,7 +224,7 @@ function renderStep3(wizardState) {
       </div>
 
       <!-- Quick Shortcuts Guide -->
-      <div class="glass-card" style="padding: 12px 16px;">
+      <div class="tonal-panel" style="padding: 12px 16px;">
         <div style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">
           ${i18n.t("setupGuideTitle")}
         </div>

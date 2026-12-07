@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Configuration & Constants
+ * Quýtz Web - Configuration & Constants
  */
 export const APP_CONFIG = {
   version: "v2.0.2",

@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Document Import & Gemini Scanner Modal Component
+ * Quýtz Web - Document Import & Gemini Scanner Modal Component
  */
 import { i18n } from "../localization/i18n.js";
 import { CEFR_LEVELS, THPT_SUBJECTS } from "../models/types.js";
@@ -104,8 +104,8 @@ export function renderImportModal(project, modalState) {
         <div class="modal-body">
           ${isScanning ? `
             <div class="scan-progress-card" style="text-align: center; padding: 48px 24px;">
-              <div style="font-size: 42px; animation: pulse 1.5s infinite; margin-bottom: 16px; color: var(--color-deep-purple);">
-                ${renderSF("sparkles", { size: "48px" })}
+              <div style="font-size: 42px; animation: pulse 1.5s infinite; margin-bottom: 16px; color: var(--ink-purple);">
+                ${renderSF("wand.and.rays", { size: "48px" })}
               </div>
               <div style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" id="scan-progress-status">
                 ${escapeHtml(modalState.scanStatusText || 'Gemini đang phân tích và quét đề thi...')}
@@ -118,7 +118,7 @@ export function renderImportModal(project, modalState) {
               <div style="width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
                   <span>Tiến độ xử lý AI</span>
-                  <span id="scan-progress-percent" style="color: var(--color-deep-purple); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;">
+                  <span id="scan-progress-percent" style="color: var(--ink-purple); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;">
                     ${Math.round(modalState.scanProgress || 15)}%
                   </span>
                 </div>
@@ -157,27 +157,27 @@ export function renderImportModal(project, modalState) {
             <button class="btn btn-secondary" id="btn-cancel-import">${i18n.t("cancel")}</button>
             ${activeTab === 'thpt' ? `
               <button class="btn btn-primary btn-purple" id="btn-start-thpt-scan">
-                ${renderSF("sparkles", { size: "14px" })} Quét Đề THPT Quốc gia (3 Phần)
+                ${renderSF("wand.and.rays", { size: "14px" })} Quét Đề THPT Quốc gia (3 Phần)
               </button>
             ` : ''}
             ${activeTab === 'gemini' && !isLLProject && !isTHPT ? `
               <button class="btn btn-primary" id="btn-start-gemini-scan">
-                ${renderSF("sparkles", { size: "14px" })} ${i18n.t("startGeminiScanBtn")}
+                ${renderSF("wand.and.rays", { size: "14px" })} ${i18n.t("startGeminiScanBtn")}
               </button>
             ` : ''}
             ${activeTab === 'lang' && isLLProject ? `
               <button class="btn btn-primary btn-purple" id="btn-start-lang-scan">
-                ${renderSF("sparkles", { size: "14px" })} ${i18n.t("startLangScanBtn")}
+                ${renderSF("wand.and.rays", { size: "14px" })} ${i18n.t("startLangScanBtn")}
               </button>
             ` : ''}
             ${activeTab === 'ai-gen-lang' && isLLProject ? `
               <button class="btn btn-primary btn-purple" id="btn-start-lang-ai-scan">
-                ${renderSF("sparkles", { size: "14px" })} ${i18n.t("createExamWithAI")}
+                ${renderSF("wand.and.rays", { size: "14px" })} ${i18n.t("createExamWithAI")}
               </button>
             ` : ''}
             ${activeTab === 'ai-gen-thpt' && isTHPT ? `
               <button class="btn btn-primary btn-purple" id="btn-start-thpt-ai-scan">
-                ${renderSF("sparkles", { size: "14px" })} ${i18n.t("createExamWithAI")}
+                ${renderSF("wand.and.rays", { size: "14px" })} ${i18n.t("createExamWithAI")}
               </button>
             ` : ''}
           </div>
@@ -192,12 +192,12 @@ function renderAnswerFileCard(modalState, inputId, browseBtnId, removeBtnId, lab
   return `
     <div class="glass-card" style="border: 1px dashed ${hasFile ? 'rgba(var(--color-citrus-rgb), 0.45)' : 'var(--border-subtle)'}; background: ${hasFile ? 'rgba(var(--color-citrus-rgb), 0.04)' : 'var(--bg-card)'};">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-        <label style="font-size: var(--text-xs); font-weight: 700; color: ${hasFile ? 'var(--color-ocean-blue)' : 'var(--text-secondary)'}; display: flex; align-items: center; gap: 6px;">
-          ${renderSF("checkmark.circle", { size: "14px", color: hasFile ? "var(--color-ocean-blue)" : "inherit" })}
+        <label style="font-size: var(--text-xs); font-weight: 700; color: ${hasFile ? 'var(--ink-citrus)' : 'var(--text-secondary)'}; display: flex; align-items: center; gap: 6px;">
+          ${renderSF("checkmark.circle", { size: "14px", color: hasFile ? "var(--ink-citrus)" : "inherit" })}
           ${i18n.t("separateAnswerFileLabel")}
         </label>
         ${hasFile ? `
-          <button class="btn btn-ghost btn-xs" id="${removeBtnId}" style="color: var(--color-coral-red); padding: 2px 6px; font-size: 11px; height: auto;">
+          <button class="btn btn-ghost btn-xs" id="${removeBtnId}" style="color: var(--ink-coral); padding: 2px 6px; font-size: 11px; height: auto;">
             ${renderSF("trash", { size: "12px" })} ${i18n.t("removeAnswerFileBtn")}
           </button>
         ` : ''}
@@ -207,7 +207,7 @@ function renderAnswerFileCard(modalState, inputId, browseBtnId, removeBtnId, lab
         <button class="btn btn-secondary btn-sm" id="${browseBtnId}">
           ${renderSF("doc.text", { size: "14px" })} ${i18n.t("selectAnswerFileBtn")}
         </button>
-        <div style="font-size: var(--text-xs); color: ${hasFile ? 'var(--color-ocean-blue)' : 'var(--text-tertiary)'}; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: ${hasFile ? '600' : 'normal'};" id="${labelId}">
+        <div style="font-size: var(--text-xs); color: ${hasFile ? 'var(--ink-citrus)' : 'var(--text-tertiary)'}; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: ${hasFile ? '600' : 'normal'};" id="${labelId}">
           ${modalState.selectedAnswerFileName || i18n.t("noAnswerFileSelected")}
         </div>
       </div>
@@ -221,7 +221,7 @@ function renderAnswerFileCard(modalState, inputId, browseBtnId, removeBtnId, lab
 function renderTHPTGeminiTab(project, modalState) {
   return `
     <div style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="greeting-badge" style="background: rgba(122, 92, 204, 0.1); border-color: rgba(122, 92, 204, 0.3); color: var(--color-deep-purple);">
+      <div class="greeting-badge" style="background: rgba(122, 92, 204, 0.1); border-color: rgba(122, 92, 204, 0.3); color: var(--ink-purple);">
         <span>🎓 <strong>Cấu trúc Đề thi THPT Quốc gia (3 Phần)</strong>: Phần I (4 lựa chọn 0.25đ), Phần II (Đúng/Sai 4 ý tối đa 1.0đ), Phần III (Trả lời ngắn).</span>
       </div>
 
@@ -262,7 +262,7 @@ function renderGeneralGeminiTab(project, modalState) {
     return `
       <div style="text-align: center; padding: 40px 20px;">
         <div style="font-size: 48px; margin-bottom: 12px;">⚠️</div>
-        <div style="font-size: var(--text-md); font-weight: 700; color: var(--color-coral-red);">
+        <div style="font-size: var(--text-md); font-weight: 700; color: var(--ink-coral);">
           ${i18n.t("onlyInGeneralProjectNotice")}
         </div>
         <p style="margin: 8px 0 16px; color: var(--text-secondary); font-size: var(--text-sm);">
@@ -343,7 +343,7 @@ function renderLanguageExamTab(project, modalState) {
     return `
       <div style="text-align: center; padding: 40px 20px;">
         <div style="font-size: 48px; margin-bottom: 12px;">⚠️</div>
-        <div style="font-size: var(--text-md); font-weight: 700; color: var(--color-coral-red);">
+        <div style="font-size: var(--text-md); font-weight: 700; color: var(--ink-coral);">
           ${i18n.t("onlyInLLProjectNotice")}
         </div>
         <p style="margin: 8px 0 16px; color: var(--text-secondary); font-size: var(--text-sm);">
@@ -355,7 +355,7 @@ function renderLanguageExamTab(project, modalState) {
 
   return `
     <div style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="greeting-badge" style="background: rgba(122, 92, 204, 0.1); border-color: rgba(122, 92, 204, 0.3); color: var(--color-deep-purple);">
+      <div class="greeting-badge" style="background: rgba(122, 92, 204, 0.1); border-color: rgba(122, 92, 204, 0.3); color: var(--ink-purple);">
         <span>${i18n.t("langLearningDesc")}</span>
       </div>
 
@@ -405,7 +405,7 @@ function renderPremadeTab(project, modalState) {
   return `
     <div style="display: flex; flex-direction: column; gap: 16px;">
       <div class="glass-card" style="text-align: center; padding: 32px 20px;">
-        <div style="margin-bottom: 12px; color: var(--color-ocean-blue);">${renderSF("tray.and.arrow.down", { size: "42px" })}</div>
+        <div style="margin-bottom: 12px; color: var(--ink-citrus);">${renderSF("tray.and.arrow.down", { size: "42px" })}</div>
         <div style="font-size: var(--text-md); font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">
           ${i18n.t("selectQuizFilePrompt")}
         </div>
@@ -533,7 +533,7 @@ export function countVocabItems(text) {
 // Language Learning Modes
 export const LANGUAGE_MODES = [
   { id: "thpt", name: "THPT Quốc gia", badge: "Chuẩn MOET", description: "Đề thi Tiếng Anh chuẩn cấu trúc Bộ GD&ĐT (Ngữ âm, Ngữ pháp, Đọc điền từ & Đọc hiểu kèm bài đọc, Flashcard)" },
-  { id: "ielts", name: "IELTS Academic", badge: "3 Bài đọc • 40 câu", description: "Đề thi IELTS Academic Reading hoàn chỉnh chuẩn quốc tế (3 bài đọc học thuật, 40 câu hỏi, 60 phút kèm Flashcard)" },
+  { id: "ielts", name: "IELTS Academic", badge: "3 Bài đọc / 40 câu", description: "Đề thi IELTS Academic Reading hoàn chỉnh chuẩn quốc tế (3 bài đọc học thuật, 40 câu hỏi, 60 phút kèm Flashcard)" },
   { id: "vocab", name: "Ôn tập từ vựng", badge: "Mới ★", description: "Nhập danh sách từ vựng bất kỳ để AI tạo câu hỏi ngữ cảnh & bộ thẻ Flashcard 3D đầy đủ" }
 ];
 
@@ -559,7 +559,7 @@ function renderLanguageAIGenTab(project, modalState) {
         </label>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           ${LANGUAGE_MODES.map(m => `
-            <label class="custom-radio" style="flex: 1; min-width: 180px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid ${mode === m.id ? 'var(--color-deep-purple)' : 'var(--border-subtle)'}; background: ${mode === m.id ? 'rgba(122, 92, 204, 0.08)' : 'transparent'}; cursor: pointer;">
+            <label class="custom-radio" style="flex: 1; min-width: 180px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid ${mode === m.id ? 'var(--ink-purple)' : 'var(--border-subtle)'}; background: ${mode === m.id ? 'rgba(122, 92, 204, 0.08)' : 'transparent'}; cursor: pointer;">
               <input type="radio" name="lang-ai-mode" value="${m.id}" ${mode === m.id ? 'checked' : ''} style="margin-right: 6px;">
               <span style="font-size: var(--text-sm); font-weight: 700; color: var(--text-primary);">${m.name}</span>
               <span class="badge ${m.id === 'vocab' ? 'badge-orange' : 'badge-purple'}" style="font-size: 9px; padding: 1px 5px; margin-left: 4px;">${m.badge}</span>
@@ -573,7 +573,7 @@ function renderLanguageAIGenTab(project, modalState) {
 
       <!-- MODE-SPECIFIC: VOCABULARY LIST INPUT (When mode === "vocab") -->
       ${isVocabMode ? `
-        <div class="glass-card" style="border-left: 3px solid var(--color-sunset-orange);">
+        <div class="tonal-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
             <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">
               DANH SÁCH TỪ VỰNG CẦN ÔN TẬP (*):
@@ -628,18 +628,18 @@ function renderLanguageAIGenTab(project, modalState) {
 
       <!-- MODE-SPECIFIC: THPT MOET GUIDELINE INFO BANNER -->
       ${mode === 'thpt' ? `
-        <div class="glass-card" style="border-left: 3px solid var(--color-deep-purple);">
+        <div class="tonal-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <div>
-              <div style="font-size: var(--text-xs); font-weight: 800; color: var(--color-deep-purple); text-transform: uppercase;">
-                📋 Định dạng Chuẩn Khảo thí Bộ GD&ĐT (Mẫu mới)
+              <div style="font-size: var(--text-xs); font-weight: 800; color: var(--ink-purple);">
+                Định dạng Chuẩn Khảo thí Bộ GD&ĐT (Mẫu mới)
               </div>
-              <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; line-height: 1.45;">
+              <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 3px; line-height: 1.45;">
                 Tự động tạo đúng <strong>40 câu hỏi trắc nghiệm</strong> (Đọc điền thông báo, Sắp xếp hội thoại/thư, Đọc điền khuyết câu & 2 bài Đọc hiểu 8 & 10 câu) với thời gian làm bài chuẩn <strong>50 phút</strong>.
               </div>
             </div>
-            <span class="badge badge-purple" style="font-size: 11px; font-weight: 700; padding: 4px 8px; white-space: nowrap;">
-              40 câu • 50 phút
+            <span class="badge badge-purple" style="font-size: var(--text-xs); font-weight: 700; padding: 4px 8px; white-space: nowrap;">
+              40 câu / 50 phút
             </span>
           </div>
         </div>
@@ -647,18 +647,18 @@ function renderLanguageAIGenTab(project, modalState) {
 
       <!-- MODE-SPECIFIC: IELTS OFFICIAL FORMAT INFO BANNER -->
       ${mode === 'ielts' ? `
-        <div class="glass-card" style="border-left: 3px solid var(--color-ocean-blue);">
+        <div class="tonal-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <div>
-              <div style="font-size: var(--text-xs); font-weight: 800; color: var(--color-ocean-blue); text-transform: uppercase;">
-                🇬🇧 Định dạng Chuẩn IELTS Academic Reading
+              <div style="font-size: var(--text-xs); font-weight: 800; color: var(--ink-citrus);">
+                Định dạng Chuẩn IELTS Academic Reading
               </div>
-              <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; line-height: 1.45;">
+              <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 3px; line-height: 1.45;">
                 Tự động tạo bài thi IELTS Reading hoàn chỉnh gồm <strong>3 bài đọc học thuật (Passage 1, 2, 3)</strong> với đúng <strong>40 câu hỏi</strong> đa dạng (Matching Headings, True/False/Not Given, Multiple Choice, Summary Completion) và thời gian làm bài chuẩn <strong>60 phút</strong>.
               </div>
             </div>
-            <span class="badge badge-blue" style="font-size: 11px; font-weight: 700; padding: 4px 8px; white-space: nowrap;">
-              3 bài đọc • 40 câu • 60 phút
+            <span class="badge badge-blue" style="font-size: var(--text-xs); font-weight: 700; padding: 4px 8px; white-space: nowrap;">
+              3 bài đọc / 40 câu / 60 phút
             </span>
           </div>
         </div>
@@ -666,16 +666,16 @@ function renderLanguageAIGenTab(project, modalState) {
 
       <!-- MODE-SPECIFIC: IELTS FORECAST & CAMBRIDGE STYLES -->
       ${mode === 'ielts' ? `
-        <div class="glass-card" style="border-left: 3px solid var(--color-cyan-teal);">
+        <div class="tonal-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 4px;">
-            <label style="font-size: var(--text-xs); font-weight: 700; color: var(--color-cyan-teal); text-transform: uppercase;">
-              🔍 BỘ ĐỀ DỰ ĐOÁN (IELTS FORECAST) & PHONG CÁCH CAMBRIDGE:
+            <label style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-teal);">
+              Bộ đề dự đoán (IELTS Forecast) & Phong cách Cambridge:
             </label>
-            <span class="badge badge-teal" style="font-size: 10px; font-weight: 700;">
+            <span class="badge badge-teal" style="font-size: var(--text-xs); font-weight: 700;">
               Cam 17-19 / Forecast Quý
             </span>
           </div>
-          <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.4;">
+          <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 8px; line-height: 1.4;">
             Chọn nhanh chủ đề dự đoán xu hướng thi thật hoặc để AI tự động tra cứu văn phong học thuật Cambridge (New Scientist, The Economist, Nature):
           </div>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">

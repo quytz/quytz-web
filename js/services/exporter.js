@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Exporter Service
+ * Quýtz Web - Exporter Service
  * Exports Quiz Sets to ZIP Bundles (RTF + JSON), DOCX, and JSON files on the client.
  */
 

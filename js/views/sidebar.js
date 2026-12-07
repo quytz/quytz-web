@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Sidebar View Component
+ * Quýtz Web - Sidebar View Component
  */
 import { i18n } from "../localization/i18n.js";
 import { storage } from "../services/storage.js";
@@ -42,7 +42,7 @@ export const EVENING_GREETINGS = [
   { emoji: "🦉", text: "Cú đêm học bài! Quyết tâm không thua đứa bạn cùng lớp 🦉" },
   { emoji: "🚀", text: "Tối mát mẻ, làm vài đề luyện tập rồi thư giãn nào 🚀" },
   { emoji: "💖", text: "Đường vào tim ai lắm lối, nhưng đường tới điểm 10 chỉ có cày Quýtz! 💖" },
-  { emoji: "✨", text: "Học không chơi đánh rơi tuổi trẻ, học cùng Quýtz tuổi trẻ thăng hoa ✨" },
+  { emoji: "🎓", text: "Học không chơi đánh rơi tuổi trẻ, học cùng Quýtz tuổi trẻ thăng hoa 🎓" },
   { emoji: "🍵", text: "Tối thanh bình, nhâm nhi tách trà ôn lại kiến thức vàng! 🍵" },
   { emoji: "🎵", text: "Bật chút nhạc lofi nhẹ nhàng và chinh phục bài học tối nay! 🎵" }
 ];
@@ -132,7 +132,7 @@ export function renderSidebar(selectedProjectId, appState) {
       <div class="project-list-container" id="project-list-container">
         ${storage.projects.length === 0 ? `
           <div style="text-align: center; padding: 32px 16px; color: var(--text-secondary);">
-            <div style="margin-bottom: 8px; color: var(--color-ocean-blue);">${renderSF("folder", { size: "36px" })}</div>
+            <div style="margin-bottom: 8px; color: var(--ink-citrus);">${renderSF("folder", { size: "36px" })}</div>
             <div style="font-size: var(--text-sm);">${i18n.t("noProjects")}</div>
           </div>
         ` : storage.projects.map(project => {
@@ -264,50 +264,6 @@ export function bindSidebarEvents(appState, onProjectSelect, onNewProject, onOpe
       }
       lastTap = currentTime;
     };
-  }
-}
-
-function getTimeGreeting(hour) {
-  if (hour >= 5 && hour < 11) {
-    const opts = [
-      { emoji: "🌅", text: "Chào buổi sáng! Làm tách cà phê rồi vào cày đề nào ☕" },
-      { emoji: "🧠", text: "Sáng sớm tinh mơ, bộ não đang ở đỉnh cao phong độ! 🧠" },
-      { emoji: "🍳", text: "Trứng rán cần mỡ, bắp cần bơ, thi không lo thì cày đề ngay giờ! 🍳" },
-      { emoji: "🚀", text: "Dậy sớm để thành công... hoặc để giải nốt bộ đề này! 🚀" }
-    ];
-    return opts[hour % opts.length];
-  } else if (hour >= 11 && hour < 14) {
-    const opts = [
-      { emoji: "🍱", text: "Chào giữa trưa! Vừa nghỉ trưa vừa nạp thêm vài câu trắc nghiệm 🍱" },
-      { emoji: "☀️", text: "Nắng đã lên cao, điểm số cũng phải lên theo! ☀️" },
-      { emoji: "🍜", text: "Ăn no căng bụng rồi, giải vài câu cho tiêu hóa kiến thức nào! 🍜" },
-      { emoji: "🚀", text: "Nghỉ trưa ôn bài, chiều thi bao đậu! 🚀" }
-    ];
-    return opts[hour % opts.length];
-  } else if (hour >= 14 && hour < 18) {
-    const opts = [
-      { emoji: "🧋", text: "Chào buổi chiều! Làm ly trà sữa cho tỉnh táo rồi ôn tập tiếp 🧋" },
-      { emoji: "⚡", text: "Chiều rồi, làm vài câu trắc nghiệm xả stress nào! ⚡" },
-      { emoji: "🌈", text: "Trời xanh mây trắng nắng vàng, làm xong bộ đề lòng nhẹ thênh thang! 🌈" },
-      { emoji: "📚", text: "Năng lượng buổi chiều cực sung, cày nốt bài giảng nào! 📚" }
-    ];
-    return opts[hour % opts.length];
-  } else if (hour >= 18 && hour < 23) {
-    const opts = [
-      { emoji: "🌙", text: "Chào buổi tối! Đèn sách ban đêm luôn mang lại điểm cao 🌙" },
-      { emoji: "🦉", text: "Cú đêm học bài! Quyết tâm không thua đứa bạn cùng lớp 🦉" },
-      { emoji: "💖", text: "Đường vào tim ai lắm lối, nhưng đường tới điểm 10 chỉ có cày Quýtz! 💖" },
-      { emoji: "✨", text: "Học không chơi đánh rơi tuổi trẻ, học cùng Quýtz tuổi trẻ thăng hoa ✨" }
-    ];
-    return opts[hour % opts.length];
-  } else {
-    const opts = [
-      { emoji: "🌌", text: "Nửa đêm rồi! Học muộn thế này là thi chắc chắn 10 điểm! 🌌" },
-      { emoji: "😴", text: "Ngủ sớm đi bạn ơi... thôi làm nốt câu này rồi ngủ! 😴" },
-      { emoji: "🌟", text: "Cả thế giới đi ngủ, riêng thủ khoa tương lai vẫn đang miệt mài! 🌟" },
-      { emoji: "🕯️", text: "Học đêm yên tĩnh, kiến thức ngấm cực sâu! 🕯️" }
-    ];
-    return opts[hour % opts.length];
   }
 }
 

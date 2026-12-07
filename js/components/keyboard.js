@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Global Keyboard Shortcuts Handler
+ * Quýtz Web - Global Keyboard Shortcuts Handler
  */
 
 class KeyboardManager {

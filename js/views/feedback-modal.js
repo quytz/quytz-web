@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - User Feedback & Bug Report Modal View
+ * Quýtz Web - User Feedback & Bug Report Modal View
  */
 import { i18n } from "../localization/i18n.js";
 import { logger } from "../services/logger.js";
@@ -26,7 +26,7 @@ export const FEEDBACK_SECTIONS = [
   {
     id: "feature",
     title: "Đề xuất tính năng mới",
-    icon: "sparkles",
+    icon: "lightbulb",
     description: "Chia sẻ ý tưởng hoặc tính năng bạn muốn Quýtz có thêm",
     placeholder: "Mô tả ý tưởng hoặc tính năng mới bạn mong muốn: Tính năng này giúp bạn học tập hoặc tạo đề thi thế nào...",
     subCategories: [
@@ -132,7 +132,7 @@ export function renderFeedbackModal(feedbackState) {
           <!-- Title / Subject -->
           <div>
             <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">
-              Tiêu đề ngắn gọn: <span style="color: var(--color-coral-red);">*</span>
+              Tiêu đề ngắn gọn: <span style="color: var(--ink-coral);">*</span>
             </label>
             <input type="text" class="form-input" id="feedback-title" placeholder="Tóm tắt vấn đề hoặc nội dung cần gửi..." value="${escapeHtml(feedbackState.title || '')}" maxlength="150" style="width: 100%; box-sizing: border-box;">
           </div>
@@ -140,7 +140,7 @@ export function renderFeedbackModal(feedbackState) {
           <!-- Message Details -->
           <div>
             <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">
-              Nội dung chi tiết: <span style="color: var(--color-coral-red);">*</span>
+              Nội dung chi tiết: <span style="color: var(--ink-coral);">*</span>
             </label>
             <textarea class="form-input" id="feedback-message" rows="4" placeholder="${escapeHtml(currentSection.placeholder)}" style="width: 100%; box-sizing: border-box; resize: vertical; min-height: 90px; line-height: 1.5; font-family: var(--font-family-system);">${escapeHtml(feedbackState.message || '')}</textarea>
           </div>
@@ -156,7 +156,7 @@ export function renderFeedbackModal(feedbackState) {
           <!-- Diagnostic Logs Checkbox -->
           <div class="glass-card" style="padding: 10px 14px;">
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
-              <input type="checkbox" id="feedback-include-logs" ${includeLogs ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: var(--color-ocean-blue); cursor: pointer;">
+              <input type="checkbox" id="feedback-include-logs" ${includeLogs ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: var(--color-accent); cursor: pointer;">
               <span style="font-size: var(--text-xs); font-weight: 700; color: var(--text-primary);">
                 Đính kèm nhật ký chẩn đoán & thông tin hệ thống (Logs)
               </span>
@@ -167,7 +167,7 @@ export function renderFeedbackModal(feedbackState) {
 
             <!-- Inspect logs preview -->
             <details style="margin-top: 8px; margin-left: 24px;">
-              <summary style="font-size: 11px; color: var(--color-ocean-blue); font-weight: 600; cursor: pointer;">
+              <summary style="font-size: var(--text-xs); color: var(--ink-citrus); font-weight: 600; cursor: pointer;">
                 Xem trước nội dung Nhật ký (Logs) gửi đi
               </summary>
               <pre style="margin-top: 6px; padding: 8px; font-family: var(--font-family-mono); font-size: 11px; background: var(--bg-window); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); max-height: 160px; overflow: auto; white-space: pre-wrap; word-break: break-all; color: var(--text-secondary);">${escapeHtml(diagnosticsPreview)}</pre>

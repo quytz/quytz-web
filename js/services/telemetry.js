@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Optimized Telemetry Service (Cloudflare KV Edge)
+ * Quýtz Web - Optimized Telemetry Service (Cloudflare KV Edge)
  * Batches session interactions and sends a single payload to minimize server requests.
  */
 

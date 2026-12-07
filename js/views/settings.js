@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Settings Modal View Component
+ * Quýtz Web - Settings Modal View Component
  */
 import { i18n } from "../localization/i18n.js";
 import { storage } from "../services/storage.js";
@@ -199,22 +199,22 @@ export function renderSettingsModal(settingsState) {
           <!-- Author Info Section -->
           <div class="tonal-panel">
             <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-              <img src="assets/AppIcon.png" alt="Quýtz" style="width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;">
+              <img src="assets/AppIcon.png" alt="Quýtz" style="width: 44px; height: 44px; border: 1px solid var(--border-subtle); flex-shrink: 0;">
               <div style="flex: 1 1 200px; min-width: 0;">
                 <div style="font-size: var(--text-base); font-weight: 800;">
                   Quýtz Web <span class="badge badge-blue">${APP_CONFIG.version}</span>
                 </div>
-                <div id="author-easter-egg-trigger" style="font-size: var(--text-xs); color: var(--color-ocean-blue); font-weight: 600; margin-top: 2px; cursor: pointer; user-select: none;" title="Chạm 2 lần để xem lời nhắn từ tác giả">
+                <div id="author-easter-egg-trigger" style="font-size: var(--text-xs); color: var(--ink-citrus); font-weight: 600; margin-top: 2px; cursor: pointer; user-select: none;" title="Chạm 2 lần để xem lời nhắn từ tác giả">
                   ${i18n.t("authorInfo")}
                 </div>
-                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px; line-height: 1.4;">
+                <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 2px; line-height: 1.4;">
                   ${i18n.t("appDescInfo")}
                 </div>
               </div>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 8px;">
-              <button class="btn btn-ghost" id="btn-reopen-wizard" style="font-size: var(--text-xs); color: var(--color-ocean-blue);">
+              <button class="btn btn-ghost" id="btn-reopen-wizard" style="font-size: var(--text-xs); color: var(--ink-citrus);">
                 ${i18n.t("reopenSetupWizard")}
               </button>
 

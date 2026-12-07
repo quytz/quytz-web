@@ -1,5 +1,5 @@
 /**
- * QuizMaster Web - Practice Mode View
+ * Quýtz Web - Practice Mode View
  */
 import { i18n } from "../localization/i18n.js";
 import { storage } from "../services/storage.js";
@@ -74,7 +74,7 @@ export function renderPracticeView(project, quiz, practiceState) {
 
       <!-- Linear Progress Bar -->
       <div class="progress-bar-container" style="border-radius: 0; height: 3px;">
-        <div class="progress-bar-fill" style="width: ${progressRatio}%; --progress-color: var(--color-ocean-blue);"></div>
+        <div class="progress-bar-fill" style="width: ${progressRatio}%; --progress-color: var(--ink-citrus);"></div>
       </div>
 
       <!-- Main Body Split -->
@@ -98,8 +98,8 @@ export function renderPracticeView(project, quiz, practiceState) {
 
             ${currentQ.skill || currentQ.subTopic ? `
               <div style="display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
-                ${currentQ.skill ? `<span style="font-size: var(--text-xs); font-weight: 700; color: var(--color-deep-purple);">${currentQ.skill}</span>` : ''}
-                ${currentQ.subTopic ? `<span style="font-size: var(--text-xs); font-weight: 700; color: var(--color-cyan-teal);">${currentQ.subTopic}</span>` : ''}
+                ${currentQ.skill ? `<span style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-purple);">${currentQ.skill}</span>` : ''}
+                ${currentQ.subTopic ? `<span style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-teal);">${currentQ.subTopic}</span>` : ''}
               </div>
             ` : ''}
 
@@ -127,8 +127,8 @@ export function renderPracticeView(project, quiz, practiceState) {
                   <button class="option-btn ${optClass}" data-opt-id="${opt.id}" data-opt-idx="${optIdx}" ${isAnswered ? 'disabled' : ''}>
                     <div class="option-label-circle">${opt.label}</div>
                     <div class="option-btn-text">${formatMarkdownHTML(opt.text)}</div>
-                    ${isAnswered && isCorrectOpt ? `<span style="font-size: 16px; color: var(--color-emerald-mint);">${renderSF("checkmark", { size: "16px" })}</span>` : ''}
-                    ${isAnswered && isSelected && !isCorrectOpt ? `<span style="font-size: 16px; color: var(--color-coral-red);">${renderSF("xmark", { size: "16px" })}</span>` : ''}
+                    ${isAnswered && isCorrectOpt ? `<span style="font-size: 16px; color: var(--ink-mint);">${renderSF("checkmark", { size: "16px" })}</span>` : ''}
+                    ${isAnswered && isSelected && !isCorrectOpt ? `<span style="font-size: 16px; color: var(--ink-coral);">${renderSF("xmark", { size: "16px" })}</span>` : ''}
                   </button>
                 `;
               }).join('')}
@@ -215,7 +215,7 @@ export function renderPracticeView(project, quiz, practiceState) {
               ${isAnswered ? `
                 <div style="margin-top: 6px; font-size: var(--text-sm); font-weight: 600;">
                   <span style="color: var(--text-secondary);">${i18n.t("correctChoice")}</span>
-                  <strong style="color: var(--color-emerald-mint); margin-left: 6px;">${formatMarkdownHTML(currentQ.shortAnswer || (currentQ.acceptedAnswers || []).join(" / "))}</strong>
+                  <strong style="color: var(--ink-mint); margin-left: 6px;">${formatMarkdownHTML(currentQ.shortAnswer || (currentQ.acceptedAnswers || []).join(" / "))}</strong>
                 </div>
               ` : ''}
             </div>
@@ -234,7 +234,7 @@ export function renderPracticeView(project, quiz, practiceState) {
               </div>
               ${currentQ.explanation ? `
                 <div class="explanation-content" style="margin-top: 10px;">
-                  <strong style="color: var(--color-ocean-blue);">${renderSF("lightbulb", { size: "14px" })} Giải thích chi tiết:</strong><br>
+                  <strong style="color: var(--ink-citrus);">${renderSF("lightbulb", { size: "14px" })} Giải thích chi tiết:</strong><br>
                   ${formatMarkdownHTML(currentQ.explanation)}
                 </div>
               ` : ''}
