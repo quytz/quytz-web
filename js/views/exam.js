@@ -74,7 +74,7 @@ export function renderExamView(project, quiz, examState) {
           <!-- Countdown Timer Widget -->
           <div class="timer-widget ${isTimeWarning ? 'warning' : ''}" id="timer-display-box">
             ${renderSF("clock", { size: "14px" })}
-            <span>${isUnlimited ? 'Không giới hạn' : `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`}</span>
+            <span id="timer-display-text">${isUnlimited ? 'Không giới hạn' : `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`}</span>
           </div>
 
           <button class="btn btn-pill ${storage.settings.isShuffleEnabled ? 'active' : 'btn-secondary'}" id="btn-exam-shuffle" title="${i18n.t("toggleShuffle")}">
@@ -90,7 +90,7 @@ export function renderExamView(project, quiz, examState) {
 
       <!-- Linear Progress Bar -->
       <div class="progress-bar-container" style="border-radius: 0; height: 3px;">
-        <div class="progress-bar-fill" style="width: ${progressRatio}%; --progress-color: var(--color-sunset-orange);"></div>
+        <div class="progress-bar-fill" id="exam-progress-fill" style="width: ${progressRatio}%; --progress-color: var(--ink-citrus);"></div>
       </div>
 
       <!-- Main Body Split -->
@@ -420,24 +420,24 @@ function renderExamNavSections(project, qList, currentIdx, examState) {
     let html = "";
     if (p1.length > 0) {
       html += `
-        <div style="font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin: 8px 0 6px 0;">
-          Phần I: Trắc nghiệm (${p1.length} câu)
+        <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); margin: 8px 0 6px 0;">
+          Phần I — Trắc nghiệm (${p1.length} câu)
         </div>
         <div class="nav-grid">${p1.map(item => renderButton(item.q, item.idx)).join('')}</div>
       `;
     }
     if (p2.length > 0) {
       html += `
-        <div style="font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin: 12px 0 6px 0;">
-          Phần II: Đúng / Sai (${p2.length} câu)
+        <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); margin: 12px 0 6px 0;">
+          Phần II — Đúng / Sai (${p2.length} câu)
         </div>
         <div class="nav-grid">${p2.map(item => renderButton(item.q, item.idx)).join('')}</div>
       `;
     }
     if (p3.length > 0) {
       html += `
-        <div style="font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin: 12px 0 6px 0;">
-          Phần III: Trả lời ngắn (${p3.length} câu)
+        <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); margin: 12px 0 6px 0;">
+          Phần III — Trả lời ngắn (${p3.length} câu)
         </div>
         <div class="nav-grid">${p3.map(item => renderButton(item.q, item.idx)).join('')}</div>
       `;
@@ -456,7 +456,7 @@ function renderExamNavSections(project, qList, currentIdx, examState) {
     const gKeys = Object.keys(groups);
     if (gKeys.length > 1) {
       return gKeys.map(k => `
-        <div style="font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin: 10px 0 6px 0;">
+        <div style="font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); margin: 10px 0 6px 0;">
           ${escapeHtml(k)} (${groups[k].length} câu)
         </div>
         <div class="nav-grid">${groups[k].map(item => renderButton(item.q, item.idx)).join('')}</div>

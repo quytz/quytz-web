@@ -406,6 +406,7 @@ class QuizMasterApp {
       currentIndex: 0,
       userSelectedOptionIds: {},
       userAnswers: {},
+      durationMinutes: isUnlimited ? null : durationMinutes,
       timeRemainingSeconds: totalSeconds,
       showNavPane: false,
       readingState: {
@@ -425,13 +426,14 @@ class QuizMasterApp {
           if (this.examState.timeRemainingSeconds > 0) {
             this.examState.timeRemainingSeconds--;
             const timerBox = document.getElementById("timer-display-box");
-            if (timerBox) {
-              const m = Math.floor(this.examState.timeRemainingSeconds / 60);
-              const s = this.examState.timeRemainingSeconds % 60;
-              timerBox.innerHTML = `<span>${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}</span>`;
-              if (this.examState.timeRemainingSeconds <= 300) {
-                timerBox.classList.add("warning");
-              }
+            const timerText = document.getElementById("timer-display-text");
+            const m = Math.floor(this.examState.timeRemainingSeconds / 60);
+            const s = this.examState.timeRemainingSeconds % 60;
+            if (timerText) {
+              timerText.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+            if (timerBox && this.examState.timeRemainingSeconds <= 300) {
+              timerBox.classList.add("warning");
             }
           } else {
             // Time expired! Auto submit
@@ -465,6 +467,24 @@ class QuizMasterApp {
   selectExamPart3Answer(questionId, shortAnswer) {
     this.examState.userSelectedOptionIds[questionId] = shortAnswer;
     this.examState.userAnswers[questionId] = shortAnswer;
+
+    const totalQ = this.examState.activeQuestions.length;
+    const answeredCount = Object.keys(this.examState.userSelectedOptionIds).filter(qId => {
+      const a = this.examState.userSelectedOptionIds[qId];
+      if (a === null || a === undefined) return false;
+      if (typeof a === "object") return Object.keys(a).length > 0;
+      if (typeof a === "string") return a.trim().length > 0;
+      return true;
+    }).length;
+
+    const submitBtn = document.getElementById("btn-exam-submit");
+    if (submitBtn) {
+      submitBtn.textContent = `${i18n.t("submitExamBtn")} (${answeredCount}/${totalQ})`;
+    }
+    const progressFill = document.getElementById("exam-progress-fill");
+    if (progressFill && totalQ > 0) {
+      progressFill.style.width = `${(answeredCount / totalQ) * 100}%`;
+    }
   }
 
   submitExam() {
@@ -869,21 +889,6 @@ class QuizMasterApp {
     this.activeModal = "projectActionMenu";
     this.modalState = {
       project
-    };
-    this.render();
-  }
-
-  openExamTimerModal(quizId) {
-    const project = this.getSelectedProject();
-    if (!project) return;
-    const quiz = project.quizzes.find(q => q.id === quizId) || (this.activeQuiz?.id === quizId ? this.activeQuiz : null);
-    if (!quiz) return;
-
-    this.activeModal = "examTimer";
-    this.modalState = {
-      quiz,
-      timerDurationMinutes: 15,
-      isUnlimited: false
     };
     this.render();
   }
@@ -1520,7 +1525,7 @@ class QuizMasterApp {
           this.render();
         },
         onSubmit: () => this.submitExam(),
-        onToggleShuffle: () => this.startExam(this.activeQuiz.id),
+        onToggleShuffle: () => this.startExam(this.activeQuiz.id, this.examState.durationMinutes),
         onUpdateView: () => this.render()
       });
       this.renderActiveModal(root);
