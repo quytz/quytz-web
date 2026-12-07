@@ -36,8 +36,8 @@ body {
 .admin-title img {
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
 }
 
 .admin-title h1 {
@@ -70,11 +70,10 @@ body {
 .metric-card {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   padding: var(--space-5);
   position: relative;
   overflow: hidden;
-  box-shadow: var(--shadow-xs);
   transition: border-color var(--transition-fast);
 }
 
@@ -110,10 +109,9 @@ body {
 .panel-section {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   padding: var(--space-5);
   margin-bottom: var(--space-6);
-  box-shadow: var(--shadow-xs);
 }
 
 .panel-section h3 {
@@ -143,7 +141,7 @@ body {
 .progress-bar-bg {
   height: 8px;
   background: var(--bg-tonal);
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   overflow: hidden;
   margin-top: var(--space-2);
   flex: 1;
@@ -151,7 +149,7 @@ body {
 
 .progress-bar-fill {
   height: 100%;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   transition: width var(--transition-normal);
 }
 
@@ -403,13 +401,12 @@ body {
 
 .lock-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
   padding: var(--space-6);
   max-width: 380px;
   width: 100%;
   text-align: center;
-  box-shadow: var(--shadow-lg);
 }
 
 .lock-card img {
