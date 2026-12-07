@@ -107,12 +107,9 @@ export function renderImportModal(project, modalState) {
               <div style="font-size: 42px; animation: pulse 1.5s infinite; margin-bottom: 16px; color: var(--ink-purple);">
                 ${renderSF("wand.and.rays", { size: "48px" })}
               </div>
-              <div style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" id="scan-progress-status">
+              <div style="font-size: var(--text-lg); font-weight: 800; color: var(--text-primary); margin-bottom: 18px;" id="scan-progress-status">
                 ${escapeHtml(modalState.scanStatusText || 'Gemini đang phân tích và quét đề thi...')}
               </div>
-              <p style="color: var(--text-secondary); font-size: var(--text-xs); margin-bottom: 24px;">
-                Vui lòng giữ cửa sổ mở trong quá trình AI phân tích tài liệu và cấu trúc câu hỏi.
-              </p>
 
               <!-- Progress Bar Container -->
               <div style="width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px;">

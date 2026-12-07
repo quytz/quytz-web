@@ -2331,10 +2331,6 @@ class QuizMasterApp {
               <button type="button" class="btn btn-ghost btn-icon-only" id="btn-close-exam-timer" aria-label="Đóng cài đặt thời gian thi">✕</button>
             </div>
             <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px; overflow-y: auto; flex: 1;">
-              <div style="font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.5;">
-                ${i18n.t("mandatoryTimerSubtitle")}
-              </div>
-
               <!-- Presets Grid -->
               <div class="tonal-panel" style="display: flex; flex-direction: column; gap: 10px;">
                 <div style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary);">

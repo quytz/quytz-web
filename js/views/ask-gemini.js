@@ -26,16 +26,11 @@ export function renderAskGeminiModal(question, askState) {
 
         <!-- Body -->
         <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px;">
-          <!-- Rate Limit Warning Banner -->
-          <div class="tonal-panel" style="display: flex; align-items: flex-start; gap: 10px; border-color: rgba(224, 117, 51, 0.35);">
-            <span style="color: var(--ink-citrus);">${renderSF("info.circle", { size: "18px" })}</span>
-            <div>
-              <div style="font-size: var(--text-xs); font-weight: 700; color: var(--ink-citrus);">
-                Lưu ý giới hạn API
-              </div>
-              <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 2px;">
-                Chỉ nên đặt câu hỏi trực tiếp cho AI đối với những câu thực sự quan trọng hoặc phức tạp để tránh quá tải hạn ngạch Google AI Studio API Key của bạn. Nội dung AI chỉ mang tính tham khảo — hãy kiểm tra lại với đáp án chính thức.
-              </div>
+          <!-- AI Verification Note -->
+          <div class="tonal-panel" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px;">
+            <span style="color: var(--ink-citrus);">${renderSF("info.circle", { size: "16px" })}</span>
+            <div style="font-size: var(--text-xs); color: var(--text-secondary);">
+              Nội dung AI chỉ mang tính tham khảo — hãy kiểm tra lại với đáp án chính thức.
             </div>
           </div>
 

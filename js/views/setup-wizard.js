@@ -187,7 +187,7 @@ function renderStep2(wizardState) {
       </div>
 
       <div style="margin-top: 12px; font-size: var(--text-xs); color: var(--text-muted); text-align: center;">
-        Bạn có thể bỏ qua bước này và cài đặt API Key sau trong mục Cài đặt (Settings).
+        Có thể bỏ qua và cấu hình sau trong Cài đặt.
       </div>
     </div>
   `;

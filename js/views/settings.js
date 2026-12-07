@@ -61,14 +61,9 @@ export function renderSettingsModal(settingsState) {
           <!-- AI Model Selection -->
           <div class="modal-section" style="display: flex; flex-direction: column; gap: 10px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-              <div>
-                <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block;">
-                  ${i18n.t("modelLabel")}
-                </label>
-                <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px;">
-                  Chọn mô hình Google Gemini phục vụ phân tích, quét đề và tạo câu hỏi.
-                </div>
-              </div>
+              <label style="font-size: var(--text-xs); font-weight: 700; color: var(--text-secondary); display: block;">
+                ${i18n.t("modelLabel")}
+              </label>
             </div>
 
             <div role="radiogroup" aria-label="${i18n.t("modelLabel")}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 4px;">
@@ -183,13 +178,8 @@ export function renderSettingsModal(settingsState) {
           <!-- Feedback Section -->
           <div class="modal-section">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-              <div>
-                <div style="font-size: var(--text-sm); font-weight: 800; color: var(--text-primary);">
-                  Phản hồi & Báo lỗi hệ thống
-                </div>
-                <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px;">
-                  Gửi báo cáo sự cố kèm nhật ký hệ thống hoặc đề xuất tính năng mới cho tác giả.
-                </div>
+              <div style="font-size: var(--text-sm); font-weight: 800; color: var(--text-primary);">
+                Phản hồi & Báo lỗi hệ thống
               </div>
               <button type="button" class="btn btn-secondary" id="btn-settings-open-feedback" style="display: flex; align-items: center; gap: 6px; white-space: nowrap;">
                 ${renderSF("bubble.left.and.bubble.right", { size: "14px" })} Gửi phản hồi

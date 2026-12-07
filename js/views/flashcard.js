@@ -75,10 +75,6 @@ export function renderFlashcardView(project, quiz, cardState) {
                     ${formatMarkdownHTML(currentItem.text)}
                   </div>
                 `}
-
-                <div style="text-align: center; font-size: var(--text-xs); color: var(--text-secondary);">
-                  💡 Nhấn phím Cách (Spacebar) hoặc chạm để lật thẻ
-                </div>
               </div>
 
               <!-- BACK FACE -->
@@ -117,10 +113,6 @@ export function renderFlashcardView(project, quiz, cardState) {
                     ` : ''}
                   </div>
                 `}
-
-                <div style="text-align: center; font-size: var(--text-xs); color: var(--text-secondary);">
-                  💡 Chọn Đã thuộc (1) hoặc Chưa thuộc (2)
-                </div>
               </div>
             </div>
 
